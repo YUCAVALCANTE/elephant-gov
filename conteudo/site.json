@@ -1,0 +1,608 @@
+{
+ "slug": "elephant-gov",
+ "nome": "Elephant.gov",
+ "base": "Elephant",
+ "sufixo": ".gov",
+ "slogan": "Build trust in information.",
+ "num": 18,
+ "linha": "Core Learning Games",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": {
+  "fundo": "#0f241c"
+ },
+ "fontes": {
+  "google": "family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de governança de dados e IA grátis · Elephant.gov",
+   "en": "Free data and AI governance course · Elephant.gov"
+  },
+  "desc": {
+   "pt": "Curso grátis de governança de dados e de IA, jogando: 12 mundos de catálogo, metadados, responsáveis, qualidade de dados, dados mestres, linhagem, privacidade e LGPD, controle de acesso e risco de modelos. Em breve, em português e inglês.",
+   "en": "Free data and AI governance course, played as a game: 12 worlds of catalogues, metadata, ownership, data quality, master data, lineage, privacy, access control and model risk. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "governança de dados",
+   "qualidade de dados",
+   "catálogo e metadados",
+   "linhagem de dados",
+   "privacidade e LGPD",
+   "governança de IA",
+   "data stewardship",
+   "controles e auditoria"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Governança de dados e IA",
+   "en": "Data and AI governance"
+  },
+  "lead": {
+   "pt": "O Arquivo Atlas guarda números que se contradizem: cada área tem o seu “faturamento oficial”. Com a elefanta Elephant, que nunca esquece de onde um dado veio, você define responsáveis, regras de qualidade e rastros que deixam a informação confiável.",
+   "en": "The Atlas Archive holds numbers that contradict each other: every department has its own “official revenue”. With Elephant the elephant, who never forgets where a piece of data came from, you define owners, quality rules and trails that make information trustworthy."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Catálogo do Arquivo · simulado",
+   "en": "Archive catalogue · simulated"
+  },
+  "linhas": [
+   {
+    "t": "KPI",
+    "rotulo": "CONFLITO",
+    "nivel": "alerta",
+    "pt": "Vendas: R$ 4,1 mi · Financeiro: R$ 3,8 mi",
+    "en": "Sales: R$ 4.1M · Finance: R$ 3.8M"
+   },
+   {
+    "t": "KPI",
+    "rotulo": "ORIGEM",
+    "nivel": "info",
+    "pt": "Vendas conta pedido; Financeiro, nota emitida",
+    "en": "Sales counts orders; Finance, issued invoices"
+   },
+   {
+    "t": "KPI",
+    "rotulo": "OFICIAL",
+    "nivel": "ok",
+    "pt": "receita = notas emitidas, sem cancelamentos",
+    "en": "revenue = issued invoices, minus cancellations"
+   },
+   {
+    "t": "KPI",
+    "rotulo": "DONO",
+    "nivel": "ok",
+    "pt": "responsável: Financeiro · guardiã: Controladoria",
+    "en": "owner: Finance · steward: Controllership"
+   },
+   {
+    "t": "REGRA",
+    "rotulo": "CONTROLE",
+    "nivel": "info",
+    "pt": "diferença acima de 1% gera alerta mensal",
+    "en": "difference above 1% raises a monthly alert"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Mole.sql ensina a consultar dados e Beaver.flow, a movê-los. Elephant.gov ensina a confiar neles: quem responde por cada número, de onde ele veio, quem pode ver e como provar que está certo, inclusive quando quem decide é um modelo de IA.",
+   "en": "Mole.sql teaches you to query data and Beaver.flow, to move it. Elephant.gov teaches you to trust it: who answers for each number, where it came from, who may see it and how to prove it's right, even when the one deciding is an AI model."
+  },
+  "publico": {
+   "pt": "Ninguém precisa de pré-requisito. Já ter lidado com planilhas ou relatórios ajuda.",
+   "en": "No prerequisites needed. Having dealt with spreadsheets or reports helps."
+  },
+  "lugar": {
+   "pt": "Trilha de Dados e IA, depois do Orca.ml, fechando a trilha.",
+   "en": "Data & AI track, after Orca.ml, closing the track."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do dado perdido ao comitê de governança",
+   "en": "Four acts, from a lost dataset to a governance council"
+  },
+  "texto": {
+   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
+   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Descobrir",
+    "en": "Discover"
+   },
+   "desc": {
+    "pt": "Entender por que governar dados, inventariar o que existe e dar nome e significado a cada coisa.",
+    "en": "Understand why data needs governing, inventory what exists and give each thing a name and meaning."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Fundamentar",
+    "en": "Lay foundations"
+   },
+   "desc": {
+    "pt": "Definir quem responde por cada dado, medir qualidade e criar uma fonte única de referência.",
+    "en": "Define who answers for each dataset, measure quality and create a single reference source."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Investigar",
+    "en": "Investigate"
+   },
+   "desc": {
+    "pt": "Seguir a linhagem, proteger dados pessoais e controlar quem acessa o quê.",
+    "en": "Follow lineage, protect personal data and control who accesses what."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Entregar",
+    "en": "Deliver"
+   },
+   "desc": {
+    "pt": "Governar modelos de IA, montar controles auditáveis e propor um plano de governança.",
+    "en": "Govern AI models, set up auditable controls and propose a governance plan."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Trust",
+   "ato": 1,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "Valor e responsabilidades",
+    "en": "Value and responsibilities"
+   },
+   "missao": {
+    "pt": "Mostrar quanto custa um número em que ninguém confia.",
+    "en": "Show what a number nobody trusts actually costs."
+   },
+   "sabe": {
+    "pt": "Explicar o valor da governança e quem tem qual responsabilidade.",
+    "en": "Explain the value of governance and who holds which responsibility."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Inventory",
+   "ato": 1,
+   "icone": "lista",
+   "comp": {
+    "pt": "Inventário e catálogo",
+    "en": "Inventory and catalogue"
+   },
+   "missao": {
+    "pt": "Catalogar as fontes de dados esquecidas no Arquivo.",
+    "en": "Catalogue the data sources forgotten in the Archive."
+   },
+   "sabe": {
+    "pt": "Montar um inventário e um catálogo de dados que as pessoas usam.",
+    "en": "Build a data inventory and catalogue people actually use."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Metadata",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Metadados e glossário",
+    "en": "Metadata and glossary"
+   },
+   "missao": {
+    "pt": "Escrever no glossário o que “cliente ativo” quer dizer.",
+    "en": "Write down in the glossary what “active customer” means."
+   },
+   "sabe": {
+    "pt": "Documentar metadados e manter um glossário de termos de negócio.",
+    "en": "Document metadata and keep a business glossary."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Ownership",
+   "ato": 2,
+   "icone": "cracha",
+   "comp": {
+    "pt": "Owner, steward e RACI",
+    "en": "Owner, steward and RACI"
+   },
+   "missao": {
+    "pt": "Definir quem responde pela tabela de clientes.",
+    "en": "Decide who answers for the customer table."
+   },
+   "sabe": {
+    "pt": "Distribuir papéis de dono e guardião com uma matriz RACI.",
+    "en": "Assign owner and steward roles with a RACI matrix."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Quality",
+   "ato": 2,
+   "icone": "alvo",
+   "comp": {
+    "pt": "Dimensões e regras de qualidade",
+    "en": "Quality dimensions and rules"
+   },
+   "missao": {
+    "pt": "Criar regras que pegam CPF vazio e data impossível.",
+    "en": "Create rules that catch empty IDs and impossible dates."
+   },
+   "sabe": {
+    "pt": "Medir qualidade por dimensões e escrever regras verificáveis.",
+    "en": "Measure quality by dimension and write verifiable rules."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Master",
+   "ato": 2,
+   "icone": "estrela-esquema",
+   "comp": {
+    "pt": "Dados mestres e referência",
+    "en": "Master and reference data"
+   },
+   "missao": {
+    "pt": "Unificar três cadastros diferentes do mesmo fornecedor.",
+    "en": "Merge three different records of the same supplier."
+   },
+   "sabe": {
+    "pt": "Criar uma fonte mestre de referência e resolver duplicidades.",
+    "en": "Create a master reference source and resolve duplicates."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Lineage",
+   "ato": 3,
+   "icone": "cascata",
+   "comp": {
+    "pt": "Origem e transformação",
+    "en": "Origin and transformation"
+   },
+   "missao": {
+    "pt": "Rastrear de onde veio o número do relatório da diretoria.",
+    "en": "Trace where the board report's number came from."
+   },
+   "sabe": {
+    "pt": "Mapear a linhagem de um dado da origem até o relatório.",
+    "en": "Map a dataset's lineage from source to report."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Privacy",
+   "ato": 3,
+   "icone": "cadeado",
+   "comp": {
+    "pt": "Privacidade e bases legais",
+    "en": "Privacy and legal bases"
+   },
+   "missao": {
+    "pt": "Descobrir quais campos são dados pessoais e por que são guardados.",
+    "en": "Find out which fields are personal data and why they are kept."
+   },
+   "sabe": {
+    "pt": "Identificar dados pessoais e ligar cada uso a uma base legal.",
+    "en": "Identify personal data and link each use to a legal basis."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Access",
+   "ato": 3,
+   "icone": "cracha",
+   "comp": {
+    "pt": "Classificação e controle de acesso",
+    "en": "Classification and access control"
+   },
+   "missao": {
+    "pt": "Classificar documentos e liberar só o necessário para cada área.",
+    "en": "Classify documents and grant each area only what it needs."
+   },
+   "sabe": {
+    "pt": "Classificar dados por sensibilidade e aplicar privilégio mínimo.",
+    "en": "Classify data by sensitivity and apply least privilege."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "AI",
+   "ato": 4,
+   "icone": "robo",
+   "comp": {
+    "pt": "Inventário de modelos e avaliação de risco",
+    "en": "Model inventory and risk assessment"
+   },
+   "missao": {
+    "pt": "Listar os modelos em uso e avaliar o risco de cada um.",
+    "en": "List the models in use and assess each one's risk."
+   },
+   "sabe": {
+    "pt": "Manter um inventário de modelos de IA e classificar riscos.",
+    "en": "Keep an AI model inventory and classify risks."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Controls",
+   "ato": 4,
+   "icone": "painel",
+   "comp": {
+    "pt": "Controles, auditoria e indicadores",
+    "en": "Controls, auditing and indicators"
+   },
+   "missao": {
+    "pt": "Montar um controle que a auditoria consiga verificar.",
+    "en": "Build a control the auditors can verify."
+   },
+   "sabe": {
+    "pt": "Desenhar controles, evidências de auditoria e indicadores de governança.",
+    "en": "Design controls, audit evidence and governance indicators."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Council",
+   "ato": 4,
+   "icone": "pessoas",
+   "comp": {
+    "pt": "Comitê e plano de governança",
+    "en": "Council and governance plan"
+   },
+   "missao": {
+    "pt": "Propor ao comitê o plano de governança do Arquivo.",
+    "en": "Propose the Archive's governance plan to the council."
+   },
+   "sabe": {
+    "pt": "Montar um plano de governança com prioridades, papéis e metas.",
+    "en": "Build a governance plan with priorities, roles and targets."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Ler o caso e achar o problema.",
+    "en": "Read the case and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Dizer o que deve acontecer.",
+    "en": "Say what should happen."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Experimentar",
+    "en": "Experiment"
+   },
+   "desc": {
+    "pt": "Mexer no catálogo e nas regras.",
+    "en": "Work in the catalogue and the rules."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Interpretar",
+    "en": "Interpret"
+   },
+   "desc": {
+    "pt": "Explicar o resultado e o limite.",
+    "en": "Explain the result and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "Dois faturamentos oficiais",
+   "en": "Two official revenues"
+  },
+  "cena": {
+   "pt": "Vendas e Financeiro levam para a mesma reunião indicadores de faturamento diferentes, e os dois juram que o seu é o oficial.",
+   "en": "Sales and Finance bring different revenue figures to the same meeting, and both swear theirs is the official one."
+  },
+  "acao": {
+   "pt": "Você rastreia a origem de cada número, define a métrica oficial, registra o responsável e propõe um controle verificável.",
+   "en": "You trace where each number comes from, define the official metric, record the owner and propose a verifiable control."
+  },
+  "criterio": {
+   "pt": "A definição oficial está escrita, tem um responsável, a diferença é explicada pela origem e o controle pode ser conferido por outra pessoa.",
+   "en": "The official definition is written down, has an owner, the difference is explained by its origin and someone else can check the control."
+  },
+  "transferencia": {
+   "pt": "Agora o mesmo número alimenta um modelo de previsão. O que entra no inventário de IA?",
+   "en": "Now the same number feeds a forecasting model. What goes into the AI inventory?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você no Arquivo",
+  "en": "Who is with you at the Archive"
+ },
+ "personagens": [
+  {
+   "nome": "Elephant",
+   "arte": "p-elephant",
+   "cor": "#d9a441",
+   "papel": {
+    "pt": "Guia · arquivista-chefe",
+    "en": "Guide · chief archivist"
+   },
+   "desc": {
+    "pt": "Nunca esquece de onde um dado veio. Mostra o mapa do Arquivo e pergunta quem responde por cada número, mas deixa a decisão com você.",
+    "en": "Never forgets where a piece of data came from. She shows the Archive map and asks who answers for each number, but leaves the decision to you."
+   }
+  },
+  {
+   "nome": "Rafa",
+   "arte": "p-aprendiz",
+   "cor": "#8fd0a8",
+   "papel": {
+    "pt": "Aprendiz · analista novo",
+    "en": "Apprentice · new analyst"
+   },
+   "desc": {
+    "pt": "Copia a planilha que achou e segue em frente. As hipóteses incompletas dele são o ponto de partida das missões.",
+    "en": "Copies whatever spreadsheet he finds and moves on. His incomplete hypotheses are where missions start."
+   }
+  },
+  {
+   "nome": "Dra. Celeste",
+   "arte": "p-mentora",
+   "cor": "#e8c8a0",
+   "papel": {
+    "pt": "Mentora de campo · auditora",
+    "en": "Field mentor · auditor"
+   },
+   "desc": {
+    "pt": "Pede evidência de tudo. Questiona cada resultado: quem aprovou? Onde está o registro? Isso vale para a lei de hoje?",
+    "en": "Asks for evidence of everything. She questions every result: who approved it? Where's the record? Does this hold under today's law?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Um plano de governança para o Arquivo",
+   "en": "A governance plan for the Archive"
+  },
+  "texto": {
+   "pt": "Construir um plano de governança de dados e de IA para uma organização fictícia, com inventário, políticas, riscos e evidências.",
+   "en": "Build a data and AI governance plan for a fictional organisation, with inventory, policies, risks and evidence."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "ev": {
+    "pt": "Identifica o conceito certo e separa exemplos de contraexemplos.",
+    "en": "Identifies the right concept and tells examples from counterexamples."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicar",
+    "en": "Apply"
+   },
+   "ev": {
+    "pt": "Resolve um problema guiado e confere o resultado.",
+    "en": "Solves a guided problem and checks the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "ev": {
+    "pt": "Resolve uma situação inédita com critérios explícitos.",
+    "en": "Solves a new situation with explicit criteria."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Avaliar",
+    "en": "Evaluate"
+   },
+   "ev": {
+    "pt": "Justifica escolhas, limites, evidências e alternativas.",
+    "en": "Justifies choices, limits, evidence and alternatives."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "O certificado depende das competências essenciais, e XP não substitui domínio. Não equivale a uma qualificação profissional regulamentada.",
+  "en": "The certificate depends on the essential competencies, and XP never replaces mastery. It is not a regulated professional qualification."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz quatro mundos com um catálogo fictício, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings four worlds with a fictional catalogue, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Trust",
+   "Inventory",
+   "Quality",
+   "Lineage"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Simulação não é parecer jurídico",
+  "en": "A simulation isn't legal advice"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Lei com data e lugar",
+    "en": "Law with a date and a place"
+   },
+   "d": {
+    "pt": "Legislação muda por país e por época. O jogo revisa as regras com frequência e nunca se apresenta como parecer jurídico.",
+    "en": "Legislation changes by country and over time. The game reviews its rules often and never presents itself as legal advice."
+   }
+  },
+  {
+   "t": {
+    "pt": "Registros fictícios",
+    "en": "Fictional records"
+   },
+   "d": {
+    "pt": "Catálogo, pessoas e empresas são inventados. Nenhum dado real entra no Arquivo.",
+    "en": "Catalogue, people and companies are made up. No real data enters the Archive."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.",
+    "en": "No mandatory timer, no ranking, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, mapas de linhagem com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.",
+    "en": "Keyboard and visible focus, lineage maps with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
+   }
+  }
+ ]
+}

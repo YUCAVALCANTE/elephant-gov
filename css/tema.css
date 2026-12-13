@@ -1,0 +1,53 @@
+/* Elephant.gov · o Arquivo Atlas, arquivo vivo e mapas de conhecimento
+   Verde profundo #0f241c, ocre #d9a441, verde-claro #8fd0a8, papel #f2ead6 (GDD: verde profundo e ocre). */
+:root {
+  --fundo: #0f241c;
+  --painel: #153026;
+  --painel-2: #1b3b2f;
+  --destaque: #d9a441;
+  --destaque-txt: #e6b85e;
+  --sobre-destaque: #0f241c;
+  --segunda: #5fae84;
+  --segunda-txt: #99dbb4;
+  --tinta: #f2ead6;
+  --suave: #c4ccc2;
+  --linha: rgba(242, 234, 214, .13);
+  --alerta: #f2a38a;
+  --titulo: "Libre Caslon Text", Georgia, serif;
+  --fonte: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+h1 { font-weight: 700; letter-spacing: -.02em; }
+h2 { font-weight: 700; }
+
+/* Elephant balança, abana as orelhas, pisca e ergue a ficha com a tromba */
+.elefante { animation: balanca 4s ease-in-out infinite; }
+@keyframes balanca { 0%, 100% { transform: translate(214px, 236px); } 50% { transform: translate(214px, 232px); } }
+.orelha { transform-box: fill-box; }
+.oe { transform-origin: right center; animation: orelha-e 3.4s ease-in-out infinite; }
+.od { transform-origin: left center; animation: orelha-d 3.4s ease-in-out infinite; }
+@keyframes orelha-e { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+@keyframes orelha-d { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+.tromba { transform-box: view-box; transform-origin: 0 -10px; animation: ergue 4s ease-in-out infinite; }
+@keyframes ergue { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
+@keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.livros rect { animation: brilha 5s ease-in-out infinite; }
+.livros rect:nth-child(2n) { animation-delay: -2s; }
+@keyframes brilha { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+.trilha { animation: corre 1.6s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -20; } }
+.orbita { transform-box: fill-box; transform-origin: center; animation: gira 90s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* missão de exemplo: as duas origens se ligam, o número oficial aparece e o selo confirma */
+.demo .liga { animation: surge 5s ease-in-out infinite; }
+.demo .oficial { animation: surge 5s ease-in-out infinite .6s; }
+@keyframes surge { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
+.demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 5s ease-in-out infinite; }
+@keyframes carimbo { 0%, 55% { transform: translate(206px, 152px) scale(0); } 65% { transform: translate(206px, 152px) scale(1.15); } 70%, 100% { transform: translate(206px, 152px) scale(1); } }
+
+/* cartões da ementa como fichas de arquivo */
+.mundo details { border-radius: 2px 14px 2px 2px; border-left: 3px solid var(--destaque); }
+.atos .num { border-radius: 2px; }
