@@ -1,0 +1,16 @@
+{
+  "name": "Elephant.gov · Code Fauna",
+  "short_name": "Elephant.gov",
+  "start_url": "/elephant-gov/",
+  "scope": "/elephant-gov/",
+  "display": "standalone",
+  "background_color": "#0f241c",
+  "theme_color": "#0f241c",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

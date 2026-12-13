@@ -1,0 +1,8 @@
+<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g font-family="Roboto Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">
+<rect x="14" y="20" width="90" height="44" rx="5" fill="#17352a" stroke="#8fd0a8" stroke-width="2"/><text x="59" y="38" fill="#8fd0a8">Vendas</text><text x="59" y="54" fill="#f2ead6">4,1 mi</text>
+<rect x="14" y="120" width="90" height="44" rx="5" fill="#17352a" stroke="#e8c8a0" stroke-width="2"/><text x="59" y="138" fill="#e8c8a0">Financeiro</text><text x="59" y="154" fill="#f2ead6">3,8 mi</text>
+<g class="liga"><path d="M104 42 C140 42 140 92 164 92M104 142 C140 142 140 92 164 92" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="5 4"/></g>
+<g class="oficial"><rect x="164" y="70" width="84" height="44" rx="5" fill="#d9a441" stroke="#08130e" stroke-width="2.5"/><text x="206" y="88" fill="#0f241c">oficial</text><text x="206" y="104" fill="#0f241c">3,8 mi</text></g>
+<g class="selo" transform="translate(206 152)"><circle r="17" fill="#8fd0a8" stroke="#08130e" stroke-width="3"/><path d="m-7 0 5 5 9-10" fill="none" stroke="#08130e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></svg>
