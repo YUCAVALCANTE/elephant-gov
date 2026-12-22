@@ -60,3 +60,4 @@ h2 { font-weight: 700; }
 .no[aria-pressed="true"] { box-shadow: 0 0 0 8px rgba(217, 164, 65, .22), 0 0 26px rgba(217, 164, 65, .5); }
 .placa { border-radius: 10px; box-shadow: 0 0 0 1px rgba(217, 164, 65, .45), 0 24px 60px rgba(0, 0, 0, .4); }
 .hero-txt { border-radius: 10px; box-shadow: 0 0 0 1px rgba(217, 164, 65, .35); }
+.pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
