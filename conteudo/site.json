@@ -469,8 +469,8 @@
    "arte": "p-aprendiz",
    "cor": "#8fd0a8",
    "papel": {
-    "pt": "Aprendiz · analista novo",
-    "en": "Apprentice · new analyst"
+    "pt": "Aprendiz · calau, analista novo",
+    "en": "Apprentice · hornbill, new analyst"
    },
    "desc": {
     "pt": "Copia a planilha que achou e segue em frente. As hipóteses incompletas dele são o ponto de partida das missões.",
@@ -482,8 +482,8 @@
    "arte": "p-mentora",
    "cor": "#e8c8a0",
    "papel": {
-    "pt": "Mentora de campo · auditora",
-    "en": "Field mentor · auditor"
+    "pt": "Mentora de campo · hipopótamo, auditora",
+    "en": "Field mentor · hippo, auditor"
    },
    "desc": {
     "pt": "Pede evidência de tudo. Questiona cada resultado: quem aprovou? Onde está o registro? Isso vale para a lei de hoje?",
