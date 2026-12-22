@@ -49,5 +49,14 @@ h2 { font-weight: 700; }
 @keyframes carimbo { 0%, 55% { transform: translate(206px, 152px) scale(0); } 65% { transform: translate(206px, 152px) scale(1.15); } 70%, 100% { transform: translate(206px, 152px) scale(1); } }
 
 /* cartões da ementa como fichas de arquivo */
-.mundo details { border-radius: 2px 14px 2px 2px; border-left: 3px solid var(--destaque); }
-.atos .num { border-radius: 2px; }
+
+/* ---------- Cenário (v2) ---------- */
+:root { --mapa-fundo: #153026; --trilha-base: rgba(217, 164, 65, .2); --trilha-luz: #d9a441; --trilha-larg: 5; --trilha-dash: 1 0;
+  --pulso: #f2c96b; --no-fundo: #0f241c; --no-borda: #d9a441; --no-raio: 10px; --rodape: #0b1c15; --vidro: 80%; --raio-mapa: 10px; }
+.t-luz { animation: none; }
+.el-ficha { animation: el-ficha 8s ease-in-out infinite; }
+@keyframes el-ficha { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+.el-lamp circle:first-of-type { animation: cf-acende 4s ease-in-out infinite; }
+.no[aria-pressed="true"] { box-shadow: 0 0 0 8px rgba(217, 164, 65, .22), 0 0 26px rgba(217, 164, 65, .5); }
+.placa { border-radius: 10px; box-shadow: 0 0 0 1px rgba(217, 164, 65, .45), 0 24px 60px rgba(0, 0, 0, .4); }
+.hero-txt { border-radius: 10px; box-shadow: 0 0 0 1px rgba(217, 164, 65, .35); }
