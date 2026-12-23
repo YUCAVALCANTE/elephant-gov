@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Inventário e catálogo: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 2 do Elephant.gov: Montar um inventário e um catálogo de dados que as pessoas usam. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/02/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inventário e catálogo: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 2 do Elephant.gov: Montar um inventário e um catálogo de dados que as pessoas usam. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/02/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Inventário e catálogo",
+  "description": "Mundo 2 do Elephant.gov: Montar um inventário e um catálogo de dados que as pessoas usam. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/02/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ativo de dados",
+   "Inventário",
+   "Catálogo de dados",
+   "Atualização",
+   "Dado na sombra",
+   "Ponto único de falha"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Inventário e catálogo",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/02/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 2</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 2 · <span lang="en">Inventory</span></p>
+    <h1>Inventário e catálogo</h1>
+    <p class="sub">Catalogar as fontes de dados esquecidas no Arquivo. Ao final, você vai saber: montar um inventário e um catálogo de dados que as pessoas usam.</p>
+    <p><a class="btn" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 2.1</p>
+      <h2 id="c0">O que existe no Arquivo</h2>
+      <p class="caso">Ninguém sabe ao certo quantas bases de dados o Arquivo tem. A Elephant abriu as gavetas e achou de tudo: sistemas, planilhas, arquivos de texto e até um caderno.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>inventário de dados</strong> é a lista do que existe: cada conjunto de dados, onde fica, o que contém e quem usa. Não precisa ser perfeito no primeiro dia; precisa existir e ser atualizado.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Ativo de dados</dt><dd>Um conjunto de dados que tem valor para a organização: uma tabela, uma planilha, um arquivo.</dd></div>
+          <div><dt>Inventário</dt><dd>A lista dos ativos de dados, com o mínimo para achar cada um.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Inventário é a lista do que existe: <strong>nome, local, conteúdo e quem usa</strong>. Planilha também conta.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What exists in the Archive. An inventory is the list of what exists: <strong>name, location, content and who uses it</strong>. Spreadsheets count too.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 2.2</p>
+      <h2 id="c1">Uma ficha de catálogo que ajuda</h2>
+      <p class="caso">Rafa achou no catálogo uma ficha chamada “tabela_final_v2” sem mais nada escrito. Ele precisa de dados de clientes e não sabe se pode usar aquela.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>catálogo de dados</strong> é o inventário que as pessoas conseguem pesquisar. Uma boa ficha responde: o que é, de onde vem, quem responde, quando foi atualizada e se pode ser usada para o quê.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Catálogo de dados</dt><dd>Lugar pesquisável com uma ficha para cada ativo de dados.</dd></div>
+          <div><dt>Atualização</dt><dd>Quando o dado foi carregado pela última vez.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Uma boa ficha de catálogo diz <strong>o que é, quem responde, quando foi atualizada</strong> e para que pode ser usada.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A catalogue card that helps. A good catalogue card says <strong>what it is, who answers for it, when it was updated</strong> and what it can be used for.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 2.3</p>
+      <h2 id="c2">As planilhas na sombra</h2>
+      <p class="caso">A Dra. Celeste descobriu que o relatório de metas da diretoria vem de uma planilha no computador de uma pessoa só, que sai de férias amanhã. Ninguém sabe atualizar.</p>
+      <h3>A ideia</h3>
+      <p><strong>Dados na sombra</strong> são planilhas e bases criadas fora dos sistemas oficiais, muitas vezes por boa razão (o sistema não atendia). O problema não é existir; é ninguém saber que existe, quem cuida e de onde vem.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Dado na sombra</dt><dd>Dado usado no trabalho que não está no inventário nem tem responsável conhecido.</dd></div>
+          <div><dt>Ponto único de falha</dt><dd>Quando tudo depende de uma pessoa ou arquivo só.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Dado na sombra não se proíbe: <strong>traz para a luz</strong>, com registro, cópia e responsável.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The shadow spreadsheets. Shadow data isn&#x27;t banned: it&#x27;s <strong>brought into the light</strong>, with a record, a copy and an owner.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

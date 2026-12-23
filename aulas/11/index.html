@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Controles, auditoria e indicadores: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 11 do Elephant.gov: Desenhar controles, evidências de auditoria e indicadores de governança. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/11/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Controles, auditoria e indicadores: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 11 do Elephant.gov: Desenhar controles, evidências de auditoria e indicadores de governança. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/11/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Controles, auditoria e indicadores",
+  "description": "Mundo 11 do Elephant.gov: Desenhar controles, evidências de auditoria e indicadores de governança. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/11/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Preventivo",
+   "Detectivo",
+   "Corretivo",
+   "Evidência",
+   "Trilha de auditoria",
+   "Cobertura",
+   "Indicador de resultado"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Controles, auditoria e indicadores",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/11/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 11</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 11 · <span lang="en">Controls</span></p>
+    <h1>Controles, auditoria e indicadores</h1>
+    <p class="sub">Montar um controle que a auditoria consiga verificar. Ao final, você vai saber: desenhar controles, evidências de auditoria e indicadores de governança.</p>
+    <p><a class="btn" href="../../#/mundo/11">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 11.1</p>
+      <h2 id="c0">Prevenir ou detectar</h2>
+      <p class="caso">A Elephant lista os controles que o Arquivo já tem: um campo que não aceita data futura, um relatório semanal de duplicados, uma aprovação antes de dar acesso. “Uns impedem o erro, outros o encontram depois”, diz ela.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>controle preventivo</strong> impede o problema de acontecer (validação no cadastro, aprovação antes do acesso). Um <strong>controle detectivo</strong> encontra o problema depois (relatório de exceções, revisão de acessos). Um <strong>corretivo</strong> conserta o que foi achado. Bom plano combina os três: prevenir o que dá, detectar o que escapa.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Preventivo</dt><dd>Impede o erro antes.</dd></div>
+          <div><dt>Detectivo</dt><dd>Encontra o erro depois.</dd></div>
+          <div><dt>Corretivo</dt><dd>Conserta o erro encontrado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Combine controles: <strong>preventivo</strong> impede, <strong>detectivo</strong> encontra, <strong>corretivo</strong> conserta.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Prevent or detect. Combine controls: <strong>preventive</strong> stops, <strong>detective</strong> finds, <strong>corrective</strong> fixes.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 11.2</p>
+      <h2 id="c1">A evidência que a auditoria pede</h2>
+      <p class="caso">A Dra. Celeste vai auditar o controle “revisão mensal de acessos”. O responsável diz: “eu faço todo mês, pode confiar”. Ela sorri: “Então me mostre.”</p>
+      <h3>A ideia</h3>
+      <p>Para a auditoria, controle que não deixa <strong>evidência</strong> não aconteceu. Evidência boa é <strong>datada</strong>, mostra <strong>quem fez</strong>, <strong>o que foi conferido</strong> e <strong>o que se decidiu</strong>, e pode ser refeita por outra pessoa. Um e-mail “tudo certo” não é evidência; a lista revisada com as decisões, sim.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Evidência</dt><dd>Registro que prova que o controle foi feito.</dd></div>
+          <div><dt>Trilha de auditoria</dt><dd>Histórico de quem fez o quê e quando.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Controle sem <strong>evidência</strong> não aconteceu: datada, com quem, o que foi conferido e o que se decidiu.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The evidence the audit asks for. A control without <strong>evidence</strong> didn&#x27;t happen: dated, with who, what was checked and what was decided.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 11.3</p>
+      <h2 id="c2">Indicadores de governança</h2>
+      <p class="caso">A diretoria pergunta: “a governança está funcionando?”. O Rafa ia responder com o número de reuniões feitas. A Elephant sugere indicadores que mostrem resultado, não esforço.</p>
+      <h3>A ideia</h3>
+      <p>Indicadores de governança mostram <strong>cobertura</strong> (quantos dados críticos têm dono, ficha e regra), <strong>qualidade</strong> (as dimensões medidas contra o limite) e <strong>resultado</strong> (menos incidentes, menos retrabalho). Número de reuniões mede esforço; o que importa é o efeito.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Cobertura</dt><dd>Parte dos dados críticos com dono, ficha e regras.</dd></div>
+          <div><dt>Indicador de resultado</dt><dd>Mostra o efeito: menos incidentes, menos retrabalho.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Meça governança por <strong>cobertura, qualidade e resultado</strong>, não pelo número de reuniões.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Governance indicators. Measure governance by <strong>coverage, quality and outcome</strong>, not by number of meetings.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Mundo 10</a> <a href="../12/">Mundo 12 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

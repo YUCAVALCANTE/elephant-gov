@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Classificação e acesso: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 9 do Elephant.gov: Classificar dados por sensibilidade e aplicar privilégio mínimo. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/09/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Classificação e acesso: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 9 do Elephant.gov: Classificar dados por sensibilidade e aplicar privilégio mínimo. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/09/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Classificação e acesso",
+  "description": "Mundo 9 do Elephant.gov: Classificar dados por sensibilidade e aplicar privilégio mínimo. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/09/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Classificação",
+   "Restrito",
+   "Menor privilégio",
+   "Acesso por papel",
+   "Revisão de acessos",
+   "Acesso órfão"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Classificação e acesso",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/09/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 9</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 9 · <span lang="en">Access</span></p>
+    <h1>Classificação e acesso</h1>
+    <p class="sub">Classificar documentos e liberar só o necessário para cada área. Ao final, você vai saber: classificar dados por sensibilidade e aplicar privilégio mínimo.</p>
+    <p><a class="btn" href="../../#/mundo/9">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 9.1</p>
+      <h2 id="c0">Público, interno, confidencial, restrito</h2>
+      <p class="caso">Na mesa da Elephant há uma pilha de documentos sem etiqueta: o cardápio do refeitório, a folha de pagamento, o manual de boas-vindas, os laudos médicos dos funcionários. Cada um precisa de um nível.</p>
+      <h3>A ideia</h3>
+      <p><strong>Classificar a informação</strong> é dar a cada dado um nível de proteção conforme o dano que causaria se vazasse. Um esquema comum tem quatro níveis: <strong>público</strong> (pode sair), <strong>interno</strong> (só para quem trabalha aqui), <strong>confidencial</strong> (só para algumas áreas) e <strong>restrito</strong> (poucas pessoas nomeadas; vazamento causaria dano grave).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Classificação</dt><dd>Nível de proteção pelo dano de um vazamento.</dd></div>
+          <div><dt>Restrito</dt><dd>O nível mais alto: poucas pessoas nomeadas.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Classifique pelo <strong>dano do vazamento</strong>: público, interno, confidencial, restrito.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Public, internal, confidential, restricted. Classify by <strong>the harm of a leak</strong>: public, internal, confidential, restricted.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 9.2</p>
+      <h2 id="c1">Só o necessário</h2>
+      <p class="caso">O Rafa pediu acesso “a tudo” para fazer um relatório de vendas por região. Ele não entende por que a Elephant só liberou uma parte.</p>
+      <h3>A ideia</h3>
+      <p><strong>Menor privilégio</strong>: cada pessoa recebe só o acesso necessário para a sua tarefa, pelo tempo necessário. Acesso amplo “por via das dúvidas” aumenta o estrago de um erro, de uma senha roubada ou de um vazamento. Acesso se concede por <strong>papel</strong> (o cargo, a função), não pessoa por pessoa.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Menor privilégio</dt><dd>Só o acesso necessário, pelo tempo necessário.</dd></div>
+          <div><dt>Acesso por papel</dt><dd>Permissões ligadas à função, não à pessoa.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> <strong>Menor privilégio</strong>: só o acesso necessário, por papel, e ele muda quando o papel muda.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Only what&#x27;s needed. <strong>Least privilege</strong>: only the access needed, by role, and it changes when the role changes.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 9.3</p>
+      <h2 id="c2">Desafio do ato: a revisão de acessos</h2>
+      <p class="caso">Fim do terceiro ato. A Dra. Celeste trouxe a lista de quem acessa a base de clientes: 48 pessoas. Ninguém revisa desde o ano passado. Ela quer sua decisão, o porquê e o limite.</p>
+      <h3>A ideia</h3>
+      <p>A <strong>revisão de acessos</strong> é periódica: o <strong>dono</strong> do dado confere, pessoa por pessoa, se aquele acesso ainda faz sentido, e retira o que sobra. Ela junta os três mundos do ato: saber o que é o dado (linhagem e classificação), por que é tratado (privacidade) e quem pode ver (acesso).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Revisão de acessos</dt><dd>Conferência periódica, pelo dono, de quem acessa o quê.</dd></div>
+          <div><dt>Acesso órfão</dt><dd>Acesso de quem saiu ou mudou de função e ficou esquecido.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Revisão de acessos: o <strong>dono</strong> confere cada acesso pelo <strong>papel</strong>, retira o que sobra e <strong>registra</strong>. Limite: saída tira acesso na hora, não só na revisão.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Act challenge: the access review. Access review: the <strong>owner</strong> checks each access by <strong>role</strong>, removes what&#x27;s left over and <strong>records</strong> it. Limit: departures remove access at once, not just at review time.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../08/">‹ Mundo 8</a> <a href="../10/">Mundo 10 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

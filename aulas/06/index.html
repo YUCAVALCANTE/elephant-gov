@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Dados mestres e referência: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 6 do Elephant.gov: Criar uma fonte mestre de referência e resolver duplicidades. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/06/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dados mestres e referência: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 6 do Elephant.gov: Criar uma fonte mestre de referência e resolver duplicidades. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Dados mestres e referência",
+  "description": "Mundo 6 do Elephant.gov: Criar uma fonte mestre de referência e resolver duplicidades. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Dado mestre",
+   "Dado transacional",
+   "Dado de referência",
+   "Registro de ouro",
+   "Regra de sobrevivência",
+   "Tabela de referência",
+   "Mapeamento"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Dados mestres e referência",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 6</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 6 · <span lang="en">Master</span></p>
+    <h1>Dados mestres e referência</h1>
+    <p class="sub">Unificar três cadastros diferentes do mesmo fornecedor. Ao final, você vai saber: criar uma fonte mestre de referência e resolver duplicidades.</p>
+    <p><a class="btn" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 6.1</p>
+      <h2 id="c0">Mestre, transação e referência</h2>
+      <p class="caso">No Arquivo, alguns dados mudam a cada minuto (as vendas), outros quase nunca (o cadastro do fornecedor) e outros são listas que todo mundo usa (os estados do Brasil). A Elephant quer que você separe os três.</p>
+      <h3>A ideia</h3>
+      <p><strong>Dados mestres</strong> descrevem as coisas centrais do negócio: clientes, fornecedores, produtos. <strong>Dados transacionais</strong> registram eventos: uma venda, um pagamento. <strong>Dados de referência</strong> são listas padronizadas que classificam os outros: estados, moedas, códigos de produto.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Dado mestre</dt><dd>As “coisas” do negócio: cliente, fornecedor, produto.</dd></div>
+          <div><dt>Dado transacional</dt><dd>Eventos com data: venda, pagamento, entrega.</dd></div>
+          <div><dt>Dado de referência</dt><dd>Listas-padrão: estados, moedas, unidades.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> <strong>Mestre</strong> = as coisas; <strong>transacional</strong> = os eventos; <strong>referência</strong> = as listas-padrão que classificam.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Master, transaction and reference. <strong>Master</strong> = the things; <strong>transactional</strong> = the events; <strong>reference</strong> = the standard lists that classify.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 6.2</p>
+      <h2 id="c1">Três cadastros, um fornecedor</h2>
+      <p class="caso">O Rafa achou o mesmo fornecedor três vezes, em Compras, no Financeiro e no Jurídico, cada um com um nome e um telefone. Pagamentos estão indo para a conta errada. Hora de criar o registro de ouro.</p>
+      <h3>A ideia</h3>
+      <p>Quando o mesmo mestre aparece em vários sistemas, a solução é o <strong>registro de ouro</strong> (golden record): uma versão única e confiável, montada com regras de <strong>sobrevivência</strong> (de que fonte vem cada campo) e uma <strong>chave</strong> que liga as cópias. O CNPJ é uma boa chave; o nome, não.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Registro de ouro</dt><dd>A versão única e confiável de um dado mestre.</dd></div>
+          <div><dt>Regra de sobrevivência</dt><dd>Diz de que fonte vem cada campo do registro de ouro.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Duplicados viram um <strong>registro de ouro</strong>, ligado por <strong>chave única</strong> e montado com <strong>regras de sobrevivência</strong>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Three records, one supplier. Duplicates become a <strong>golden record</strong>, linked by a <strong>unique key</strong> and built with <strong>survivorship rules</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 6.3</p>
+      <h2 id="c2">Desafio do ato: a lista de categorias</h2>
+      <p class="caso">Fim do segundo ato. Cada loja do grupo inventou sua lista de categorias de produto: “Papelaria”, “papelaria e escritório”, “PAP”. Os relatórios por categoria não fecham. A Dra. Celeste quer sua decisão, o porquê e o limite.</p>
+      <h3>A ideia</h3>
+      <p>Este é um caso de <strong>dado de referência</strong>: uma lista que classifica os outros. Ela precisa de <strong>um dono</strong>, <strong>uma versão oficial</strong> e <strong>regras de qualidade</strong> para quem cadastra produto. Aqui você junta os três mundos do ato.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Tabela de referência</dt><dd>A lista oficial de valores permitidos, com dono e versão.</dd></div>
+          <div><dt>Mapeamento</dt><dd>A ligação de cada valor antigo ao valor oficial.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Dado de referência precisa de <strong>dono, versão oficial, mapeamento e regra no cadastro</strong>. Limite: o passado mal classificado pede revisão.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Act challenge: the category list. Reference data needs <strong>an owner, an official version, mapping and a rule at sign-up</strong>. Limit: the misclassified past needs reviewing.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
