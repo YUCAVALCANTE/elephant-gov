@@ -96,6 +96,9 @@ body.em-foco .topo { display: none; }
 .el-cabeca-alegre { opacity: 0; }
 .elefante-vivo.feliz .el-cabeca-alegre { opacity: 1; }
 .elefante-vivo.feliz .el-cabeca { opacity: 0; }
+.el-cabeca-pensa, .el-cabeca-ficha { opacity: 0; }
+.elefante-vivo.pensa .el-cabeca-pensa, .elefante-vivo.com-ficha .el-cabeca-ficha { opacity: 1; }
+.elefante-vivo.pensa .el-cabeca, .elefante-vivo.com-ficha .el-cabeca { opacity: 0; }
 .el-orelha { transform-origin: 59% 13%; animation: orelha 7s ease-in-out infinite; }
 @keyframes respirar { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-.4%) scaleY(1.006); } }
 @keyframes respirar-cabeca { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-.6deg) translateY(-.4%); } }
@@ -103,10 +106,10 @@ body.em-foco .topo { display: none; }
 @keyframes orelha { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-5deg) scaleX(.97); } 90% { transform: rotate(1deg); } 94% { transform: rotate(-3deg); } }
 .elefante-vivo.feliz .el-cabeca-g { animation: feliz 1.6s ease-out; }
 .elefante-vivo.feliz .el-orelha { animation: orelha-feliz .5s ease-in-out 3; }
-.elefante-vivo.pensa .el-cabeca-g { animation: pensa 1.8s ease-in-out; }
+.elefante-vivo.pensa .el-cabeca-g { animation: pensa 2.6s ease-in-out; }
 @keyframes feliz { 0% { transform: rotate(0); } 25% { transform: rotate(-6deg) translateY(-2%); } 55% { transform: rotate(-4deg) translateY(-1%); } 100% { transform: rotate(0); } }
 @keyframes orelha-feliz { 50% { transform: rotate(-9deg) scaleX(.94); } }
-@keyframes pensa { 0% { transform: rotate(0); } 30%, 75% { transform: rotate(5deg) translateY(1.2%); } 100% { transform: rotate(0); } }
+@keyframes pensa { 0% { transform: rotate(0); } 25%, 80% { transform: rotate(4deg) translateY(1%); } 100% { transform: rotate(0); } }
 .sem-movimento *, .sem-movimento *::before, .sem-movimento *::after { animation: none !important; transition: none !important; }
 .sem-movimento .elefante-vivo.feliz .el-cabeca-g { transform: rotate(-4deg); }
 .sem-movimento .elefante-vivo.pensa .el-cabeca-g { transform: rotate(4deg); }
@@ -238,7 +241,7 @@ body.em-foco { padding-bottom: 0; }
 .foco-corpo h1:focus { outline: none; }
 .foco-corpo .sub { margin-top: -6px; }
 .foco-lado { position: relative; display: flex; flex-direction: column; min-height: 520px; }
-.caso-preso { background: var(--papel); color: var(--tinta); padding: 16px 18px 14px; box-shadow: var(--sombra); transform: rotate(1.2deg); margin: 6px 14px 0 18px; position: relative; font-size: .93rem; }
+.caso-preso { background: var(--papel); color: var(--tinta); padding: 16px 18px 14px; box-shadow: var(--sombra); transform: rotate(1.2deg); margin: 6px 14px 0 6px; position: relative; z-index: 22; font-size: .93rem; }
 .caso-preso::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6e0a0, #b8862e 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
 .caso-preso p { margin: 0 0 6px; }
 .caso-tit { font: 700 1.05rem var(--serifa); }
@@ -262,7 +265,7 @@ body.em-foco { padding-bottom: 0; }
 .piso { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0 21px calc(21px + env(safe-area-inset-bottom)); pointer-events: none; }
 .piso::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(21px + env(safe-area-inset-bottom)); background: var(--verde) url(../img/grao.jpg); background-blend-mode: multiply; }
 .piso-dentro { position: relative; }
-.piso-dentro { pointer-events: auto; height: 86px; background: var(--marrom) url(../img/grao.jpg); background-blend-mode: multiply; border-top: 2px solid #c9a04c; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 max(30px, calc((100% - 1100px) / 2)); box-shadow: 0 -4px 10px rgba(0, 0, 0, .35); }
+.piso-dentro { pointer-events: auto; height: 86px; background: var(--marrom) url(../img/grao.jpg); background-blend-mode: multiply; border-top: 2px solid #c9a04c; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 max(30px, calc((100% - 1100px) / 2)); box-shadow: 0 -8px 16px rgba(0, 0, 0, .5); }
 .piso-botoes { display: flex; gap: 14px; justify-content: flex-end; width: 100%; }
 
 /* fala, ideia, termos */
@@ -476,7 +479,10 @@ html.contraste .kicker { color: #ffe2a0; }
   .foco-corpo::before, .foco-corpo::after { display: none; }
   html { scroll-padding-bottom: 130px; }
   .topo-in { padding: 24px 22px 4px; gap: 8px; }
-  .voltar-cf .vt { display: none; }
+  /* no celular o rótulo fica visível, em duas linhas pequenas ao lado da seta */
+  .voltar-cf { height: 44px; padding: 0 12px 0 8px; border: 1.5px solid var(--ouro); border-radius: 22px; gap: 2px; flex: none; }
+  .voltar-cf span:first-child { font-size: 1.6rem; line-height: 1; margin-top: -3px; }
+  .voltar-cf .vt { display: inline; font-size: .8rem; font-weight: 600; }
   .marca { font-size: 1.15rem; }
   .topo-acoes { gap: 6px; }
   .casa, .volume { padding: 6px 20px 0; }
@@ -502,7 +508,7 @@ html.contraste .kicker { color: #ffe2a0; }
   .foco-lado { min-height: 0; }
   .lado-base { flex-direction: row; align-items: flex-end; margin-top: 18px; }
   .elefante-vivo.no-palco { width: 168px; flex: none; order: 1; }
-  .balao { order: 2; margin: 0 0 96px -30px; font-size: .95rem; padding: 10px 12px; align-self: auto; max-width: none; flex: 1; }
+  .balao { order: 2; margin: 0 0 46px -30px; font-size: .95rem; padding: 10px 12px; align-self: auto; max-width: none; flex: 1; }
   .balao::after { left: 24px; right: auto; bottom: -12px; border: 12px solid transparent; border-top-color: var(--papel); border-bottom: 0; border-right-width: 2px; }
   .piso { padding: 0 15px 15px; }
   .piso-dentro { height: auto; min-height: 80px; padding: 14px 16px; }
@@ -519,6 +525,9 @@ html.contraste .kicker { color: #ffe2a0; }
 }
 @media (max-width: 440px) {
   .topo-acoes .idioma { display: none; }
+  /* na estante, ao lado da marca, o voltar vira um círculo só com a seta (o nome acessível continua) */
+  .topo-in .voltar-cf { width: 44px; padding: 0; justify-content: center; }
+  .topo-in .voltar-cf .vt { display: none; }
   .topo .marca { flex: none; }
 }
 @media (max-width: 380px) {
@@ -584,7 +593,7 @@ html.contraste .kicker { color: #ffe2a0; }
 /* estante do Arquivo atrás da Elephant (computador): ela fica de pé diante dos livros */
 .lado-estante { display: none; }
 @media (min-width: 761px) {
-  .lado-estante { display: block; position: absolute; z-index: -1; right: -20px; bottom: 0; width: 460px; height: auto; box-shadow: 2px 4px 10px rgba(0, 0, 0, .5); }
+  .lado-estante { display: block; position: absolute; z-index: -1; right: -20px; bottom: 0; width: 412px; max-width: none; height: auto; box-shadow: 2px 4px 10px rgba(0, 0, 0, .5); }
   .lado-base .balao { position: relative; z-index: 2; }
 }
 /* volume aberto centrado na tela */
@@ -600,5 +609,5 @@ html.contraste .kicker { color: #ffe2a0; }
 .pagina.dir::after { content: "❦"; display: block; text-align: center; margin-top: 22px; font: 400 1.6rem var(--serifa); color: #a07a3a; }
 /* no celular, o texto some num degradê de couro antes do piso de botões */
 @media (max-width: 760px) {
-  .piso-dentro::before { content: ""; position: absolute; left: -15px; right: -15px; bottom: 100%; height: 28px; pointer-events: none; background: linear-gradient(transparent, rgba(18, 41, 31, .92)); }
+  .piso-dentro { box-shadow: 0 -8px 14px rgba(0, 0, 0, .5); }
 }

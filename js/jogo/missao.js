@@ -47,7 +47,8 @@ export function telaMissao(C, raiz, id) {
     F.progresso(passo / total);
     som.pagina();
     const p = passos[passo];
-    if (p === 'abertura') return abertura();
+    if (p === 'abertura') { vivo.reagir('com-ficha'); return abertura(); }
+    vivo.neutra();
     if (p === 'transf') return exercicio(mi.transf, true);
     if (p === 'regra') return regra();
     return exercicio(mi.etapas[p], false, p);

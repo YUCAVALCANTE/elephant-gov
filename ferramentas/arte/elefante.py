@@ -31,13 +31,24 @@ CABECA_ALEGRE = ("M84 -300 C96 -340 140 -356 170 -344 C196 -334 204 -306 206 -27
                  "C306 -320 314 -318 314 -312 C308 -310 304 -306 306 -302 C312 -304 318 -300 314 -294 "
                  "C306 -288 302 -282 302 -270 C302 -236 284 -210 256 -206 "
                  "C236 -204 216 -206 198 -208 C186 -214 168 -214 152 -218 C128 -226 104 -232 84 -240Z")
+# cabeça pensando: a tromba desce e enrola de volta até o queixo, como quem apoia a mão no rosto
+CABECA_PENSA = ("M84 -300 C96 -340 140 -356 170 -344 C196 -334 204 -306 206 -274 "
+                "C216 -246 230 -214 236 -186 C242 -158 236 -132 218 -124 C200 -116 182 -124 176 -140 "
+                "C170 -156 170 -176 180 -188 C186 -194 194 -190 192 -182 C186 -172 186 -158 196 -152 "
+                "C208 -146 218 -152 218 -166 C218 -184 210 -198 198 -208 "
+                "C186 -214 168 -214 152 -218 C128 -226 104 -232 84 -240Z")
+# cabeça com a ficha: a tromba vai à frente e ergue uma ficha de catálogo do Arquivo (abre cada missão)
+CABECA_FICHA = ("M84 -300 C96 -340 140 -356 170 -344 C196 -334 204 -306 206 -274 "
+                "C214 -244 230 -222 252 -216 C270 -212 284 -218 292 -230 C295 -236 303 -237 305 -231 "
+                "C306 -224 302 -214 296 -208 C282 -194 260 -190 240 -194 C222 -198 208 -204 198 -208 "
+                "C186 -214 168 -214 152 -218 C128 -226 104 -232 84 -240Z")
 PRESA = "M196 -226 C212 -212 232 -204 254 -204 C244 -195 214 -194 194 -210Z"
 CAUDA = "M-200 -226 C-218 -204 -226 -174 -224 -142"
 
 def _g(d, w=2.6, op=1, cor=VERDE_E):
     return f'<path d="{d}" stroke="{cor}" stroke-width="{w}" fill="none" stroke-linecap="round" opacity="{op}"/>'
 
-def elefante(k="el", cartao=False, parte=None, alegre=False):
+def elefante(k="el", cartao=False, parte=None, alegre=False, pose=None):
     """Elefanta-da-savana em marchetaria de couro: orelha enorme com o contorno da África (oeste, golfo, Cabo e
     Chifre), dorso em sela com cernelha alta, lábio inferior com as presas de fêmea, tromba anelada com dois 'dedos',
     quatro pernas com punho e joelho, cauda fina com tufo."""
@@ -50,17 +61,30 @@ def elefante(k="el", cartao=False, parte=None, alegre=False):
     rugas += _g("M-150 -226 C-124 -210 -96 -212 -76 -224", 2.2, .5) + _g("M-60 -122 C-40 -114 -10 -114 14 -122", 2.2, .45)
     s += cego(k, rugas)
     s += "".join(f'<path d="M{x} 3 q6 -9 12 0" fill="{CREME}" stroke="{VERDE_E}" stroke-width="1.3"/>' for x in (42, 55, 68, 81, -180, -166, -152)) + "".join(f'<path d="M{x} 3 q6 -9 12 0" fill="#cdbf98" stroke="{VERDE_E}" stroke-width="1.2"/>' for x in (10, 24, 38, -98, -84, -70))
-    CAB = CABECA_ALEGRE if alegre else CABECA
-    h = peca(k, CAB, TAUPE, fio=0) + cego(k, f'<path d="{CAB}" stroke="#3b3629" stroke-width="2" fill="none" opacity=".6"/>')
+    if alegre: pose = "alegre"
+    CAB = {"alegre": CABECA_ALEGRE, "pensa": CABECA_PENSA, "ficha": CABECA_FICHA}.get(pose, CABECA)
+    h = ""
+    if pose == "ficha":  # a ficha fica atrás da ponta da tromba, que a segura pela borda de baixo
+        h += f'<g transform="rotate(-7 290 -250)">' + papel(k, f'<path d="M268 -274 H312 V-224 H268Z" fill="{CREME}"/>') + '</g>'
+        h += cego(k, '<g transform="rotate(-7 290 -250)"><path d="M274 -264 H306 M274 -256 H300 M274 -248 H304 M274 -240 H292" stroke="#6b5636" stroke-width="1.6" opacity=".8"/></g>')
+        h += ouro(k, '<g transform="rotate(-7 290 -250)"><path d="M268 -274 H312" stroke="OURO" stroke-width="2.4"/></g>')
+    h += peca(k, LABIO, "#7a7364", fio=0) + cego(k, f'<path d="{LABIO}" stroke="#3b3629" stroke-width="1.8" fill="none" opacity=".6"/>')  # lábio inferior, sob a tromba
+    h += peca(k, CAB, TAUPE, fio=0) + cego(k, f'<path d="{CAB}" stroke="#3b3629" stroke-width="2" fill="none" opacity=".6"/>')
     dob = ""
     aneis = [(214, -252, 18, 24), (222, -232, 20, 24), (230, -212, 22, 23), (238, -194, 26, 22),
              (246, -178, 30, 21), (254, -162, 34, 19), (262, -148, 40, 17), (272, -136, 48, 15)]
-    if alegre:  # anéis ao longo da tromba erguida (perpendiculares à curva)
-        aneis = [(226, -226, -60, 20), (248, -222, -88, 18), (270, -230, -120, 18), (286, -250, -150, 16), (292, -272, -170, 14), (298, -290, -178, 12)]
+    if pose == "pensa":
+        aneis = aneis[:4] + [(236, -176, 6, 20), (234, -150, -20, 18), (220, -128, 80, 20), (196, -134, 120, 16), (182, -160, 170, 14)]
+    if pose == "ficha":  # anéis traçados à mão, de borda a borda da tromba deitada
+        aneis = []
+        dob += "".join(_g(f"M{x0} {y0} Q{(x0 + x1) / 2 + 3:g} {(y0 + y1) / 2:g} {x1} {y1}", 2, .7)
+                       for x0, y0, x1, y1 in [(216, -210, 218, -236), (228, -203, 231, -226), (242, -198, 243, -218), (258, -195, 258, -213), (274, -198, 273, -215)])
+    if pose == "alegre":  # anéis ao longo da tromba erguida (perpendiculares à curva)
+        aneis = [(226, -226, -60, 20), (248, -222, -88, 18), (270, -230, -120, 18), (286, -250, -150, 16), (292, -272, -170, 14), (296, -286, -178, 11)]
     for x, y, a, L in aneis:
         dx, dy = L * math.cos(math.radians(180 + a)), L * math.sin(math.radians(180 + a))
         dob += _g(f"M{x} {y} q{dx/2:.1f} {dy/2+3:.1f} {dx:.1f} {dy:.1f}", 2, .7)
-    dob += _g("M150 -318 C164 -326 184 -322 194 -308", 2, .5) + _g("M192 -208 C182 -202 168 -202 158 -208", 2.2, .75) + (_g("M308 -308 L304 -304", 1.6, .8) if alegre else _g("M296 -122 L288 -120", 1.6, .8))
+    dob += _g("M150 -318 C164 -326 184 -322 194 -308", 2, .5) + {"alegre": _g("M308 -308 L304 -304", 1.6, .8), "pensa": _g("M182 -186 L188 -182", 1.6, .8), "ficha": _g("M302 -230 L300 -224", 1.6, .8)}.get(pose, _g("M296 -122 L288 -120", 1.6, .8))
     h += cego(k, dob)
     h += peca(k, PRESA, CREME, fio=0)
     h += cego(k, _g("M166 -298 q10 -5 20 1", 1.8, .55))
