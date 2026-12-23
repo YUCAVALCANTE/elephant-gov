@@ -48,6 +48,9 @@ for parte in ("corpo", "cabeca", "olho", "orelha"):
     foto(f"elefante-{parte}", svg(VB_E, W_E, H_E, corpo), W_E, H_E, 1.4)
 # pose alegre (tromba erguida), trocada pela cabeça normal quando a pessoa acerta
 foto("elefante-cabeca-alegre", svg(VB_E, W_E, H_E, elefante("eal", parte="cabeca", alegre=True)), W_E, H_E, 1.4)
+# pose pensando (tromba enrolada no queixo, quando a pessoa erra) e pose com a ficha (ao abrir uma missão)
+foto("elefante-cabeca-pensa", svg(VB_E, W_E, H_E, elefante("epe", parte="cabeca", pose="pensa")), W_E, H_E, 1.4)
+foto("elefante-cabeca-ficha", svg(VB_E, W_E, H_E, elefante("efi", parte="cabeca", pose="ficha")), W_E, H_E, 1.4)
 foto("elefante", svg(VB_E, W_E, H_E, elefante("ef")), W_E, H_E, 1)
 # pedaço de estante do Arquivo, atrás da Elephant nas telas de missão (computador)
 from cena import estante
@@ -64,6 +67,7 @@ def retrato(nome, vb, desenho, k):
              f'<g clip-path="url(#{k}-c)">{fundo(k, 200, 200, "#1f4a3a")}<svg x="0" y="0" width="200" height="200" viewBox="{vb}">{desenho}</svg></g>'
              f'<g filter="url(#{k}-ouro)"><circle cx="100" cy="100" r="94" fill="none" stroke="url(#{k}-og)" stroke-width="5"/></g>')
     foto(f"retrato-{nome}", svg("0 0 200 200", 200, 200, corpo), 200, 200, 2)  # 400 px: nítido em telas de alta densidade
-retrato("elephant", "84 -378 250 250", elefante("re"), "rq")
-retrato("rafa", "20 -300 200 200", calau("rr"), "rw")
-retrato("celeste", "125 -345 270 270", hipopotamo("rc"), "rx")
+from retratos import elephant_frente, celeste_frente
+retrato("elephant", "0 0 200 200", elephant_frente("re"), "rq")
+retrato("rafa", "26 -300 196 196", calau("rr"), "rw")
+retrato("celeste", "0 0 200 200", celeste_frente("rc"), "rx")

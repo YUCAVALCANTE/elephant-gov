@@ -72,10 +72,11 @@ Atendidas antes do PR:
 - A certeza fica marcada depois do acerto (ou sai, se a pessoa não escolheu).
 - A estante cobre a Elephant inteira, do rabo à tromba.
 
-Ficam como melhoria futura:
-- Retratos pequenos de frente (os bichos são desenhados de perfil, e a 48 px a hipopótamo ainda depende dos óculos para ser reconhecida).
-- Mais poses da Elephant (só existem a neutra e a alegre).
-- Rótulo no "‹" do topo do celular (hoje só o nome acessível "Voltar para a Code Fauna").
+Melhorias que tinham ficado para depois, FEITAS em 23/12 (o crítico reprovou duas rodadas e aprovou na terceira):
+- Retratos das falas: Elephant e Dra. Celeste de frente (ferramentas/arte/retratos.py); Rafa continua de perfil, mais de perto, porque ave de frente esconde o bico, que é o que identifica o calau.
+- Duas poses novas da Elephant: pensando (tromba enrolada no queixo, quando a pessoa erra) e segurando a ficha do caso (ao abrir cada missão).
+- Voltar no celular: "‹ Code Fauna" num botão com borda de ouro do tamanho do ✕; na estante, a 440 px ou menos, vira um círculo só com a seta.
+- O que o crítico pegou no caminho: anéis da tromba fora do contorno, cauda fora da estante (a imagem da estante encolhia pelo max-width), um risco solto sob o queixo (virou o lábio inferior), bilhete do caso atrás da estante em telas baixas (agora fica preso por cima) e o degradê do rodapé no celular, que sujava os cartões (trocado por sombra).
 
 ## Conferências de UX
 
