@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Dimensões e regras de qualidade: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 5 do Elephant.gov: Medir qualidade por dimensões e escrever regras verificáveis. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/05/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dimensões e regras de qualidade: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 5 do Elephant.gov: Medir qualidade por dimensões e escrever regras verificáveis. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/05/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Dimensões e regras de qualidade",
+  "description": "Mundo 5 do Elephant.gov: Medir qualidade por dimensões e escrever regras verificáveis. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/05/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Completude e validade",
+   "Exatidão e consistência",
+   "Unicidade e atualidade",
+   "Regra de qualidade",
+   "Falso positivo",
+   "Indicador de qualidade",
+   "Limite (threshold)"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Dimensões e regras de qualidade",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/05/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 5</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 5 · <span lang="en">Quality</span></p>
+    <h1>Dimensões e regras de qualidade</h1>
+    <p class="sub">Criar regras que pegam CPF vazio e data impossível. Ao final, você vai saber: medir qualidade por dimensões e escrever regras verificáveis.</p>
+    <p><a class="btn" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 5.1</p>
+      <h2 id="c0">As seis dimensões da qualidade</h2>
+      <p class="caso">A Elephant abre a gaveta das reclamações sobre dados: CPF em branco, aniversário em 2087, cliente cadastrado duas vezes, estoque de ontem no painel de hoje. “Cada um desses é um tipo diferente de problema”, ela diz.</p>
+      <h3>A ideia</h3>
+      <p>Qualidade de dados se mede por <strong>dimensões</strong>. As seis mais usadas: <strong>completude</strong> (está preenchido?), <strong>validade</strong> (segue a regra e o formato?), <strong>exatidão</strong> (corresponde à realidade?), <strong>consistência</strong> (bate entre sistemas?), <strong>unicidade</strong> (aparece uma vez só?) e <strong>atualidade</strong> (está em dia?).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Completude e validade</dt><dd>Está preenchido? Segue o formato e a regra?</dd></div>
+          <div><dt>Exatidão e consistência</dt><dd>Corresponde à realidade? Bate entre sistemas?</dd></div>
+          <div><dt>Unicidade e atualidade</dt><dd>Aparece uma vez só? Está em dia?</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Qualidade se mede em <strong>dimensões</strong>: completude, validade, exatidão, consistência, unicidade e atualidade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The six dimensions of quality. Quality is measured in <strong>dimensions</strong>: completeness, validity, accuracy, consistency, uniqueness and timeliness.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 5.2</p>
+      <h2 id="c1">O laboratório de regras</h2>
+      <p class="caso">O Rafa recebeu a tabela de cadastros novos da semana e a missão de criar regras que barrem CPF vazio e data impossível, sem barrar quem está certo. A Elephant liga a bancada.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>regra de qualidade</strong> é um teste que cada registro passa ou não passa, como “CPF não pode ser vazio”. Boa regra pega o problema <strong>sem barrar registro correto</strong>. Regra larga demais vira ruído e as pessoas param de olhar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Regra de qualidade</dt><dd>Teste que cada registro passa ou não.</dd></div>
+          <div><dt>Falso positivo</dt><dd>Registro correto barrado por uma regra larga demais.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Boa regra de qualidade <strong>pega o problema sem barrar o registro certo</strong>. Teste cada regra contra os casos bons.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The rules lab. A good quality rule <strong>catches the problem without blocking the correct record</strong>. Test each rule against the good cases.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 5.3</p>
+      <h2 id="c2">Medir e combinar um limite</h2>
+      <p class="caso">A Dra. Celeste não aceita “a qualidade melhorou”. Ela quer um número: quanto do cadastro está completo, e qual é o mínimo aceitável antes de o painel ser publicado.</p>
+      <h3>A ideia</h3>
+      <p>Cada dimensão vira um <strong>indicador</strong>: completude = registros preenchidos ÷ total. Depois, o dono combina um <strong>limite</strong> (por exemplo, 98%): abaixo dele, o dado não é publicado ou recebe aviso. Medir sempre do mesmo jeito mostra se está melhorando.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Indicador de qualidade</dt><dd>A dimensão transformada em número, como 96% de completude.</dd></div>
+          <div><dt>Limite (threshold)</dt><dd>O mínimo combinado para o dado ser usado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Qualidade boa é <strong>medida</strong>: indicador por dimensão e um <strong>limite</strong> combinado com o dono, que dispara uma ação.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Measure and agree a threshold. Good quality is <strong>measured</strong>: an indicator per dimension and a <strong>threshold</strong> agreed with the owner that triggers an action.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 4</a> <a href="../06/">Mundo 6 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

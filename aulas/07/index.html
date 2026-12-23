@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Origem e transformação: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 7 do Elephant.gov: Mapear a linhagem de um dado da origem até o relatório. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/07/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Origem e transformação: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 7 do Elephant.gov: Mapear a linhagem de um dado da origem até o relatório. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/07/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Origem e transformação",
+  "description": "Mundo 7 do Elephant.gov: Mapear a linhagem de um dado da origem até o relatório. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/07/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Origem",
+   "Transformação",
+   "Destino",
+   "Análise de impacto",
+   "Dependência",
+   "Métrica oficial",
+   "Controle verificável"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Origem e transformação",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/07/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 7</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 7 · <span lang="en">Lineage</span></p>
+    <h1>Origem e transformação</h1>
+    <p class="sub">Rastrear de onde veio o número do relatório da diretoria. Ao final, você vai saber: mapear a linhagem de um dado da origem até o relatório.</p>
+    <p><a class="btn" href="../../#/mundo/7">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 7.1</p>
+      <h2 id="c0">De onde veio esse número?</h2>
+      <p class="caso">O relatório da diretoria diz “ticket médio: R$ 182”. Alguém perguntou de onde veio e ninguém soube dizer. A Elephant pega o fio do número e começa a puxar.</p>
+      <h3>A ideia</h3>
+      <p><strong>Linhagem</strong> é o caminho de um dado: a <strong>origem</strong> (o sistema onde nasceu), as <strong>transformações</strong> (filtros, junções, cálculos) e o <strong>destino</strong> (o relatório, o painel, o modelo). Com a linhagem, dá para explicar um número e saber o que quebra se algo mudar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Origem</dt><dd>O sistema onde o dado nasce.</dd></div>
+          <div><dt>Transformação</dt><dd>O que muda no caminho: filtro, junção, cálculo.</dd></div>
+          <div><dt>Destino</dt><dd>Onde o dado é usado: relatório, painel, modelo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> <strong>Linhagem</strong> é origem → transformações → destino. Com ela, você explica o número e acha onde ele mudou.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Where did this number come from?. <strong>Lineage</strong> is source → transformations → destination. With it, you explain the number and find where it changed.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 7.2</p>
+      <h2 id="c1">O que quebra se mudar?</h2>
+      <p class="caso">A TI vai renomear o campo “valor_bruto” para “valor_total” no sistema de vendas na sexta. O Rafa acha que não afeta nada. A Elephant abre o mapa da linhagem.</p>
+      <h3>A ideia</h3>
+      <p><strong>Análise de impacto</strong> usa a linhagem ao contrário: a partir de uma mudança na origem, segue o caminho até todos os destinos que dependem dela. Assim, quem usa é avisado antes, e não descobre na segunda-feira com o painel vazio.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Análise de impacto</dt><dd>Descobrir tudo que depende de algo antes de mudá-lo.</dd></div>
+          <div><dt>Dependência</dt><dd>Quando um destino precisa de um dado para funcionar.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de mudar uma origem, faça <strong>análise de impacto</strong>: siga a linhagem e avise quem depende dela.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What breaks if it changes?. Before changing a source, do <strong>impact analysis</strong>: follow the lineage and warn whoever depends on it.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 7.3</p>
+      <h2 id="c2">A métrica oficial, rastreada</h2>
+      <p class="caso">Lembra dos dois faturamentos do primeiro dia? A Dra. Celeste quer o caso fechado de verdade: a origem de cada número rastreada, a métrica oficial definida, o responsável registrado e um controle que outra pessoa consiga conferir.</p>
+      <h3>A ideia</h3>
+      <p>Fechar um caso de governança é juntar as peças: <strong>linhagem</strong> (de onde vem cada número), <strong>definição</strong> (glossário), <strong>dono</strong> (quem responde) e <strong>controle</strong> (como se confere). O critério da auditoria: outra pessoa refaz e chega ao mesmo lugar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Métrica oficial</dt><dd>A definição escolhida, com dono, que todos passam a usar.</dd></div>
+          <div><dt>Controle verificável</dt><dd>Uma checagem que deixa evidência e outra pessoa consegue refazer.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Caso fechado = <strong>linhagem explicada, definição oficial, dono e controle</strong> que outra pessoa confere.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The official metric, traced. Case closed = <strong>lineage explained, official definition, owner and a control</strong> someone else can check.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../06/">‹ Mundo 6</a> <a href="../08/">Mundo 8 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

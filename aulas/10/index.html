@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Modelos de IA e risco: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 10 do Elephant.gov: Manter um inventário de modelos de IA e classificar riscos. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/10/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Modelos de IA e risco: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 10 do Elephant.gov: Manter um inventário de modelos de IA e classificar riscos. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/10/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Modelos de IA e risco",
+  "description": "Mundo 10 do Elephant.gov: Manter um inventário de modelos de IA e classificar riscos. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/10/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ficha do modelo",
+   "Uso pretendido",
+   "Viés",
+   "Deriva",
+   "Explicabilidade",
+   "Governar e mapear",
+   "Medir e gerenciar"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Modelos de IA e risco",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/10/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 10 · <span lang="en">AI</span></p>
+    <h1>Modelos de IA e risco</h1>
+    <p class="sub">Listar os modelos em uso e avaliar o risco de cada um. Ao final, você vai saber: manter um inventário de modelos de IA e classificar riscos.</p>
+    <p><a class="btn" href="../../#/mundo/10">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 10.1</p>
+      <h2 id="c0">O inventário de modelos</h2>
+      <p class="caso">O Arquivo descobriu que usa mais modelos de IA do que imaginava: um prevê demanda, outro classifica reclamações, um terceiro sugere limite de crédito. Ninguém tem a lista. A Elephant abre uma gaveta nova.</p>
+      <h3>A ideia</h3>
+      <p>Governar IA começa como governar dados: <strong>saber o que existe</strong>. Cada modelo ganha uma <strong>ficha do modelo</strong> (model card): para que serve, quem é o dono, que dados usa, como foi testado, quais os limites conhecidos e quando é reavaliado. Modelo sem ficha é planilha na sombra com mais poder.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Ficha do modelo</dt><dd>Documento curto com finalidade, dono, dados, testes, limites e reavaliação de um modelo.</dd></div>
+          <div><dt>Uso pretendido</dt><dd>Para que o modelo foi feito e para que não deve ser usado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Todo modelo em uso entra no <strong>inventário</strong>, com <strong>ficha</strong>: finalidade, dono, dados, testes, limites e reavaliação.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The model inventory. Every model in use goes into the <strong>inventory</strong>, with a <strong>card</strong>: purpose, owner, data, tests, limits and re-evaluation.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 10.2</p>
+      <h2 id="c1">Viés, deriva e explicação</h2>
+      <p class="caso">O modelo de limite de crédito andou estranho: aprova menos gente de uma região, piorou desde a pandemia e ninguém consegue explicar uma recusa a um cliente. A Dra. Celeste quer cada problema com o seu nome.</p>
+      <h3>A ideia</h3>
+      <p>Três riscos aparecem em quase todo modelo: <strong>viés</strong> (resultados sistematicamente piores para um grupo), <strong>deriva</strong> (o mundo mudou e o modelo, treinado no passado, errou mais) e <strong>falta de explicabilidade</strong> (ninguém consegue dizer por que o modelo decidiu). Cada um pede um controle diferente.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Viés</dt><dd>Erro ou resultado pior, de forma sistemática, para um grupo.</dd></div>
+          <div><dt>Deriva</dt><dd>Queda de desempenho porque os dados de hoje diferem dos de treino.</dd></div>
+          <div><dt>Explicabilidade</dt><dd>Conseguir dizer por que o modelo chegou a uma decisão.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> <strong>Viés</strong> se mede por grupo, <strong>deriva</strong> se monitora no tempo, <strong>explicabilidade</strong> se garante registrando os fatores.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Bias, drift and explanation. <strong>Bias</strong> is measured by group, <strong>drift</strong> is monitored over time, <strong>explainability</strong> is ensured by recording the factors.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 10.3</p>
+      <h2 id="c2">Governar, mapear, medir, gerenciar</h2>
+      <p class="caso">O Rafa achou um guia americano de risco de IA, o NIST AI RMF, e ficou perdido com as quatro palavras: governar, mapear, medir, gerenciar. A Elephant propõe usar o modelo de crédito como exemplo.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>NIST AI RMF</strong> organiza o risco de IA em quatro funções. <strong>Governar</strong>: políticas, papéis e cultura que valem para tudo. <strong>Mapear</strong>: entender o contexto, quem é afetado e quais riscos existem. <strong>Medir</strong>: testar e acompanhar com métricas. <strong>Gerenciar</strong>: priorizar e agir sobre os riscos, inclusive desligar. Não é lei; é um guia que ajuda a não esquecer nada.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Governar e mapear</dt><dd>Regras e papéis; contexto, afetados e riscos.</dd></div>
+          <div><dt>Medir e gerenciar</dt><dd>Testar com métricas; priorizar e agir.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Risco de IA em quatro funções: <strong>governar</strong> (regras), <strong>mapear</strong> (contexto), <strong>medir</strong> (métricas), <strong>gerenciar</strong> (agir).</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Govern, map, measure, manage. AI risk in four functions: <strong>govern</strong> (rules), <strong>map</strong> (context), <strong>measure</strong> (metrics), <strong>manage</strong> (act).</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../09/">‹ Mundo 9</a> <a href="../11/">Mundo 11 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

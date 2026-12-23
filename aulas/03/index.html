@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Metadados e glossário: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 3 do Elephant.gov: Documentar metadados e manter um glossário de termos de negócio. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/03/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Metadados e glossário: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 3 do Elephant.gov: Documentar metadados e manter um glossário de termos de negócio. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/03/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Metadados e glossário",
+  "description": "Mundo 3 do Elephant.gov: Documentar metadados e manter um glossário de termos de negócio. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/03/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Metadado técnico",
+   "Metadado de negócio",
+   "Metadado operacional",
+   "Glossário de negócio",
+   "Regra verificável",
+   "Dicionário de dados",
+   "Limite"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Metadados e glossário",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/03/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 3</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 3 · <span lang="en">Metadata</span></p>
+    <h1>Metadados e glossário</h1>
+    <p class="sub">Escrever no glossário o que “cliente ativo” quer dizer. Ao final, você vai saber: documentar metadados e manter um glossário de termos de negócio.</p>
+    <p><a class="btn" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 3.1</p>
+      <h2 id="c0">Os três tipos de metadado</h2>
+      <p class="caso">A Elephant mostra uma ficha antiga do Arquivo, cheia de anotações nas margens. “Tudo isso é dado sobre o dado”, diz ela. “E dá para separar em três gavetas.”</p>
+      <h3>A ideia</h3>
+      <p><strong>Metadado</strong> é dado sobre o dado. Os <strong>técnicos</strong> dizem como ele é guardado (tipo, tamanho, tabela); os <strong>de negócio</strong> dizem o que significa (definição, regra, responsável); os <strong>operacionais</strong> dizem o que aconteceu com ele (quando carregou, quantas linhas, se deu erro).</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Metadado técnico</dt><dd>Formato e estrutura: tipo do campo, tabela, tamanho.</dd></div>
+          <div><dt>Metadado de negócio</dt><dd>Significado: definição, regra, responsável.</dd></div>
+          <div><dt>Metadado operacional</dt><dd>Histórico: última carga, linhas, falhas.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Metadado tem três gavetas: <strong>técnico</strong> (formato), <strong>negócio</strong> (significado) e <strong>operacional</strong> (o que aconteceu).</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The three kinds of metadata. Metadata has three drawers: <strong>technical</strong> (format), <strong>business</strong> (meaning) and <strong>operational</strong> (what happened).</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 3.2</p>
+      <h2 id="c1">O que é “cliente ativo”?</h2>
+      <p class="caso">Três áreas usam “cliente ativo” e cada uma conta diferente: Marketing, quem abriu um e-mail; Vendas, quem comprou no ano; Financeiro, quem pagou nos últimos 90 dias. A Elephant pediu ao Rafa uma entrada de glossário.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>glossário de negócio</strong> guarda o significado oficial de cada termo, com uma regra que dá para conferir, um responsável e exemplos do que entra e do que não entra. Termo com três significados vira três números diferentes na mesma reunião.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Glossário de negócio</dt><dd>Lista dos termos da empresa com significado oficial e responsável.</dd></div>
+          <div><dt>Regra verificável</dt><dd>Uma definição que duas pessoas aplicam e chegam ao mesmo resultado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Termo de glossário tem <strong>definição verificável</strong>, responsável e exemplos do que entra e do que fica fora.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What is an “active customer”?. A glossary term has a <strong>verifiable definition</strong>, an owner and examples of what&#x27;s in and out.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 3.3</p>
+      <h2 id="c2">Desafio do ato: o dicionário da diretoria</h2>
+      <p class="caso">Fim do primeiro ato. A diretoria quer um painel novo de “clientes ativos” para segunda-feira. A Dra. Celeste pergunta: com o que você descobriu até aqui, o que entra antes do painel?</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>dicionário de dados</strong> descreve cada campo de uma tabela (nome, tipo, significado, origem). Ele junta inventário, catálogo e glossário num lugar só. No desafio do ato, você decide, explica por quê e diz o limite da sua decisão.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Dicionário de dados</dt><dd>Descrição de cada campo: nome, tipo, significado, origem.</dd></div>
+          <div><dt>Limite</dt><dd>O que a decisão não resolve e precisa de outro passo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de um painel: <strong>glossário, catálogo e dicionário</strong>. E diga o limite: documentar não dá dono nem qualidade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Act challenge: the board&#x27;s dictionary. Before a dashboard: <strong>glossary, catalogue and dictionary</strong>. And state the limit: documenting doesn&#x27;t provide an owner or quality.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Mundo 2</a> <a href="../04/">Mundo 4 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

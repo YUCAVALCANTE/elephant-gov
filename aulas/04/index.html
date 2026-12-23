@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Dono, guardião e RACI: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 4 do Elephant.gov: Distribuir papéis de dono e guardião com uma matriz RACI. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/04/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dono, guardião e RACI: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 4 do Elephant.gov: Distribuir papéis de dono e guardião com uma matriz RACI. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/04/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Dono, guardião e RACI",
+  "description": "Mundo 4 do Elephant.gov: Distribuir papéis de dono e guardião com uma matriz RACI. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/04/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Dono",
+   "Guardião",
+   "Custodiante",
+   "R · Responsável pela execução",
+   "A · Aprovador",
+   "C e I",
+   "Escalonamento",
+   "Comitê de governança"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Dono, guardião e RACI",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/04/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 4</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 4 · <span lang="en">Ownership</span></p>
+    <h1>Dono, guardião e RACI</h1>
+    <p class="sub">Definir quem responde pela tabela de clientes. Ao final, você vai saber: distribuir papéis de dono e guardião com uma matriz RACI.</p>
+    <p><a class="btn" href="../../#/mundo/4">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 4.1</p>
+      <h2 id="c0">Dono, guardião e custodiante</h2>
+      <p class="caso">A tabela de clientes tem erro de endereço há meses. A TI diz que só guarda; o Comercial diz que só usa; o Atendimento diz que só corrige quando reclamam. A Elephant quer saber: quem responde por ela?</p>
+      <h3>A ideia</h3>
+      <p>Três papéis dividem o cuidado com um dado. O <strong>dono</strong> (owner) é a área de negócio que decide e responde pelo dado. O <strong>guardião</strong> (steward) cuida do dia a dia: regras, qualidade, dúvidas. O <strong>custodiante</strong> é quem guarda e opera a tecnologia, em geral a TI. Sem dono, todo mundo usa e ninguém decide.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Dono</dt><dd>Área de negócio que decide e responde pelo dado.</dd></div>
+          <div><dt>Guardião</dt><dd>Quem cuida do dia a dia: regras, qualidade, dúvidas.</dd></div>
+          <div><dt>Custodiante</dt><dd>Quem guarda e opera a tecnologia (backup, acesso técnico).</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Todo dado importante tem <strong>um dono</strong> no negócio, <strong>um guardião</strong> para o dia a dia e <strong>um custodiante</strong> para a tecnologia.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Owner, steward and custodian. Every important dataset has <strong>one owner</strong> in the business, <strong>one steward</strong> for daily care and <strong>one custodian</strong> for the technology.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 4.2</p>
+      <h2 id="c1">A matriz RACI do cadastro</h2>
+      <p class="caso">O Rafa tentou corrigir um endereço e foi barrado: “não é com você”. A Elephant sugere desenhar uma matriz RACI do cadastro de clientes, atividade por atividade.</p>
+      <h3>A ideia</h3>
+      <p>A <strong>RACI</strong> diz, para cada atividade, quem <strong>executa</strong> (R), quem <strong>responde e aprova</strong> (A, só um por atividade), quem é <strong>consultado</strong> antes (C) e quem é <strong>informado</strong> depois (I). Ela acaba com o “não é comigo” e com o “todo mundo achou que outro faria”.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>R · Responsável pela execução</dt><dd>Quem faz o trabalho.</dd></div>
+          <div><dt>A · Aprovador</dt><dd>Quem responde pelo resultado. Só um por atividade.</dd></div>
+          <div><dt>C e I</dt><dd>Consultado antes; informado depois.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Na RACI, cada atividade tem <strong>um único A</strong>; R executa, C é consultado, I é informado.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The record&#x27;s RACI matrix. In a RACI, each activity has <strong>a single A</strong>; R does it, C is consulted, I is informed.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 4.3</p>
+      <h2 id="c2">Quem decide quando duas áreas discordam</h2>
+      <p class="caso">Marketing quer o telefone do cliente obrigatório; Atendimento acha que isso afasta quem só quer comprar. Os dois são donos de partes do processo. A Dra. Celeste pergunta: para onde vai essa briga?</p>
+      <h3>A ideia</h3>
+      <p>Conflitos sobre dados precisam de um caminho combinado: primeiro os <strong>guardiões</strong> tentam resolver com critérios; se não der, sobe para o <strong>dono</strong> do dado; se envolver várias áreas ou risco alto, vai ao <strong>comitê de governança</strong>. Isso se chama <strong>escalonamento</strong>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Escalonamento</dt><dd>O caminho combinado para levar uma decisão a quem tem autoridade.</dd></div>
+          <div><dt>Comitê de governança</dt><dd>Grupo com representantes das áreas que decide os casos maiores.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Discordância sobre dado segue um <strong>caminho de escalonamento</strong>: guardiões, dono, comitê. E a decisão é registrada.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Who decides when two teams disagree. Data disagreements follow an <strong>escalation path</strong>: stewards, owner, council. And the decision is recorded.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../03/">‹ Mundo 3</a> <a href="../05/">Mundo 5 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

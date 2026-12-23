@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Confiança nos dados: aula grátis de governança de dados · Elephant.gov</title>
+<meta name="description" content="Mundo 1 do Elephant.gov: Explicar o valor da governança e quem tem qual responsabilidade. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/elephant-gov/aulas/01/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Confiança nos dados: aula grátis de governança de dados · Elephant.gov">
+<meta property="og:description" content="Mundo 1 do Elephant.gov: Explicar o valor da governança e quem tem qual responsabilidade. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/elephant-gov/aulas/01/">
+<meta property="og:image" content="https://yucavalcante.com/elephant-gov/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Confiança nos dados",
+  "description": "Mundo 1 do Elephant.gov: Explicar o valor da governança e quem tem qual responsabilidade. Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.",
+  "url": "https://yucavalcante.com/elephant-gov/aulas/01/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Indicador",
+   "Definição",
+   "Retrabalho",
+   "Risco",
+   "Governança",
+   "Gestão de dados"
+  ],
+  "image": "https://yucavalcante.com/elephant-gov/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Elephant.gov · Curso de governança de dados e IA grátis",
+   "url": "https://yucavalcante.com/elephant-gov/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Elephant.gov",
+    "item": "https://yucavalcante.com/elephant-gov/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Confiança nos dados",
+    "item": "https://yucavalcante.com/elephant-gov/aulas/01/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Elephant<b>.gov</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Elephant.gov</a> › <a href="../">Aulas</a> › Mundo 1</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Aula grátis · Mundo 1 · <span lang="en">Trust</span></p>
+    <h1>Confiança nos dados</h1>
+    <p class="sub">Mostrar quanto custa um número em que ninguém confia. Ao final, você vai saber: explicar o valor da governança e quem tem qual responsabilidade.</p>
+    <p><a class="btn" href="../../#/mundo/1">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 1.1</p>
+      <h2 id="c0">Dois faturamentos oficiais</h2>
+      <p class="caso">Bem-vindo ao Arquivo Atlas. Hoje cedo, Vendas e Financeiro levaram para a mesma reunião um “faturamento oficial” de dezembro. Os dois números são diferentes, e cada área jura que o seu é o certo.</p>
+      <h3>A ideia</h3>
+      <p>Quando dois números dizem medir a mesma coisa e não batem, quase nunca alguém “errou a conta”. Em geral, cada área <strong>define</strong> a coisa de um jeito. Governança de dados começa aqui: antes de escolher um número, descobrir como cada um foi feito.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Indicador</dt><dd>Um número que a empresa acompanha para decidir, como faturamento ou clientes ativos.</dd></div>
+          <div><dt>Definição</dt><dd>A regra escrita que diz o que entra e o que fica de fora de um indicador.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de escolher entre dois números, descubra a <strong>definição</strong> de cada um.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Two official revenues. Before choosing between two numbers, find out each one&#x27;s <strong>definition</strong>.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 1.2</p>
+      <h2 id="c1">Quanto custa um número sem confiança</h2>
+      <p class="caso">A diretoria adiou a decisão do orçamento porque “ninguém confia nos números”. A Dra. Celeste, auditora, quer saber quanto isso custa de verdade, e não só em dinheiro.</p>
+      <h3>A ideia</h3>
+      <p>Dado ruim custa em três lugares: <strong>retrabalho</strong> (gente refazendo conta), <strong>decisão errada ou atrasada</strong> e <strong>risco</strong> (multa, reputação, cliente perdido). Mostrar esse custo é o que convence alguém a investir em governança.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Retrabalho</dt><dd>Tempo gasto conferindo, corrigindo e reconciliando o que deveria vir certo.</dd></div>
+          <div><dt>Risco</dt><dd>O que pode dar errado por causa do dado: multa, processo, perda de cliente.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Governança se vende com o <strong>custo</strong> do dado ruim: retrabalho, decisão atrasada e risco.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What an untrusted number costs. Governance is sold with the <strong>cost</strong> of bad data: rework, late decisions and risk.</p>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 1.3</p>
+      <h2 id="c2">O que governança é (e o que não é)</h2>
+      <p class="caso">Rafa ouviu no café que “governança de dados é só burocracia da TI” e quase desistiu do estágio. A Elephant pediu para ele separar o que é mito do que é verdade antes de ir embora.</p>
+      <h3>A ideia</h3>
+      <p>Governança de dados é <strong>decidir quem decide</strong> sobre os dados: quem define, quem cuida, quem pode usar e como se confere. Não é um software, não é só da TI e não é um projeto que acaba: é um jeito de trabalhar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="termos">
+          <div><dt>Governança</dt><dd>Papéis, regras e decisões sobre os dados de uma organização.</dd></div>
+          <div><dt>Gestão de dados</dt><dd>O trabalho do dia a dia que executa o que a governança decidiu.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Governança é <strong>decidir quem decide</strong> sobre os dados. Comece por um problema real; ferramenta vem depois.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What governance is (and isn&#x27;t). Governance is <strong>deciding who decides</strong> about data. Start with a real problem; tools come later.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><span></span> <a href="../02/">Mundo 2 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Elephant.gov faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
