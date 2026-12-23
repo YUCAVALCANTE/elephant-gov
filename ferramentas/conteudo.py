@@ -26,9 +26,21 @@ def _base(tipo, enunciado, explica, pistas, contexto=None, **extra):
     d.update({k: v for k, v in extra.items() if v is not None})
     return d
 
+_giro = [0]
+
+def _girar(opcoes):
+    """Põe a certa numa posição que gira (A, B, C, A...), mantendo a ordem das erradas.
+    Sem isso, quem escreve tende a pôr a certa sempre no começo."""
+    certa = next(o for o in opcoes if o[1])
+    erradas = [o for o in opcoes if not o[1]]
+    alvo = _giro[0] % len(opcoes)
+    _giro[0] += 1
+    return erradas[:alvo] + [certa] + erradas[alvo:]
+
 def escolha(enunciado, opcoes, explica, pistas, contexto=None, apoio=None):
     """opcoes = [(texto, certa, porque)]: exatamente uma certa; o porquê aparece quando a pessoa escolhe aquela ficha."""
     assert sum(1 for o in opcoes if o[1]) == 1, enunciado
+    opcoes = _girar(opcoes)
     return _base("escolha", enunciado, explica, pistas, contexto, apoio=apoio,
                  opcoes=[{"texto": t, "certa": c, "porque": p} for t, c, p in opcoes])
 

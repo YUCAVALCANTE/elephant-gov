@@ -21,6 +21,7 @@ jobs:
       - name: Arquivos gerados em dia (conteúdo, jogo, aulas e ementa)
         run: |
           python3 ferramentas/gerar_conteudo.py --conferir
+          python3 ferramentas/conferir_respostas.py
           python3 ferramentas/gerar_pagina.py --conferir
           python3 ferramentas/gerar_aulas.py --conferir
           python3 scripts/gerar.py --conferir
