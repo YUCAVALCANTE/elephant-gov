@@ -2,11 +2,11 @@
    Mesma matéria do Arquivo: pedra e couro escuros no lugar, papel creme no que se lê e escreve, ouro só em filetes. */
 
 /* ---------- a entrada, no pé da estante do início ---------- */
-.alcapao { position: relative; margin: 56px 0 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); background: #14271f; border-top: 18px solid #5a3818; outline: 2px solid #c9a04c; outline-offset: -2px; }
-.alcapao-vao { height: 400px; overflow: hidden; position: relative; }
+.alcapao { position: relative; margin: 56px 0 0; }
+.alcapao-vao { height: 460px; overflow: hidden; position: relative; border-top: 18px solid #5a3818; outline: 2px solid #c9a04c; outline-offset: -2px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
 .alcapao-vao img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; }
 .alcapao-vao::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 46px 40px -20px rgba(0, 0, 0, .75); }
-.alcapao-placa { position: relative; width: min(620px, calc(100% - 60px)); margin: -120px 0 0 30px; padding: 22px 28px 24px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); bottom: 26px; }
+.alcapao-placa { position: relative; width: min(620px, calc(100% - 60px)); margin: -70px 0 0 30px; padding: 22px 28px 24px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.3deg); }
 .alcapao-placa .kicker { color: #6b4a14; }
 .alcapao-placa h2 { color: var(--tinta); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 6px; }
 .alcapao-placa p { margin: 0 0 12px; font: 400 1.02rem/1.55 var(--serifa); }
@@ -63,7 +63,7 @@
 .exemplo > p { font: 400 1.05rem/1.5 var(--serifa); margin: 0 0 8px; }
 .exemplo ol { margin: 0; padding-left: 1.3em; } .exemplo li { margin-bottom: 6px; }
 .fontes { margin: 0 0 18px; } .fontes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ouro-t); }
-.fontes ul { margin: 0 0 8px; padding-left: 1.2em; } .fontes li { margin-bottom: 6px; } .fontes a { overflow-wrap: anywhere; }
+.fontes ul { margin: 0 0 8px; padding-left: 1.2em; } .fontes li { margin-bottom: 6px; } .fontes a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
 .foco-corpo code { font: 500 .94em var(--mono); background: rgba(0, 0, 0, .28); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
 .exemplo code, .retorno code, .nota-papel code, .fala code, .balao code, .livro-razao code, .dossie-papel code, .parecer .retorno code { background: rgba(90, 56, 24, .14); }
 .balao code { font: 500 .9em var(--mono); padding: 0 4px; overflow-wrap: anywhere; }
@@ -136,7 +136,14 @@ fieldset.folha legend + * { clear: both; }
 .dossie-papel { margin: 18px 0 0; } .dossie-papel summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ouro-t); }
 .dossie-papel article { background: var(--papel); color: var(--tinta); padding: 24px 28px; box-shadow: var(--sombra); } .dossie-papel h2, .dossie-papel h3 { color: var(--tinta); } .dossie-papel h3 { font-size: 1.05rem; margin: 16px 0 4px; } .dossie-papel ul { margin: 0; padding-left: 1.2em; }
 
-@media (min-width: 761px) and (max-width: 1000px) { .aba-nome { font-size: .68rem; } }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .aba-nome { font-size: .68rem; } .cf-cartaz { margin-top: -4px; }
+  /* tablet: o nicho inteiro ao lado do nome da estação, e as etiquetas no trilho de baixo */
+  .ala { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr auto; } .ala-parede { display: contents; }
+  .ala-nicho { grid-area: 1 / 1 / 5 / 2; height: auto; min-height: 0; } .ala-dir .ala-nicho { grid-column: 2; }
+  .ala-parede h2 { grid-row: 2; margin: 0 26px 6px; } .ala-parede .ala-sobre { grid-row: 3; margin: 0 26px; } .ala-dir h2, .ala-dir .ala-sobre { grid-column: 1; }
+  .ala-parede .etiquetas { grid-area: 5 / 1 / 6 / 3; margin: 22px 26px 28px; }
+}
 @media (max-width: 900px) {
   .cf-placa b { font-size: .86rem; } .cf-placa { padding: 0 9px; }
 }
@@ -150,7 +157,7 @@ fieldset.folha legend + * { clear: both; }
   .ala { grid-template-columns: 1fr; margin-top: 34px; } .ala-dir .ala-nicho { order: 0; } .ala-nicho { height: auto; min-height: 0; }
   .ala-parede { padding: 18px 14px 24px; }
   .etiqueta { grid-template-columns: 1fr; padding-left: 44px; } .etiqueta .btn { justify-self: start; }
-  .alcapao { margin: 40px -8px 0; } .alcapao-vao { height: 250px; } .alcapao-placa { width: auto; margin: -40px 12px 0; padding: 18px 18px 20px; bottom: 12px; }
+  .alcapao { margin: 40px -8px 0; } .alcapao-vao { height: 250px; } .alcapao-placa { width: auto; margin: -34px 8px 0; padding: 18px 18px 20px; }
   .alcapao-placa .btn { width: 100%; }
   .selo-avancado { padding: 16px; gap: 14px; }
   .folha { padding: 12px 14px 14px; } .escrita { padding-left: 22px; font-size: .95rem; }
@@ -166,3 +173,6 @@ fieldset.folha legend + * { clear: both; }
   .na-mesa .palco { display: block; padding: 0; } .na-mesa .foco-corpo { background: #fff; box-shadow: none; padding: 0; } .na-mesa .foco-corpo::before, .na-mesa .foco-corpo::after { display: none; }
   .dossie-papel article { box-shadow: none; background: #fff; }
 }
+.ponte-av { max-width: 52ch; margin: 14px auto 0; padding: 12px 18px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
+.ponte-av a { font-weight: 700; color: #7a3a14; }
+.ficha-cat dl { margin: 0; }

@@ -144,7 +144,7 @@ def pagina_indice(C):
     return cabeca(titulo, desc, url, 1, ld) + f'''<main id="aula" class="aula-in">
   <nav class="trilha" aria-label="Você está em"><a href="../">Elephant.gov</a> › Aulas</nav>
   <header class="aula-topo">
-    <p class="kicker-claro">Curso grátis · 12 mundos · 36 casos</p>
+    <p class="kicker-claro">Curso grátis · 12 mundos · 36 casos · 14 missões avançadas no jogo</p>
     <h1>Aulas de governança de dados e IA</h1>
     <p class="sub">{e(desc)} Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
     <p><a class="btn" href="../">Jogar o Elephant.gov</a> <a class="btn couro" href="../ementa/">Ver a ementa</a></p>

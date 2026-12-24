@@ -181,6 +181,12 @@ NOTA = S.get("rubrica_nota", L("Domínio pede 80% ou mais na rubrica, com todos 
 mvp_html = "".join(f'<li lang="en">{e(x)}</li>' for x in S["mvp"]["mundos"])
 princ_html = "".join(f'<li class="revela"><span class="pr-n" aria-hidden="true">{k:02d}</span>{T(p["t"], "b")}{T(p["d"], "span")}</li>' for k, p in enumerate(S["principios"], 1))
 
+# o nível avançado sai do mesmo arquivo que o jogo usa, para a ementa nunca prometer outra coisa
+AV = json.loads((RAIZ / "conteudo" / "avancado.json").read_text(encoding="utf-8"))
+av_html = "".join(
+    f'''<li><h3>{T(est["nome"])}</h3><ul>{"".join(f'<li>{T(m["titulo"], "b")}{T(m["resumo"])}</li>' for m in (AV["missoes"][i] for i in AV["ordem"]) if m["estacao"] == est["id"])}</ul></li>'''
+    for est in AV["estacoes"])
+
 course = {
     "@context": "https://schema.org", "@type": "Course", "name": S["seo"]["titulo"]["pt"],
     "description": S["seo"]["desc"]["pt"], "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
@@ -313,10 +319,23 @@ pagina = f'''<!doctype html>
         {T(NOTA, "p", "nota")}
       </div>
       <div class="revela mvp">
-        <h2><small>{T(L("Primeira versão", "First version"))}</small>{T(L("Por onde o jogo começa", "Where the game starts"))}</h2>
+        <h2><small>{T(L("No ar", "Live now"))}</small>{T(L("O que você já pode jogar", "What you can play today"))}</h2>
         {T(S["mvp"]["texto"], "p")}
         <ul class="chips">{mvp_html}</ul>
       </div>
+    </div>
+  </section>
+
+  <section id="avancado" class="faixa f2">
+    {divisor()}
+    <div class="wrap avancado">
+      <h2><small>{T(L("Nível avançado", "Advanced level"))}</small>{T(S["avancado"]["titulo"])}</h2>
+      {T(S["avancado"]["texto"], "p", "intro")}
+      <div class="av-lugar">
+        <img src="../img/casa-forte.webp" width="1440" height="1120" loading="lazy" alt="">
+        <ul class="av-est">{av_html}</ul>
+      </div>
+      {T(S["avancado"]["nota"], "p", "nota")}
     </div>
   </section>
 
@@ -335,7 +354,7 @@ pagina = f'''<!doctype html>
     <div class="rodape-guia" aria-hidden="true">{arte(GUIA)}</div>
     <div>
     <p><a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
-    {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change."), "p")}
+    {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo está completo e no ar.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology. The game is complete and live."), "p")}
     <p class="links"><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a></p>
     {T(L("Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.", "Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0."), "p", "licenca")}
     </div>

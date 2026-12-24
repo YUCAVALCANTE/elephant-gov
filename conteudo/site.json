@@ -6,7 +6,7 @@
  "slogan": "Build trust in information.",
  "num": 18,
  "linha": "Core Learning Games",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "dark",
  "cores": {
   "fundo": "#0f241c"
@@ -20,8 +20,8 @@
    "en": "Free data and AI governance course · Elephant.gov"
   },
   "desc": {
-   "pt": "Curso grátis de governança de dados e de IA, jogando: 12 mundos de catálogo, metadados, responsáveis, qualidade de dados, dados mestres, linhagem, privacidade e LGPD, controle de acesso e risco de modelos. Em breve, em português e inglês.",
-   "en": "Free data and AI governance course, played as a game: 12 worlds of catalogues, metadata, ownership, data quality, master data, lineage, privacy, access control and model risk. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de governança de dados e de IA, jogando: 12 mundos de catálogo, metadados, responsáveis, qualidade de dados, dados mestres, linhagem, privacidade e LGPD, controle de acesso e risco de modelos. Com 14 missões avançadas. Em português e inglês.",
+   "en": "Free data and AI governance course, played as a game: 12 worlds of catalogues, metadata, ownership, data quality, master data, lineage, privacy, access control and model risk. With 14 advanced missions. In Portuguese and English."
   },
   "ensina": [
    "governança de dados",
@@ -549,14 +549,22 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz quatro mundos com um catálogo fictício, com diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings four worlds with a fictional catalogue, with an initial diagnostic, spaced review and feedback in Portuguese and English."
+   "pt": "Os 12 mundos, o projeto final e as 14 missões avançadas, com diagnóstico inicial, revisão espaçada e retorno em português e inglês.",
+   "en": "All 12 worlds, the final project and the 14 advanced missions, with an initial diagnostic, spaced review and feedback in Portuguese and English."
   },
   "mundos": [
    "Trust",
    "Inventory",
+   "Metadata",
+   "Ownership",
    "Quality",
-   "Lineage"
+   "Master",
+   "Lineage",
+   "Privacy",
+   "Access",
+   "AI",
+   "Controls",
+   "Council"
   ]
  },
  "principios_titulo": {
@@ -604,5 +612,19 @@
     "en": "Keyboard and visible focus, lineage maps with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
    }
   }
- ]
+ ],
+ "avancado": {
+  "titulo": {
+   "pt": "A Casa-Forte: 14 missões avançadas",
+   "en": "The Strongroom: 14 advanced missions"
+  },
+  "texto": {
+   "pt": "Embaixo do Arquivo fica a Casa-Forte, para quem quer chegar mais perto do trabalho de um analista de governança. São 36 missões no curso e mais 14 aqui, contadas à parte: não entram no certificado e não travam nada. Cada uma abre quando o mundo ligado a ela termina, traz um exemplo resolvido e acaba com algo que você constrói sozinho. O dossiê final usa dados sorteados para cada pessoa.",
+   "en": "Beneath the Archive lies the Strongroom, for anyone who wants to get closer to a governance analyst's work. The course has 36 missions and there are 14 more here, counted separately: they aren't part of the certificate and they block nothing. Each opens when its linked world is finished, brings a worked example and ends with something you build on your own. The final dossier uses data drawn for each person."
+  },
+  "nota": {
+   "pt": "Leis e normas conferidas em 24/12/2026. É material de estudo, não aconselhamento jurídico.",
+   "en": "Laws and standards checked on 24 December 2026. This is study material, not legal advice."
+  }
+ }
 }

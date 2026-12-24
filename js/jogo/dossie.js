@@ -34,7 +34,7 @@ export function telaDossie(C, raiz) {
   const mi = C.avancado?.missoes[ID];
   if (!mi || !liberada(C, ID)) { location.hash = '#/casa-forte'; return; }
   const reg = E.missao(ID), temAlgo = v => v != null && (Array.isArray(v) ? v.length > 0 && v.every(z => String(z).trim()) : String(v).trim() !== '');
-  if (!reg.dossie?.semente) reg.dossie = { semente: novaSemente(), respostas: {}, entregas: 0, texto: '', em: Date.now() };
+  if (!reg.dossie?.semente) { reg.dossie = { semente: novaSemente(), respostas: {}, entregas: 0, texto: '', em: Date.now() }; E.salvar(); } // o caso é o mesmo se a página recarregar
   let D = reg.dossie, caso = gerarCaso(D.semente), pareceres = null, x = null, atual = -1;
   const F = abrirFoco(raiz, { fechar: '#/casa-forte', rotuloFechar: L('Fechar e voltar à Casa-Forte', 'Close and go back to the Strongroom') });
   raiz.firstElementChild.classList.add('na-mesa');

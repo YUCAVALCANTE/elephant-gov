@@ -20,8 +20,8 @@ export function contexto(c) {
   if (c.tipo === 'recibos') return h('div', { class: 'recibos' }, c.itens.map(r => h('div', { class: 'recibo' }, h('b', {}, tx(r.rot)), h('span', {}, tx(r.val)))));
   if (c.tipo === 'tabela') return tabela(c.colunas, c.linhas, c.legenda);
   if (c.tipo === 'nota') return h('div', { class: 'nota-papel' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null, rico(c.texto));
-  if (c.tipo === 'ficha') return h('dl', { class: 'ficha-cat' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null,
-    c.linhas.map(([k, v]) => h('div', {}, h('dt', {}, tx(k)), h('dd', {}, tx(v)))));
+  if (c.tipo === 'ficha') return h('div', { class: 'ficha-cat' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null,
+    h('dl', {}, c.linhas.map(([k, v]) => h('div', {}, h('dt', {}, tx(k)), h('dd', {}, tx(v))))));
   if (c.tipo === 'fluxo') return fluxo(c);
   if (c.tipo === 'codigo') return h('figure', { class: 'codigo-papel' }, h('figcaption', {}, tx(c.titulo)), h('pre', { tabindex: '0' }, h('code', {}, tx(c.texto))));
   return null;

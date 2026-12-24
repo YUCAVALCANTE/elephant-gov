@@ -9,6 +9,7 @@ import { elefanteVivo } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada, fonte, feita } from './progresso.js';
+import { ponteAvancada } from './casaforte.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
@@ -199,7 +200,7 @@ export function telaMissao(C, raiz, id) {
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, av && d === 2 ? L('Resolveu com dica. Refaça a construção sem pedir nenhuma para chegar a Transferir.', 'You used a hint. Redo the build without one to reach Transfer.') : t(`nivelExp${d}`)),
-      avisoNovas(novas)));
+      av ? null : ponteAvancada(C, id), avisoNovas(novas)));
     dizer(L('Mais um número com dono, origem e sentido.', 'One more number with an owner, an origin and a meaning.'));
     vivo.reagir('feliz');
     limpar(F.botoes).append(

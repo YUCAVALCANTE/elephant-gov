@@ -36,6 +36,14 @@ export function recadoCasaForte(C) {
   return n ? h('p', { class: 'small' }, L(`A Casa-Forte tem ${n} ${n === 1 ? 'missão avançada aberta' : 'missões avançadas abertas'} para você. `, `The Strongroom has ${n} advanced ${n === 1 ? 'mission' : 'missions'} open for you. `), h('a', { href: '#/casa-forte' }, L('Descer', 'Go down'))) : null;
 }
 
+// da missão do curso para a avançada que continua o assunto: a etapa salva não muda, só o fim ganha o caminho
+const PONTES = { m08c: ['av-unico', () => L('Total por grupo só protege quando nenhum grupo é pequeno demais. Na Casa-Forte você mede isso, com o k-anonimato.', 'A total per group only protects people when no group is too small. In the Strongroom you measure that, with k-anonymity.')] };
+export function ponteAvancada(C, id) {
+  const mi = C.avancado?.missoes[PONTES[id]?.[0]];
+  if (!mi) return null;
+  return h('p', { class: 'ponte-av' }, PONTES[id][1](), ' ', avancadaAberta(C, mi) ? h('a', { href: endereco(C, mi.id) }, L(`Fazer “${tx(mi.titulo)}”`, `Play “${tx(mi.titulo)}”`)) : falta(C, mi) + '.');
+}
+
 // ---------- o selo próprio, contado à parte dos selos do curso ----------
 export function seloAvancado(C) {
   if (!C.avancado) return null;

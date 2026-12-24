@@ -43,8 +43,14 @@ def regra(enunciado, colunas, linhas, regras, explica, pistas, ocultas=(), porqu
     rs = [{"rotulo": r[0], "inicial": r[1], "solucao": r[2], **({"peso": r[3]} if len(r) > 3 else {})} for r in regras]
     return _ex("regra", enunciado, explica, pistas, contexto, apoio=apoio, ajuda=ajuda, colunas=cols, linhas=[list(l) for l in linhas], regras=rs, legenda=legenda,
                ocultas=[{"l": list(l), "porque": p} for l, p in ocultas] or None, porques={str(k): v for k, v in porques.items()} if porques else None, sim=sim, nao=nao, marcaSim=marca_sim or None)
+_posicao = {2: 0, 3: 0, 4: 0}
 def S(rot, ops, certa, porque=None, dica=None):
-    """escolha dentro de uma folha; ops = nome de uma lista do exercício ou [(id, nome)]"""
+    """escolha dentro de uma folha; ops = nome de uma lista do exercício ou [(id, nome)], com a certa girando de lugar"""
+    if not isinstance(ops, str):
+        ops, n = list(ops), len(ops)
+        k = next(i for i, o in enumerate(ops) if o[0] in ([certa] if isinstance(certa, str) else certa))
+        ops.insert(_posicao[n] % n, ops.pop(k))
+        _posicao[n] += 1
     return {"rot": rot, "t": "sel", **({"lista": ops} if isinstance(ops, str) else {"ops": [{"id": i, "nome": n} for i, n in ops]}), "certa": certa, **({"porque": porque} if porque else {}), **({"dica": dica} if dica else {})}
 def N(rot, r, un=None, tol=0.05, erros=(), dica=None):
     return {"rot": rot, "t": "num", "r": r, "tol": tol, **({"un": un} if un else {}), "erros": [list(e) for e in erros], **({"dica": dica} if dica else {})}
@@ -95,5 +101,6 @@ def dias_uteis(d, n, feriados=()):
 
 LGPD = (L("LGPD, Lei 13.709/2018 (Planalto)", "LGPD, Brazilian Law 13,709/2018 (Planalto)"), "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm")
 RES2 = (L("Resolução CD/ANPD 2/2022, agentes de pequeno porte e alto risco", "Resolution CD/ANPD 2/2022, small agents and high risk"), "https://www.normasbrasil.com.br/norma/resolucao-2-2022_426801.html")
+CIS = (L("ANPD, como comunicar um incidente (página oficial)", "ANPD, how to report an incident (official page)"), "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis")
 RES15 = (L("Resolução CD/ANPD 15/2024, comunicação de incidente", "Resolution CD/ANPD 15/2024, incident reporting"), "https://www.normasbrasil.com.br/norma/?id=458235")
 SN = [("s", L("sim", "yes")), ("n", L("não", "no"))]

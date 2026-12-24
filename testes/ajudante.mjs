@@ -18,7 +18,7 @@ function combinacaoDeRegras(ex) {
   throw new Error('regras sem solução');
 }
 
-export async function responder(p, ex, certo = true) {
+export async function responder(p, ex, certo = true, l = 'pt') {
   const corpo = p.locator('.foco-corpo');
   if (ex.tipo === 'escolha') {
     const i = ex.opcoes.findIndex(o => o.certa === certo);
@@ -31,7 +31,7 @@ export async function responder(p, ex, certo = true) {
       await corpo.locator('fieldset.item-cl').nth(i).locator('.gaveta-op').nth(k).click();
     }
   } else if (ex.tipo === 'ordenar') {
-    const certos = ex.itens.map(o => limpa(tx(o)));
+    const certos = ex.itens.map(o => limpa(tx(o, l)));
     for (let pos = 0; pos < certos.length; pos++) {
       for (let g = 0; g < 20; g++) {
         const atuais = (await corpo.locator('.ord-item .ft').allTextContents()).map(limpa);
@@ -47,8 +47,8 @@ export async function responder(p, ex, certo = true) {
   } else if (ex.tipo === 'regras') {
     for (const i of combinacaoDeRegras(ex)) await corpo.locator('.regras label').nth(i).click();
   } else if (ex.tipo === 'numero') {
-    await corpo.locator('input.num-campo').fill(String(ex.resposta).replace('.', ','));
-  } else await responderBancada(corpo, ex, certo);
+    await corpo.locator('input.num-campo').fill(String(ex.resposta).replace('.', l === 'pt' ? ',' : '.'));
+  } else await responderBancada(corpo, ex, certo, l);
 }
 
 // Bancadas do nível avançado: escreve, escolhe e marca pela interface, como a pessoa faria.

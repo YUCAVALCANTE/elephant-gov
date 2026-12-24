@@ -194,7 +194,7 @@ def cena(k="cf"):
     s += g(906, PISO2, balanca(k), .8)
     s += g(1200, PISO2, mesa(k), .82)
     s += f'<g transform="translate({722-222} {PISO2}) scale(.72)">{elefante(k + "e")}</g>'
-    s += f'<g transform="translate(1108 {PISO2+58}) scale(.4)">{hipopotamo(k + "h")}</g>'
+    s += f'<g transform="translate(1108 {PISO2+2}) scale(.44)">{hipopotamo(k + "h")}</g>'
     return s + moldura(k, W, H) + "</svg>"
 
 def nicho(nome):
