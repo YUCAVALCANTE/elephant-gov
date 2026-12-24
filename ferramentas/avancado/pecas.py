@@ -29,7 +29,7 @@ def ordenar(enunciado, itens, explica, pistas, contexto=None, apoio=None):
     return _ex("ordenar", enunciado, explica, pistas, contexto, apoio=apoio, itens=itens)
 def raci(enunciado, papeis, atividades, explica, pistas, contexto=None, apoio=None):
     for t, r in atividades: assert len(r) == len(papeis) and r.count("A") == 1, (enunciado, r)
-    return _ex("raci", enunciado, explica, pistas, contexto, apoio=apoio, papeis=papeis, atividades=[{"texto": t, "resp": r} for t, r in atividades])
+    return _ex("raci", enunciado, explica, pistas, contexto, apoio=apoio, papeis=papeis, atividades=[{"texto": t, "resp": "".join(x or "-" for x in r)} for t, r in atividades])
 
 # ---------- bancadas ----------
 AJUDA = L("Compare com `=`, `<>`, `<`, `>`, `<=`, `>=`; junte com `e`, `ou`, `não`; lista: `campo em (\"A\", \"B\")`; campo sem valor: `campo = vazio`. Texto e data vão entre aspas (`\"2026-03-10\"`). Comparar um campo vazio com qualquer outra coisa dá falso.",
