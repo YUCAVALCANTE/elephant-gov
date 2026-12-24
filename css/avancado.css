@@ -176,3 +176,13 @@ fieldset.folha legend + * { clear: both; }
 .ponte-av { max-width: 52ch; margin: 14px auto 0; padding: 12px 18px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
 .ponte-av a { font-weight: 700; color: #7a3a14; }
 .ficha-cat dl { margin: 0; }
+
+/* a caixa de marcar mantém o papel claro mesmo com o tema escuro do navegador */
+.cx-linha input { color-scheme: light; }
+.fontes summary::before { content: "▸"; margin-right: 8px; } .fontes[open] summary::before { content: "▾"; }
+/* tablet em pé: a folha usa a largura toda, com a ficha do caso e a Elephant embaixo dela (antes sobravam 200 px para a pergunta) */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .palco { grid-template-columns: minmax(0, 1fr); }
+  .foco-lado { min-height: 0; }
+  .lado-base { position: relative; bottom: auto; right: auto; width: 380px; margin: 36px 20px 0 auto; }
+}

@@ -90,7 +90,7 @@ export function gerarCaso(semente) {
     folha(P('O fornecedor propõe que a IA passe a liberar também motoristas. Autoriza ou não?', 'The supplier proposes that the AI also clear drivers. Authorise it or not?'), [], quem(donoIa), sel(P('Quem precisa ser consultado (C)', 'Who must be consulted (C)'), 'pa', 'enc', {}, P('Mais pessoas e dado de saúde: quem orienta sobre dados pessoais?', 'More people and health data: who advises on personal data?'))),
     folha(P('Um trabalhador escreve pedindo cópia da própria ficha. Quem é o canal?', 'A worker writes asking for a copy of their own file. Who is the channel?'), [], sel(P('Canal', 'Channel'), 'pa', 'enc', {}, P('Quem fala com titulares e com a ANPD?', 'Who talks to data subjects and the ANPD?'))),
   ]);
-  const responsaveis = { id: 'responsaveis', nome: P('Responsáveis', 'Ownership'), ex: { tipo: 'preencher', enunciado: P('Diga quem responde em cada situação', 'Say who answers in each situation'), listas: { pa: papeis }, linhas: situ } };
+  const responsaveis = { id: 'responsaveis', nome: P('Quem responde', 'Who answers'), ex: { tipo: 'preencher', enunciado: P('Diga quem responde em cada situação', 'Say who answers in each situation'), listas: { pa: papeis }, linhas: situ } };
 
   // ----- 3. regras de qualidade -----
   const base = S.um(['2027-02-01', '2027-03-08', '2027-06-14', '2027-08-02']);

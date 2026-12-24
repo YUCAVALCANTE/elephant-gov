@@ -95,3 +95,13 @@ Melhorias que tinham ficado para depois, FEITAS em 23/12 (o crítico reprovou du
 - Sistema mostra onde a pessoa está: "Mundo 5 · Quality · 3/3 · passo 1 de 2", barra de progresso e sumário do volume com a situação de cada missão.
 - Textos fixos todos em PT e EN; privacidade e termos no rodapé.
 - Teste de ponta a ponta (`testes/jogo.mjs`) joga as 36 missões, o projeto final, a revisão, o "Já sei um pouco" e o certificado, em português, inglês e no celular: 59 verificações, 0 falhas.
+
+## Nível avançado, a Casa-Forte (24/12/2026)
+
+Conferido em captura a 390, 768 e 1440 px, com a mesma pergunta de sempre: parece um lugar ou um formulário?
+
+- O avançado é o porão do Arquivo, em corte: bancada, cofre, sino, autômato, balança e mesa do dossiê, na mesma marchetaria de couro. As missões são etiquetas de mala penduradas num trilho de latão, ao lado do nicho de cada estação.
+- A Dra. Celeste estava com os pés dentro da viga; subiu para o piso, diante da mesa.
+- A entrada no início tinha um vazio escuro ao lado da placa; a placa agora pende da moldura, como a da capa.
+- No tablet em pé, o nicho aparecia cortado; agora vem inteiro, com as etiquetas embaixo. As missões (as do curso também) deixavam cerca de 200 px para a pergunta entre 761 e 1000 px; a folha passou a usar a largura toda.
+- As caixas de marcar vinham escuras sobre o papel; ficaram claras.
