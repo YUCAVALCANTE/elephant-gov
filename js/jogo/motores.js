@@ -41,7 +41,7 @@ export function medirGrupos(ex, escolha, fora = []) {
     grupos.get(chave).linhas.push(i);
   });
   const lista = [...grupos.values()];
-  const sens = g => new Set(g.linhas.map(i => ex.linhas[i][ex.campos.length])).size;
+  const sens = g => new Set(g.linhas.map(i => JSON.stringify(ex.linhas[i][ex.campos.length]))).size;
   return {
     grupos: lista.map(g => ({ ...g, k: g.linhas.length, l: sens(g) })),
     k: lista.length ? Math.min(...lista.map(g => g.linhas.length)) : 0,
