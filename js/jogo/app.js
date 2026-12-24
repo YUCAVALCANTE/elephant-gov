@@ -1,5 +1,6 @@
 // Elephant.gov: abertura do jogo, rotas e telas da estante (início, volume, diário, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+// Nível avançado: #/casa-forte  #/dossie
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
@@ -13,6 +14,8 @@ import { telaCertificado } from './certificado.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
 import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
+import { telaCasaForte, entradaCasaForte, recadoCasaForte, seloAvancado, diarioAvancado } from './casaforte.js';
+import { telaDossie } from './dossie.js';
 import { iniciarMetricas } from './metricas.js';
 import { iniciarConta, botaoConta } from './conta.js';
 
@@ -97,7 +100,7 @@ function telaInicio() {
     proxDef ? h('a', { class: 'btn ouro grande', href: `#/missao/${prox}` }, novo ? t('comecar') : t('continuarMissao', { m: tx(proxDef.titulo) }))
       : C.projeto && !st.missoes[C.projeto.id]?.concluida ? h('a', { class: 'btn ouro grande', href: '#/projeto' }, t('projeto'))
         : h('a', { class: 'btn ouro grande', href: '#/certificado' }, t('certificado')),
-    novo ? h('p', { class: 'small' }, t('primeiraVez'), ' ', h('a', { href: '#/diagnostico' }, t('jaSei'))) : null);
+    novo ? h('p', { class: 'small' }, t('primeiraVez'), ' ', h('a', { href: '#/diagnostico' }, t('jaSei'))) : recadoCasaForte(C));
   const meta = st.meta?.porSemana || 0;
   const placar = h('section', { class: 'placar', 'aria-label': L('Seu placar', 'Your score') },
     h('dl', {},
@@ -116,7 +119,7 @@ function telaInicio() {
     gaveta('#/conquistas', 'estrela', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     gaveta('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
     gaveta('#/certificado', 'escudo', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
-  limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, placar), gavetas, estante(), rodape()));
+  limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'casa-faixa' }, entrada, placar), gavetas, estante(), entradaCasaForte(C), rodape()));
 }
 
 function estante() {
@@ -177,14 +180,14 @@ function telaMundo(n) {
 
 // ---------- diário: as regras das missões concluídas, num livro-razão ----------
 function telaDiario() {
-  const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
+  const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida), avancado = diarioAvancado(C);
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'razao' }, h('h1', { tabindex: '-1' }, t('diario')),
       feitas.length ? C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', {},
         h('h2', {}, `${String(m.numero).padStart(2, '0')} · `, h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`),
         h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span'))))))
-        : h('p', {}, L('O diário está em branco. Cada missão concluída deixa aqui a sua regra.', 'The journal is blank. Each mission you complete leaves its rule here.'))),
+        : avancado ? null : h('p', {}, L('O diário está em branco. Cada missão concluída deixa aqui a sua regra.', 'The journal is blank. Each mission you complete leaves its rule here.')), avancado),
     rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -197,7 +200,7 @@ function telaConquistas() {
       h('p', { class: 'sub' }, L('Selos dourados por coisas que o jogo consegue ver você fazer. Não liberam nada: só celebram.', 'Gold seals for things the game can see you do. They unlock nothing: they just celebrate.')),
       h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : '' }, selo(c, c.ganha),
         h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
-        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))),
+        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`)))), seloAvancado(C)),
     rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -214,6 +217,8 @@ function rota() {
   else if (tela === 'mundo') telaMundo(+arg);
   else if (tela === 'revisao') telaRevisao(C, raiz);
   else if (tela === 'diagnostico') telaDiagnostico(C, raiz, arg ? +arg : null);
+  else if (tela === 'casa-forte') telaCasaForte(C, raiz, rodape);
+  else if (tela === 'dossie') telaDossie(C, raiz);
   else if (tela === 'projeto') telaProjeto(C, raiz);
   else if (tela === 'diario') telaDiario();
   else if (tela === 'conquistas') telaConquistas();
@@ -234,6 +239,8 @@ async function iniciar() {
     limpar(raiz).append(h('p', { class: 'erro-carga' }, t('erroCarregar')));
     return;
   }
+  // o nível avançado mora em outro arquivo: se ele falhar, o curso abre igual, só sem a Casa-Forte
+  try { C.avancado = await (await fetch('conteudo/avancado.json?v=1')).json(); } catch { C.avancado = null; }
   addEventListener('hashchange', rota);
   iniciarMetricas();
   rota();

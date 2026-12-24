@@ -18,7 +18,7 @@ export const fonte = (C, id) => C.missoes[id] || C.avancado?.missoes[id];
 export function situacao(C, id) {
   const m = E.registro(id);
   if (m?.concluida) return 'concluida';
-  if (m && (m.passo > 0 || Object.keys(m.etapas || {}).length)) return 'emAndamento';
+  if (m && (m.passo > 0 || Object.keys(m.dossie?.respostas || {}).length || Object.keys(m.etapas || {}).length)) return 'emAndamento';
   if (m?.pulada) return 'pulada';
   return liberada(C, id) ? 'nova' : 'travada';
 }
@@ -33,6 +33,7 @@ export function proximaMissao(C) {
 export function dominio(C, id) {
   const m = E.registro(id), mi = fonte(C, id);
   if (!m?.concluida) return 0;
+  if (id === C.avancado?.dossie) return 3; // o dossiê não tem dica: aprovado é transferir
   const etapas = mi.etapas.map((_, i) => m.etapas[i]);
   if (etapas.some(e => !e || e.demo)) return 1;
   if (E.ehAvancada(id)) return etapas.at(-1).pista > 0 ? 2 : 3; // a última etapa é a construção

@@ -203,7 +203,7 @@ export const BANCADAS = {
       const id = novoId('ctl');
       const i = h('input', { type: 'checkbox', id, class: 'visualmente-oculto', onchange: () => { i.checked ? ligados.add(c.id) : ligados.delete(c.id); pintar(); } });
       const ef = Object.entries(c.efeito).map(([r, e]) => `${r}: ${[e.p ? `P ${e.p}` : '', e.i ? `I ${e.i}` : ''].filter(Boolean).join(', ')}`.replace(/-/g, '−')).join(' · ');
-      return { i, c, lab: h('label', { class: 'regra', for: id }, i, h('span', { class: 'chave', 'aria-hidden': 'true' }), h('span', { class: 'ft' }, h('b', {}, tx(c.nome)), h('small', {}, ` ${L('custa', 'costs')} ${c.custo} · ${ef}`))) };
+      return { i, c, lab: h('label', { class: 'regra', for: id }, i, h('span', { class: 'chave', 'aria-hidden': 'true' }), h('span', { class: 'ft' }, h('b', {}, tx(c.nome)), h('small', {}, ` ${L('custa', 'costs')} ${c.custo}${ef.replace(/R\d+: (?= ·|$)/g, '') ? ` · ${ef}` : L(' · não muda nenhuma nota', ' · changes no score')}`))) };
     });
     const matriz = h('table', { class: 'matriz' }), lista = h('ul', { class: 'riscos' });
     function pintar() {

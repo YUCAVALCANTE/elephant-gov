@@ -1,34 +1,15 @@
 """Gera as imagens do jogo a partir dos desenhos em SVG (couro, elefante, ajudantes, cena).
 Uso: python3 ferramentas/arte/renderizar.py   (precisa de Node com Playwright e do Pillow)
 Saída em img/: cena.webp, og.png, camadas da Elephant (corpo, cabeça, olho, orelha), Rafa, Dra. Celeste e retratos."""
-import subprocess, sys, tempfile
+import sys
 from pathlib import Path
-from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from couro import defs, fundo, VERDE, OURO
 from elefante import elefante
 from ajudantes import calau, hipopotamo
 from cena import cena
 
-AQUI = Path(__file__).parent
-IMG = AQUI.parent.parent / "img"
-TMP = Path(tempfile.mkdtemp())
-FONTES = (AQUI.parent.parent / "fontes").as_uri()
-CSS = f"<style>@font-face{{font-family:'Libre Caslon Text';src:url({FONTES}/libre-caslon-text-latin-400-normal.woff2)}}@font-face{{font-family:'Libre Caslon Text';font-weight:700;src:url({FONTES}/libre-caslon-text-latin-700-normal.woff2)}}html,body{{margin:0;background:transparent}}svg{{display:block}}</style>"
-
-def foto(nome, svg, w, h, escala=1, transparente=True, qualidade=82, formato="webp"):
-    html = TMP / f"{nome}.html"
-    html.write_text(f"<!doctype html><html><head><meta charset='utf-8'>{CSS}</head><body>{svg}</body></html>", encoding="utf-8")
-    png = TMP / f"{nome}.png"
-    subprocess.run(["node", str(AQUI / "render.cjs"), str(html), str(png), str(w), str(h), str(escala), "1" if transparente else "0"], check=True)
-    im = Image.open(png)
-    if formato == "png":
-        im.save(IMG / f"{nome}.png")
-    elif formato == "jpg":
-        im.convert("RGB").save(IMG / f"{nome}.jpg", quality=qualidade)
-    else:
-        im.save(IMG / f"{nome}.webp", quality=qualidade, method=6)
-    print(nome, im.size)
+from render import foto
 
 def svg(vb, w, h, corpo):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}">{corpo}</svg>'

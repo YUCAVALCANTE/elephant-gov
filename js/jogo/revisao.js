@@ -8,6 +8,7 @@ import { montarExercicio, contexto } from './exercicios.js';
 import { elefanteVivo } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
+import { fonte } from './progresso.js';
 
 export const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
@@ -16,8 +17,9 @@ const diaDe = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) /
 // Fichas de revisão: as perguntas de revisão de cada missão e as etapas de escolha única
 export function itensDisponiveis(C) {
   const st = E.estado(), itens = [];
-  for (const mid of C.ordem) {
-    const def = C.missoes[mid], reg = st.missoes[mid];
+  // as fichas das missões avançadas feitas entram na mesma pilha
+  for (const mid of [...C.ordem, ...(C.avancado?.ordem || [])]) {
+    const def = fonte(C, mid), reg = E.registro(mid);
     if (!reg?.concluida) continue;
     const desde = reg.concluidaEm ? diaDe(reg.concluidaEm) : E.hoje() - 1;
     (def.revisao || []).forEach((ex, k) => itens.push({ id: `rev:${mid}:${k}`, mid, desde, ex }));
@@ -56,7 +58,7 @@ export function telaRevisao(C, raiz) {
     const ret = h('div', { class: 'retorno', hidden: true });
     let tentou = false;
     limpar(F.corpo).append(
-      h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
+      h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(fonte(C, it.mid).titulo)),
       h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
     const b = h('button', { type: 'button', class: 'btn ouro', onclick: () => {
