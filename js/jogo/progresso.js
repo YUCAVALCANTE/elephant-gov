@@ -1,15 +1,22 @@
 // Elephant.gov: regras de liberação e de domínio, num lugar só (a estante, o sumário e a missão usam as mesmas).
 import * as E from './estado.js';
 
-export const feita = id => !!E.estado().missoes[id]?.concluida;
-const passou = id => feita(id) || !!E.estado().missoes[id]?.pulada;
+export const feita = id => !!E.registro(id)?.concluida;
+const passou = id => feita(id) || !!E.registro(id)?.pulada;
 // As missões abrem em ordem; o teste "Já sei um pouco" libera um ato inteiro.
 export function liberada(C, id) {
+  if (E.ehAvancada(id)) return avancadaAberta(C, C.avancado?.missoes[id]);
   const i = C.ordem.indexOf(id);
   return i <= 0 || passou(C.ordem[i - 1]) || passou(id);
 }
+// Nível avançado: cada missão abre com o mundo ligado a ela (concluído ou liberado pelo teste), em qualquer ordem;
+// quem terminou o curso encontra tudo aberto. Nada do curso depende daqui.
+export const cursoFeito = C => C.ordem.every(feita);
+export const avancadaAberta = (C, mi) => !!mi && (cursoFeito(C) || feita(mi.id) || C.mundos[mi.mundo - 1].missoes.every(passou));
+export const avancadasFeitas = C => (C.avancado?.ordem || []).filter(feita).length;
+export const fonte = (C, id) => C.missoes[id] || C.avancado?.missoes[id];
 export function situacao(C, id) {
-  const m = E.estado().missoes[id];
+  const m = E.registro(id);
   if (m?.concluida) return 'concluida';
   if (m && (m.passo > 0 || Object.keys(m.etapas || {}).length)) return 'emAndamento';
   if (m?.pulada) return 'pulada';
@@ -24,10 +31,11 @@ export function proximaMissao(C) {
 }
 // Domínio: 1 Reconhecer (usou o raciocínio pronto), 2 Aplicar (sozinho nas etapas), 3 Transferir (e o caso novo sem ajuda)
 export function dominio(C, id) {
-  const m = E.estado().missoes[id], mi = C.missoes[id];
+  const m = E.registro(id), mi = fonte(C, id);
   if (!m?.concluida) return 0;
   const etapas = mi.etapas.map((_, i) => m.etapas[i]);
   if (etapas.some(e => !e || e.demo)) return 1;
+  if (E.ehAvancada(id)) return etapas.at(-1).pista > 0 ? 2 : 3; // a última etapa é a construção
   if (!m.transf || m.transf.demo || m.transf.pista > 0) return 2;
   return 3;
 }

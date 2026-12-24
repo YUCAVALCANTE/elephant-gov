@@ -6,6 +6,8 @@ const novo = () => ({
   v: VERSAO,
   ajustes: { textoMaior: false, contraste: false, animacoes: null, sons: true, metricas: true },
   missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, diagnostico: false, xp: 0,
+  // nível avançado: chave separada. O banco conta só `missoes` para o certificado, e nada daqui entra na conta dele.
+  avancado: { missoes: {} },
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -16,7 +18,7 @@ export function carregar() {
     const bruto = localStorage.getItem(CHAVE);
     if (bruto) {
       const j = JSON.parse(bruto);
-      if (j && j.v === VERSAO) E = { ...novo(), ...j, ajustes: { ...novo().ajustes, ...j.ajustes } };
+      if (j && j.v === VERSAO) E = { ...novo(), ...j, ajustes: { ...novo().ajustes, ...j.ajustes }, avancado: { ...j.avancado, missoes: j.avancado?.missoes || {} } };
     }
   } catch { disponivel = false; }
   return E;
@@ -34,16 +36,15 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, xp } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, xp };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, xp, avancado } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico, xp, avancado };
 }
 
-// Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
-export function juntarProgresso(nuvem) {
-  if (!nuvem || nuvem.v !== VERSAO) return;
-  for (const [id, m] of Object.entries(nuvem.missoes || {})) {
-    const l = E.missoes[id];
-    if (!l) { E.missoes[id] = m; continue; }
+// Une dois mapas de missões (o deste aparelho e o da conta) sem perder nada dos dois lados
+function unirMissoes(aqui, la) {
+  for (const [id, m] of Object.entries(la || {})) {
+    const l = aqui[id];
+    if (!l) { aqui[id] = m; continue; }
     l.etapas = { ...m.etapas, ...l.etapas };
     l.transf = l.transf || m.transf || null;
     l.concluida = l.concluida || m.concluida;
@@ -53,7 +54,15 @@ export function juntarProgresso(nuvem) {
     l.erros = [...(m.erros || []), ...(l.erros || [])].slice(-10);
     l.passo = Math.max(l.passo || 0, m.passo || 0);
     l.pulada = l.pulada || m.pulada || false;
+    if (m.dossie || l.dossie) l.dossie = (l.dossie?.em || 0) >= (m.dossie?.em || 0) ? l.dossie : m.dossie;
   }
+}
+
+// Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
+export function juntarProgresso(nuvem) {
+  if (!nuvem || nuvem.v !== VERSAO) return;
+  unirMissoes(E.missoes, nuvem.missoes);
+  unirMissoes(E.avancado.missoes, nuvem.avancado?.missoes);
   E.licoes = { ...nuvem.licoes, ...E.licoes };
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);
   if (!E.meta?.porSemana && nuvem.meta?.porSemana) E.meta = nuvem.meta;
@@ -70,8 +79,12 @@ export function juntarProgresso(nuvem) {
 
 export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
 
+// As missões avançadas têm id que começa com "av-" e moram em E.avancado.missoes
+export const ehAvancada = id => String(id).startsWith('av-');
+const casa = id => ehAvancada(id) ? E.avancado.missoes : E.missoes;
+export const registro = id => casa(id)[id];
 export function missao(id) {
-  return E.missoes[id] || (E.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [] });
+  return casa(id)[id] || (casa(id)[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [] });
 }
 
 export function registrarAtividade() {
@@ -84,7 +97,7 @@ export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = f
   const m = missao(id);
   const novoReg = { pista, demo, em: Date.now() };
   if (transf) m.transf = !m.transf || (m.transf.demo && !demo) ? novoReg : m.transf;
-  else { const a = m.etapas[indice]; m.etapas[indice] = !a || (a.demo && !demo) ? novoReg : a; }
+  else { const a = m.etapas[indice]; m.etapas[indice] = !a || (a.demo && !demo) || (ehAvancada(id) && !demo && pista < a.pista) ? novoReg : a; }
   registrarAtividade();
   salvar();
 }
@@ -96,7 +109,7 @@ export function registrarErro(id, texto) {
   m.erros = [...(m.erros || []), String(texto).slice(0, 200)].slice(-10);
   salvar();
 }
-export function salvarPasso(id, passo) { missao(id).passo = passo; E.ultima = id; salvar(); }
+export function salvarPasso(id, passo) { missao(id).passo = passo; if (ehAvancada(id)) E.avancado.ultima = id; else E.ultima = id; salvar(); }
 export function concluirMissao(id) {
   const m = missao(id);
   if (!m.concluida) { m.concluida = true; m.concluidaEm = Date.now(); }
