@@ -1,0 +1,216 @@
+/* Elephant.gov: a Casa-Forte (nível avançado), as bancadas de construir e a Mesa do Dossiê.
+   Mesma matéria do Arquivo: pedra e couro escuros no lugar, papel creme no que se lê e escreve, ouro só em filetes. */
+
+/* ---------- a entrada, no pé da estante do início ---------- */
+.alcapao { position: relative; margin: 56px 0 0; }
+.alcapao-vao { height: 460px; overflow: hidden; position: relative; border-top: 18px solid #5a3818; outline: 2px solid #c9a04c; outline-offset: -2px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.alcapao-vao img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; }
+.alcapao-vao::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 46px 40px -20px rgba(0, 0, 0, .75); }
+.alcapao-placa { position: relative; width: calc(100% - 60px); margin: -70px 0 0 30px; padding: 22px 28px 24px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.3deg); }
+.alcapao-placa .kicker { color: #6b4a14; }
+.alcapao-placa h2 { color: var(--tinta); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 6px; }
+.alcapao-placa p { margin: 0 0 12px; font: 400 1.02rem/1.55 var(--serifa); }
+.alcapao-placa .kicker { font: 700 .82rem/1.3 var(--mono); }
+.alcapao-placa > p { max-width: 78ch; }
+.alcapao-placa .alcapao-sit { font: 700 1rem/1.4 var(--sans); margin: 0; }
+.alcapao-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+
+/* ---------- o lugar ---------- */
+.casa-forte { max-width: var(--largura); margin: 0 auto; padding: 8px 32px 0; }
+.cf-lugar { position: relative; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+.cf-cena { display: block; width: 100%; height: auto; }
+.cf-placa { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; text-decoration: none; color: var(--tinta); background: var(--papel); box-shadow: 1px 3px 4px rgba(0, 0, 0, .6); white-space: nowrap; }
+.cf-placa b { font: 700 1.16rem var(--serifa); }
+.cf-placa small { font: 700 1rem var(--mono); color: #6b4a14; }
+.cf-placa::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6e0a0, #b8862e 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.cf-placa:hover { background: #fbf0cd; color: var(--tinta); }
+.em-bancada { left: 23.5%; top: 46.6%; } .em-automato { left: 78%; top: 46.6%; } .em-sino { left: 50.2%; top: 26%; }
+/* as três de baixo ficam pregadas na mesma viga do chão, cada uma sob a sua estação */
+.em-cofre { left: 20%; top: 88.6%; } .em-balanca { left: 57%; top: 88.6%; } .em-mesa { left: 83%; top: 88.6%; }
+.cf-cartaz { position: relative; width: min(760px, calc(100% - 60px)); margin: -26px auto 0; padding: 24px 32px 20px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.4deg); }
+.cf-cartaz .kicker { color: #6b4a14; } .cf-cartaz h1 { color: var(--tinta); font-size: clamp(1.9rem, 4.4vw, 2.7rem); margin-bottom: 6px; }
+.cf-cartaz .lead { font: 400 1.08rem/1.55 var(--serifa); margin: 0 0 10px; }
+.cf-conta { margin: 0; font-weight: 600; color: var(--tinta-s); }
+
+/* as alas: o nicho de um lado, as etiquetas penduradas no trilho do outro */
+.ala { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); margin: 54px 0 0; background: #31413a url(../img/grao.jpg); background-blend-mode: multiply; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); border-bottom: 20px solid var(--marrom); outline: 2px solid rgba(201, 160, 76, .8); outline-offset: -2px; scroll-margin-top: 16px; }
+.ala-nicho { display: block; width: 100%; height: 100%; min-height: 330px; object-fit: cover; }
+.ala-dir .ala-nicho { order: 2; }
+.ala-parede { padding: 26px 30px 30px; min-width: 0; }
+.ala-parede h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 4px; }
+.ala-parede h2:focus { outline: none; }
+.ala-sobre { margin: 0 0 14px; color: #f1e3bf; max-width: 54ch; }
+.etiquetas { list-style: none; margin: 0; padding: 22px 0 0; display: grid; gap: 20px; position: relative; }
+.etiquetas::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 7px; border-radius: 4px; background: var(--og); box-shadow: 0 2px 3px rgba(0, 0, 0, .6); }
+/* etiqueta de couro com ilhós e barbante, como as de mala */
+.etiqueta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 14px 16px 14px 46px; color: var(--tinta); background: var(--papel); clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 26px), 0 26px); }
+.etiqueta::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #31413a; box-shadow: 0 0 0 4px #b8862e, 0 0 0 5px #7a5520; }
+.etiqueta h3 { margin: 0; color: var(--tinta); font-size: 1.1rem; }
+.etiqueta p { margin: 0; }
+.etq-faz { font-size: .93rem; line-height: 1.45; color: #3d3120; margin-top: 2px !important; }
+.etq-sit { font: 600 .84rem/1.4 var(--sans); color: #5a4326; margin-top: 5px !important; }
+.etiqueta.concluida .etq-sit::before { content: "✓ "; color: var(--verde-c); }
+.etiqueta.travada { background: #d3c6a2; }
+.etiqueta .btn:focus-visible { outline-color: #7a3a14; outline-offset: -5px; }
+.selo-avancado { display: flex; gap: 22px; align-items: center; margin: 44px 0 0; padding: 20px 26px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
+.selo-avancado h2 { color: var(--tinta); font-size: 1.25rem; margin-bottom: 2px; }
+.selo-avancado p { margin: 0 0 4px; }
+.selo-avancado .selo { flex: none; }
+.selos-pag .selo-avancado { margin-top: 30px; border-top: 3px double #b39b6a; box-shadow: none; background: none; padding: 22px 0 0; }
+.cf-nota { margin: 18px 0 0; color: #e6d8b4; }
+
+/* ---------- a lição ---------- */
+.exemplo { margin: 0 0 18px; padding: 16px 20px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); border-left: 3px double var(--sangue); }
+.exemplo h2 { font: 700 .82rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #6b4a14; }
+.exemplo > p { font: 400 1.05rem/1.5 var(--serifa); margin: 0 0 8px; }
+.exemplo ol { margin: 0; padding-left: 1.3em; } .exemplo li { margin-bottom: 6px; }
+.fontes { margin: 0 0 18px; } .fontes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ouro-t); }
+.fontes ul { margin: 0 0 8px; padding-left: 1.2em; } .fontes li { margin-bottom: 6px; } .fontes a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.foco-corpo code { font: 500 .94em var(--mono); background: rgba(0, 0, 0, .28); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
+.exemplo code, .retorno code, .nota-papel code, .fala code, .balao code, .livro-razao code, .dossie-papel code, .parecer .retorno code { background: rgba(90, 56, 24, .14); }
+.balao code { font: 500 .9em var(--mono); padding: 0 4px; overflow-wrap: anywhere; }
+.codigo-papel { margin: 0 0 18px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
+.codigo-papel figcaption { font: 700 .76rem var(--mono); letter-spacing: .06em; padding: 8px 14px; background: var(--papel-e); }
+.codigo-papel pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 500 .9rem/1.55 var(--mono); }
+.codigo-papel pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+
+/* a estante atrás da Elephant se recolhe, prateleira por prateleira, quando a nota do lado é alta */
+@media (min-width: 1001px) {
+  .est-2 .lado-estante { height: 371px; object-fit: cover; object-position: 50% 100%; } .est-3 .lado-estante { height: 218px; object-fit: cover; object-position: 50% 100%; }
+  .lado-base.est-3 { z-index: 23; } .est-3 .elefante-vivo.no-palco { width: 240px; align-self: flex-end; } .est-3 .balao { margin-top: 0; }
+  /* tela baixa com nota comprida: a Elephant desce para depois da nota e rola com a página */
+  .lado-base.est-solta { position: relative; z-index: 1; right: auto; bottom: auto; margin-top: 26px; }
+}
+
+/* ---------- bancadas ---------- */
+.bancada { margin: 0 0 18px; }
+.campos-da-regra { margin: 0 0 10px; line-height: 1.9; }
+.ajuda-regra { font-size: .93rem; color: #ecdfbd; margin: 0 0 14px; max-width: 66ch; }
+.escrita-g { margin: 0 0 12px; }
+.escrita-g label { display: block; font-weight: 600; margin: 0 0 6px; }
+.escrita { display: block; width: 100%; min-height: 48px; resize: vertical; padding: 10px 14px 10px 26px; color: var(--tinta); border: 1.5px solid #8a6a3a; border-radius: 2px; font: 500 1rem/1.6 var(--mono); tab-size: 2;
+  background: linear-gradient(90deg, transparent 15px, rgba(138, 47, 38, .5) 15px 16px, transparent 16px), #fbf3dc; box-shadow: inset 0 1px 3px rgba(60, 40, 10, .3), var(--sombra); }
+.acoes-b { margin: 0 0 10px; }
+.tab-papel td.res { font: 700 .84rem var(--mono); }
+.bancada .tab-papel { font-size: .92rem; }
+.folhas { display: grid; gap: 14px; }
+.folha { border: 0; margin: 0; min-width: 0; padding: 14px 18px 16px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
+fieldset.folha legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; font: 600 1.02rem/1.4 var(--sans); }
+fieldset.folha legend + * { clear: both; }
+.folha-dados { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 10px; }
+.folha-dados div { display: flex; gap: 6px; } .folha-dados dt { color: var(--tinta-s); } .folha-dados dt::after { content: ":"; } .folha-dados dd { margin: 0; font: 700 .95rem/1.5 var(--mono); }
+.folha-campos { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px 18px; align-items: start; }
+.folha-tit { margin: 0 0 2px; font-weight: 600; } .folha-nota { margin: 0 0 8px; font-size: .9rem; color: var(--tinta-s); }
+.cel { min-width: 0; display: grid; gap: 5px; align-content: start; }
+.cel label { font-size: .92rem; font-weight: 600; line-height: 1.35; }
+.cel-cx { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cel input, .cel select, .folha > select { min-width: 0; width: 100%; min-height: 46px; padding: 0 12px; color: var(--tinta); border: 1.5px solid #8a6a3a; border-radius: 2px; background-color: #fbf3dc; box-shadow: inset 0 1px 2px rgba(60, 40, 10, .25); font: 500 .98rem var(--sans); text-overflow: ellipsis; }
+.cel-num input { max-width: 9em; font: 700 1.05rem var(--mono); } .cel-data input { max-width: 11em; font: 700 1.05rem var(--mono); }
+.cel input::placeholder { color: #6f5f45; font-weight: 500; }
+.cel input.errado, .cel select.errado { border-color: var(--sangue); box-shadow: 0 0 0 2px var(--sangue); }
+.cel input:disabled, .cel select:disabled, .folha > select:disabled { opacity: 1; color: var(--tinta); background-color: #e9ddb8; }
+.cel-aviso { margin: 0; font-size: .9rem; line-height: 1.4; color: #7a231b; font-weight: 600; }
+.folha :focus-visible, .escrita:focus-visible { outline-color: #b0641c; outline-offset: 2px; }
+.pergunta-mapa { margin: 0 0 12px; } .pergunta-mapa select { width: auto; flex: 1; max-width: 22em; }
+.pouco { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1.5px solid #8a5a12; border-radius: 10px; font-weight: 700; white-space: nowrap; } .pouco small { font: 600 .8rem var(--sans); color: #5a4326; }
+.tab-grupos th:last-child { text-align: right; }
+.tab-papel tr.fora td { color: #6b5c42; background: #ddd0a8; }
+.cx-linha { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; } .cx-linha input { width: 24px; height: 24px; accent-color: #5a3818; }
+.bancada > div > .folha-campos.folha { margin-bottom: 12px; }
+.bancada .regras { display: grid; gap: 10px; margin: 0 0 12px; }
+.bancada .regra .ft { font: 400 .97rem/1.4 var(--sans); } .bancada .regra small { display: block; font: 500 .84rem/1.4 var(--mono); color: #e6d8b4; margin-top: 2px; }
+.matriz-g { background: var(--papel); color: var(--tinta); padding: 14px 16px; box-shadow: var(--sombra); }
+.matriz { border-collapse: separate; border-spacing: 3px; width: 100%; max-width: 460px; table-layout: fixed; }
+.matriz caption { text-align: left; font-size: .85rem; line-height: 1.35; margin-bottom: 6px; color: var(--tinta-s); }
+.matriz th { font: 700 .82rem var(--mono); } .matriz td { height: 42px; text-align: center; font: 700 .85rem var(--mono); }
+.matriz td.dentro { background: #c9d6b4; } .matriz td.acima { background: #e6b3a0; }
+.matriz th span { display: block; white-space: nowrap; }
+.matriz .mz { color: #54462f; font-weight: 500; }
+.matriz .pino { display: inline-block; padding: 2px 5px; margin: 1px; background: var(--verde-e); color: #fbf1d6; border-radius: 9px; font-size: .78rem; }
+/* os riscos vêm antes dos controles: o que é cada R, a nota de agora e se ainda passa do apetite */
+.riscos-g { margin: 0 0 14px; } .riscos-g .folha-tit { color: var(--tinta); font: 600 1.05rem/1.4 var(--sans); }
+.riscos { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.35; }
+.riscos li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1px 10px; align-items: baseline; padding: 7px 0 7px 10px; border-top: 1px solid #c9b98c; border-left: 5px solid var(--verde-c); } .riscos li.acima { border-left-color: var(--sangue); }
+.riscos .pino { font: 700 .82rem var(--mono); } .rs-nome { font-weight: 600; } .rs-conta { font: 700 .88rem var(--mono); white-space: nowrap; text-align: right; }
+.rs-sit { grid-column: 2 / -1; text-align: right; font-size: .86rem; color: var(--tinta-s); } .riscos .acima .rs-sit { color: #7a231b; font-weight: 700; }
+.bancada .regra .ef { display: inline-block; margin-right: 14px; } .bancada .regra .ef b { color: var(--ouro-t); }
+.lote { margin: 0 0 8px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); } .lote summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 4px 16px; font-weight: 600; } .lote summary::before { content: "▸"; margin-right: 10px; color: #7a5520; } .lote[open] summary::before { content: "▾"; }
+.lote .tab-rolagem { margin: 0; box-shadow: none; } .lote:last-of-type { margin-bottom: 14px; }
+.entregas { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; } .entregas li { background: var(--papel); color: var(--tinta); padding: 8px 14px; border-left: 8px solid var(--verde-c); } .entregas li.recusada { border-left-color: var(--sangue); }
+.retorno-itens { margin: 0 0 8px; padding-left: 1.2em; } .retorno-itens li { margin-bottom: 6px; }
+
+/* ---------- a Mesa do Dossiê ---------- */
+.abas { margin: 0 0 20px; }
+.abas ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; border-bottom: 6px solid var(--sangue); }
+.abas li { display: flex; }
+.aba { flex: 1; min-width: 0; min-height: 54px; padding: 6px 4px; border: 0; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 1px; color: var(--tinta); background: #cbbb8f; border-radius: 6px 6px 0 0; font: 600 .74rem/1.2 var(--sans); }
+.aba-n { font: 700 1.05rem var(--serifa); } .aba-nome { overflow-wrap: anywhere; } .aba-est { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.aba.feita .aba-n::after { content: " ·"; } .aba.aceita .aba-n::after { content: " ✓"; color: #1d4a37; } .aba.devolvida { background: #e3b19e; } .aba.devolvida .aba-n::after { content: " ↺"; }
+.aba[aria-current] { background: var(--papel); box-shadow: 0 -4px 0 var(--ouro); }
+.aba:hover { background: #f6e6bd; }
+.pasta { margin: 0 0 18px; background: #7a2a22 url(../img/grao.jpg); background-blend-mode: multiply; box-shadow: var(--sombra); }
+.pasta summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; padding: 8px 16px; font: 700 1rem/1.3 var(--serifa); color: #fbf1d6; } .pasta summary::before { content: "▸"; margin-right: 10px; } .pasta[open] summary::before { content: "▾"; }
+.pasta-in { padding: 4px 14px 2px; } .pasta-in > * { max-width: none; margin-bottom: 14px; }
+.justificativa { margin-top: 18px; } .justificativa .escrita { font-family: var(--serifa); }
+.parecer .btn.mini { margin-top: 6px; }
+.dossie-papel { margin: 18px 0 0; } .dossie-papel summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ouro-t); }
+.dossie-papel article { background: var(--papel); color: var(--tinta); padding: 24px 28px; box-shadow: var(--sombra); } .dossie-papel h2, .dossie-papel h3 { color: var(--tinta); } .dossie-papel h3 { font-size: 1.05rem; margin: 16px 0 4px; } .dossie-papel ul { margin: 0; padding-left: 1.2em; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .aba-nome { font-size: .68rem; } .cf-cartaz { margin-top: -4px; }
+  /* tablet: o nicho inteiro ao lado do nome da estação, e as etiquetas no trilho de baixo */
+  .ala { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr auto; } .ala-parede { display: contents; }
+  .ala-nicho { grid-area: 1 / 1 / 5 / 2; height: auto; min-height: 0; } .ala-dir .ala-nicho { grid-column: 2; }
+  .ala-parede h2 { grid-row: 2; margin: 0 26px 6px; } .ala-parede .ala-sobre { grid-row: 3; margin: 0 26px; } .ala-dir h2, .ala-dir .ala-sobre { grid-column: 1; }
+  .ala-parede .etiquetas { grid-area: 5 / 1 / 6 / 3; margin: 22px 26px 28px; }
+}
+/* abaixo disso, a contagem vai para baixo do nome: as três placas do chão cabem lado a lado */
+@media (max-width: 1150px) { .cf-placa { padding: 4px 12px; gap: 0; flex-direction: column; justify-content: center; line-height: 1.25; } }
+@media (max-width: 900px) {
+  .cf-placa b { font-size: .95rem; } .cf-placa small { font-size: .86rem; }
+}
+@media (max-width: 760px) {
+  .casa-forte { padding: 6px 20px 0; }
+  .cf-lugar { margin: 0 -8px; }
+  /* no celular as etiquetas saem de cima do desenho e viram o índice das estações, em duas colunas */
+  .cf-placas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 10px 38px; background: var(--marrom) url(../img/grao.jpg); background-blend-mode: multiply; }
+  .cf-placa { position: relative; left: auto; top: auto; transform: none; white-space: normal; justify-content: space-between; min-height: 48px; padding: 6px 10px; flex-direction: row; gap: 6px; } .cf-placa::before { display: none; }
+  .cf-cartaz { width: 100%; padding: 20px 18px 16px; }
+  .ala { grid-template-columns: 1fr; margin-top: 34px; } .ala-dir .ala-nicho { order: 0; } .ala-nicho { height: auto; min-height: 0; }
+  .ala-parede { padding: 18px 14px 24px; }
+  .etiqueta { grid-template-columns: 1fr; padding-left: 44px; } .etiqueta .btn { justify-self: start; }
+  .alcapao { margin: 40px -8px 0; } .alcapao-vao { height: 250px; } .alcapao-placa { width: auto; margin: -34px 8px 0; padding: 18px 18px 20px; }
+  .alcapao-placa .btn { width: 100%; } .cf-placa b { font-size: 1.02rem; line-height: 1.25; } .cf-placa small { font-size: .92rem; white-space: nowrap; }
+  .selo-avancado { padding: 16px; gap: 14px; }
+  .folha { padding: 12px 14px 14px; } .escrita { padding-left: 22px; font-size: .95rem; }
+  .matriz-g { padding: 12px; }
+  .abas ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border-bottom-width: 4px; padding-bottom: 4px; } .aba { border-radius: 3px; min-height: 48px; font-size: .78rem; }
+  .pergunta-mapa .cel-cx { flex-wrap: wrap; }
+  .exemplo { padding: 14px 16px; } .dossie-papel article { padding: 18px 16px; }
+  .na-mesa .piso-botoes { flex-wrap: wrap; } .na-mesa .piso-botoes .btn { min-width: 44%; font-size: .95rem; }
+}
+@media (max-width: 560px) {
+  /* a coluna Grupo é a resposta do exercício: no celular ela cabe na tela, sem rolar para o lado */
+  .bancada .tab-grupos { font-size: .86rem; } .tab-grupos th, .tab-grupos td { padding: 6px 5px; } .tab-grupos thead th { font-size: .76rem; } .tab-grupos .cx-linha { gap: 4px; } .tab-grupos .pouco { flex-direction: column; align-items: center; gap: 0; padding: 1px 5px; line-height: 1.15; } .tab-grupos .pouco small { font-size: .72rem; }
+  .matriz thead th:first-child { font-size: .72rem; letter-spacing: -.04em; padding: 0; } .riscos li { grid-template-columns: auto minmax(0, 1fr); } .rs-conta, .rs-sit { grid-column: 2; text-align: left; } }
+@media (max-width: 380px) { .cf-placas { grid-template-columns: 1fr; } .bancada .tab-grupos { font-size: .8rem; } .tab-grupos th, .tab-grupos td { padding: 6px 3px; } .tab-grupos thead th { font-size: .7rem; } .tab-grupos .cx-linha { gap: 2px; } .tab-grupos .pouco { padding: 1px 3px; } }
+@media print {
+  .na-mesa .foco-topo, .na-mesa .foco-lado, .na-mesa .piso, .na-mesa .foco-corpo > :not(.dossie-papel), .na-mesa .dossie-papel summary { display: none !important; }
+  .na-mesa .palco { display: block; padding: 0; } .na-mesa .foco-corpo { background: #fff; box-shadow: none; padding: 0; } .na-mesa .foco-corpo::before, .na-mesa .foco-corpo::after { display: none; }
+  .dossie-papel article { box-shadow: none; background: #fff; }
+}
+.ponte-av { max-width: 52ch; margin: 14px auto 0; padding: 12px 18px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); }
+.ponte-av a { font-weight: 700; color: #7a3a14; }
+.ficha-cat dl { margin: 0; }
+
+/* a caixa de marcar mantém o papel claro mesmo com o tema escuro do navegador */
+.cx-linha input { color-scheme: light; }
+.fontes summary::before { content: "▸"; margin-right: 8px; } .fontes[open] summary::before { content: "▾"; }
+/* tablet em pé: a folha usa a largura toda, com a ficha do caso e a Elephant embaixo dela (antes sobravam 200 px para a pergunta) */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .palco { grid-template-columns: minmax(0, 1fr); }
+  /* a ficha e a estante rolam com a página, por trás da barra de botões */
+  .caso-preso { z-index: 1; }
+  .foco-lado { min-height: 0; }
+  .lado-base { position: relative; z-index: 1; bottom: auto; right: auto; width: 380px; margin: 36px 20px 0 auto; }
+}

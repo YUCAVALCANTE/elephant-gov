@@ -18,6 +18,8 @@ Roda em três tamanhos: computador (1280 × 900), celular (iPhone 13) e 320 px d
 - Missão em tela focada: abertura; uma pergunta de cada um dos 7 tipos (escolha, várias certas, classificar, ordenar, matriz RACI, laboratório de regras e conta), cada uma vazia, com o aviso de resposta em branco e com o acerto depois de uma dica; e uma resposta errada.
 - Ementa (`/ementa/`), índice das aulas, as aulas dos mundos 1 e 10 e a página 404.
 
+- Nível avançado (`testes/avancado-acessibilidade.mjs`, mesma auditoria): início com a entrada, a Casa-Forte no meio do curso e toda aberta, selo e diário; a abertura e a lição de uma missão; as 7 bancadas novas (regra, folha de preencher, grupos, controles, roteiro, linhagem e contrato), vazias, com erro e com acerto; e a Mesa do Dossiê, com peças, devolução e aprovação.
+
 ## O que a auditoria achou e como ficou
 
 | Problema | Onde | Critério | Correção |
@@ -28,6 +30,8 @@ Roda em três tamanhos: computador (1280 × 900), celular (iPhone 13) e 320 px d
 | Página rolando para o lado em 320 px | laboratório de regras e tabelas | 1.4.10 | a região da tabela passou a conter os textos ocultos para leitor de tela; a tabela rola dentro de uma região com nome e foco de teclado |
 | Matriz RACI cortada no celular | pergunta RACI | 1.4.10 | abaixo de 560 px cada atividade vira um cartão, com o nome do papel escrito ao lado de cada escolha |
 | Destaque em cor clara sobre papel (contraste) | "Para o diário" nas aulas | 1.4.3 | classe própria com texto escuro |
+| Links das fontes com 20 px de altura | lição do nível avançado | 2.5.8 | cada link ganhou respiro e passou de 24 px |
+| Título dentro da lista de definições | "Regras da casa", na pasta do dossiê | 1.3.1 | o título saiu da lista (`dl`) |
 
 Resultado: **0 problemas** nas três larguras, em português e inglês.
 

@@ -6,9 +6,11 @@
 //   raci        matriz RACI: R, A, C ou I em cada célula
 //   regras      laboratório de regras de qualidade: ligar regras e ver, ao vivo, que registros cada uma barra
 //   numero      calcular um indicador (completude, duplicidade) a partir da tabela
-// Contextos (antes das fichas): recibos, tabela, nota, ficha e fluxo.
+// As bancadas do nível avançado (regra escrita, matriz, contrato…) ficam em bancadas.js.
+// Contextos (antes das fichas): recibos, tabela, nota, ficha, fluxo e codigo.
 import { t, tx, L } from './i18n.js';
 import { h, rico, numeroBR } from './ui.js';
+import { BANCADAS } from './bancadas.js';
 
 let serie = 0;
 const novoId = p => `${p}-${++serie}`;
@@ -18,9 +20,10 @@ export function contexto(c) {
   if (c.tipo === 'recibos') return h('div', { class: 'recibos' }, c.itens.map(r => h('div', { class: 'recibo' }, h('b', {}, tx(r.rot)), h('span', {}, tx(r.val)))));
   if (c.tipo === 'tabela') return tabela(c.colunas, c.linhas, c.legenda);
   if (c.tipo === 'nota') return h('div', { class: 'nota-papel' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null, rico(c.texto));
-  if (c.tipo === 'ficha') return h('dl', { class: 'ficha-cat' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null,
-    c.linhas.map(([k, v]) => h('div', {}, h('dt', {}, tx(k)), h('dd', {}, tx(v)))));
+  if (c.tipo === 'ficha') return h('div', { class: 'ficha-cat' }, c.titulo ? h('p', { class: 'nota-tit' }, tx(c.titulo)) : null,
+    h('dl', {}, c.linhas.map(([k, v]) => h('div', {}, h('dt', {}, tx(k)), h('dd', {}, tx(v))))));
   if (c.tipo === 'fluxo') return fluxo(c);
+  if (c.tipo === 'codigo') return h('figure', { class: 'codigo-papel' }, h('figcaption', {}, tx(c.titulo)), h('pre', { tabindex: '0' }, h('code', {}, tx(c.texto))));
   return null;
 }
 
@@ -246,7 +249,7 @@ const TIPOS = {
 };
 
 export function montarExercicio(ex) {
-  const tipo = TIPOS[ex.tipo];
+  const tipo = TIPOS[ex.tipo] || BANCADAS[ex.tipo];
   if (!tipo) throw new Error(`tipo de exercício desconhecido: ${ex.tipo}`);
   return tipo(ex);
 }

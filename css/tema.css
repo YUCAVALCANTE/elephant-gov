@@ -62,3 +62,12 @@ h2 { font-weight: 700; }
 .hero-txt { border-radius: 10px; box-shadow: 0 0 0 1px rgba(217, 164, 65, .35); }
 .pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
 .hero-acoes .btn:not(.primario) { border: 2px solid var(--linha); color: var(--tinta); }
+
+/* ---------- nível avançado: a Casa-Forte, e as folhas do catálogo dela ---------- */
+.av-lugar img { display: block; width: 100%; height: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.av-est { list-style: none; margin: -40px auto 24px; padding: 30px 40px 34px; width: min(1000px, 94%); position: relative; columns: 2; column-gap: 48px; column-rule: 1px solid #b39b6a; background: #efe3c2; color: #2b2115; box-shadow: 2px 6px 18px rgba(0, 0, 0, .5); }
+.av-est > li { break-inside: avoid; margin: 0 0 20px; }
+.av-est h3 { margin: 0 0 6px; font-size: 1.15rem; color: #6e2f1a; }
+.av-est ul { list-style: none; margin: 0; padding: 0; }
+.av-est ul li { margin: 0 0 9px; line-height: 1.45; } .av-est b { display: block; }
+@media (max-width: 760px) { .av-est { columns: 1; margin-top: -14px; padding: 22px 20px 16px; } }

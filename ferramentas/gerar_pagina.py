@@ -43,7 +43,8 @@ pagina = f'''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preload" href="fontes/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=1">
+<link rel="stylesheet" href="css/jogo.css?v=2">
+<link rel="stylesheet" href="css/avancado.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
@@ -54,7 +55,7 @@ pagina = f'''<!doctype html>
 <main id="app" tabindex="-1">
   <div class="carregando">
     <h1>Elephant.gov: curso de governança de dados e IA grátis, jogando</h1>
-    <p>Aprenda governança de dados e de IA do zero resolvendo casos no Arquivo Atlas com a elefanta Elephant, o calau Rafa e a hipopótama Dra. Celeste: dois faturamentos oficiais, um cadastro triplicado, um modelo de IA sem dono. Doze mundos, 36 missões e um projeto final. Abrindo o Arquivo…</p>
+    <p>Aprenda governança de dados e de IA do zero resolvendo casos no Arquivo Atlas com a elefanta Elephant, o calau Rafa e a hipopótama Dra. Celeste: dois faturamentos oficiais, um cadastro triplicado, um modelo de IA sem dono. Doze mundos, 36 missões, um projeto final e, para quem quer ir além, 14 missões avançadas na Casa-Forte. Abrindo o Arquivo…</p>
     <ol>
 {lista}
     </ol>

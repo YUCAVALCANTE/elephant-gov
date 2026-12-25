@@ -35,10 +35,22 @@ def medir(c):
     return len(lista), pos, longa
 
 
-def main():
-    c = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
+def folhas(c):
+    """as escolhas com opções próprias dentro das folhas do nível avançado: quantas certas em cada lugar"""
+    pos = Counter()
+    for m in c["missoes"].values():
+        for ln in (ln for e in m["etapas"] if e["tipo"] == "preencher" for ln in e["linhas"]):
+            for x in ln["celulas"]:
+                if x["t"] == "sel" and len(x.get("ops", [])) == 3:
+                    pos[next(i for i, o in enumerate(x["ops"]) if o["id"] in ([x["certa"]] if isinstance(x["certa"], str) else x["certa"]))] += 1
+    return pos
+
+
+def conferir(arquivo, titulo):
+    c = json.loads((RAIZ / "conteudo" / arquivo).read_text(encoding="utf-8"))
     n, pos, longa = medir(c)
     falhas = []
+    print(f"{titulo}: ", end="")
     letras = "ABCD"
     print(f"{n} perguntas de escolha única")
     for k in range(3):
@@ -51,6 +63,17 @@ def main():
         print(f"  certa é a mais longa ({lg}): {q} ({parte:.0%})")
         if parte > MAX_MAIS_LONGA:
             falhas.append(f"a certa é a mais longa em {parte:.0%} das perguntas ({lg}); limite {MAX_MAIS_LONGA:.0%}")
+    dentro = folhas(c)
+    if dentro:
+        total = sum(dentro.values())
+        print(f"  certa nas escolhas das folhas (A, B, C): {dentro[0]}, {dentro[1]}, {dentro[2]}")
+        if min(dentro[k] / total for k in range(3)) < MIN_POSICAO:
+            falhas.append("a certa se repete no mesmo lugar nas folhas")
+    return [f"{titulo}: {f}" for f in falhas]
+
+
+def main():
+    falhas = conferir("jogo.json", "Curso") + conferir("avancado.json", "Nível avançado")
     if falhas:
         print("FALHOU:\n  " + "\n  ".join(falhas))
         sys.exit(1)

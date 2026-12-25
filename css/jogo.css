@@ -524,12 +524,15 @@ html.contraste .kicker { color: #ffe2a0; }
   .cert-validacao { flex-direction: column; text-align: center; }
 }
 @media (max-width: 440px) {
-  .topo-acoes .idioma { display: none; }
+  /* o idioma fica à vista em todo celular: sem o círculo, só a sigla, numa área de toque de 44 px de altura */
+  .topo-acoes .idioma { width: 34px; min-width: 34px; border: 0; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 4px; }
   /* na estante, ao lado da marca, o voltar vira um círculo só com a seta (o nome acessível continua) */
   .topo-in .voltar-cf { width: 44px; padding: 0; justify-content: center; }
   .topo-in .voltar-cf .vt { display: none; }
   .topo .marca { flex: none; }
 }
+/* abaixo de 350 px a sigla não cabe ao lado de Entrar; o idioma segue em Ajustes */
+@media (max-width: 349px) { .topo-acoes .idioma { display: none; } }
 @media (max-width: 380px) {
   .topo-in { padding: 20px 12px 4px; gap: 4px; }
   .topo-acoes { gap: 4px; }

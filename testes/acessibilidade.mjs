@@ -5,6 +5,7 @@
 import fs from 'fs';
 import { createRequire } from 'module';
 import { C, responder, botao } from './ajudante.mjs';
+import { auditoria } from './auditoria.mjs';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -25,25 +26,7 @@ for (const tipo of ['escolha', 'multipla', 'classificar', 'ordenar', 'raci', 're
   }
 }
 
-let problemas = 0;
-async function auditar(p, nome) {
-  await p.waitForTimeout(250);
-  await p.addScriptTag({ content: AXE });
-  const r = await p.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
-  const extra = await p.evaluate(() => {
-    const out = [];
-    if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`rolagem lateral (${document.documentElement.scrollWidth}px)`);
-    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.regra, label.cz').forEach(el => {
-      const q = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      if (!q.width || !q.height || cs.visibility === 'hidden' || el.closest('p, li.cap-tit, dd, .cert-verifique')) return;
-      if (q.width < 24 || q.height < 24) out.push(`alvo pequeno (${Math.round(q.width)}×${Math.round(q.height)}): ${(el.textContent || el.getAttribute('aria-label') || el.className).trim().slice(0, 40)}`);
-    });
-    return out;
-  });
-  for (const v of r.violations) { problemas++; console.log(`✗ ${nome}: ${v.id} (${v.impact}) → ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`); }
-  for (const x of extra) { problemas++; console.log(`✗ ${nome}: ${x}`); }
-  if (!r.violations.length && !extra.length) console.log(`✓ ${nome}`);
-}
+const { auditar, total } = auditoria(AXE);
 
 const b = await chromium.launch();
 const telas = [['computador', { viewport: { width: 1280, height: 900 } }], ['iPhone 13', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 } }]];
@@ -91,5 +74,6 @@ for (const [rot, disp] of telas) {
   }
 }
 await b.close();
+const problemas = total();
 console.log(problemas ? `\n${problemas} problema(s).` : '\nNenhum problema encontrado.');
 process.exit(problemas ? 1 : 0);
