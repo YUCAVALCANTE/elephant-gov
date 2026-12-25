@@ -167,6 +167,10 @@ test('conta: juntar aparelhos preserva o avançado dos dois lados e o dossiê ma
   const e = E.estado();
   assert.ok(e.missoes.m01a && e.missoes.m01b && e.avancado.missoes['av-contrato'].concluida && e.avancado.missoes['av-coluna'].concluida);
   assert.equal(e.avancado.missoes['av-dossie'].dossie.semente, 9); assert.ok(e.avancado.missoes['av-dossie'].concluida);
+  // uma pasta aberta e nunca usada (em 0) não toma o lugar do rascunho que vem da conta
+  E.missao('av-dossie').dossie = { semente: 3, respostas: {}, em: 0 };
+  E.juntarProgresso({ v: 1, missoes: {}, avancado: { missoes: { 'av-dossie': { ...feita(), dossie: { semente: 9, respostas: { a: 1 }, em: 20 } } } } });
+  assert.equal(E.estado().avancado.missoes['av-dossie'].dossie.semente, 9);
   E.juntarProgresso({ v: 1, missoes: { m01c: feita() } }); // conta de antes do nível avançado
   assert.ok(E.estado().avancado.missoes['av-contrato'].concluida);
 });

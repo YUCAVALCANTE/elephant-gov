@@ -2,6 +2,7 @@
 //   lugar   entrada no início, a Casa-Forte em três estados (novo, no meio, curso pronto), selo, diário, certificado, m08c
 //   missoes as treze missões, errando cada etapa de construir antes de acertar; e uma amostra em inglês
 //   dossie  o dossiê sorteado: resposta fixa não passa, o parecer aponta a peça, o rascunho fica guardado, e a impressão
+//   tela    nada por cima de nada: placas da Casa-Forte, nota do caso, estante, botões; o idioma no celular; os riscos com nome e nota
 //   conta   dois aparelhos na mesma conta (Supabase simulado): o avançado dos dois lados se junta e não conta no banco
 // Uso: node testes/avancado-jogo.mjs http://localhost:8765/ [parte ...]
 import { createRequire } from 'module';
@@ -22,8 +23,8 @@ const antigo = ids => ({ v: 1, ajustes: { sons: false }, licoes: {}, dias: [2000
 const PRONTO = antigo([...C.ordem, 'projeto-final']);
 PRONTO.missoes['projeto-final'].nota = 100;
 
-async function abrir(estado, { largura = 1280, lang = 'pt' } = {}) {
-  const ctx = await b.newContext({ viewport: { width: largura, height: 900 }, locale: lang === 'pt' ? 'pt-BR' : 'en-GB', reducedMotion: 'reduce' });
+async function abrir(estado, { largura = 1280, altura = 900, lang = 'pt' } = {}) {
+  const ctx = await b.newContext({ viewport: { width: largura, height: altura }, locale: lang === 'pt' ? 'pt-BR' : 'en-GB', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   p.setDefaultTimeout(15000);
   p.on('pageerror', e => erros.push(e.message));
@@ -184,6 +185,36 @@ async function dossie() {
   await ctx.close();
 }
 
+async function tela() {
+  const caixas = (p, sel) => p.locator(sel).evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return { n: e.className || e.tagName, l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
+  const cruza = (a, c) => a.l < c.r - 1 && c.l < a.r - 1 && a.t < c.b - 1 && c.t < a.b - 1;
+  const passo = (id, n) => { const e = structuredClone(PRONTO); e.avancado = { missoes: { [id]: { ...feita(), concluida: false, passo: n } } }; return e; };
+  for (const lang of ['pt', 'en']) for (const largura of [1440, 1024, 768, 390, 320]) {
+    const { ctx, p } = await abrir(PRONTO, { largura, lang });
+    await ir(p, '#/casa-forte'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
+    const pl = await caixas(p, '.cf-placa');
+    ok(pl.length === 6 && !pl.some((a, i) => pl.slice(i + 1).some(c => cruza(a, c))), `${lang} ${largura}: as seis placas não se cobrem`);
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${largura}: a Casa-Forte não rola para o lado`);
+    if (largura >= 390) ok(await p.locator('.topo-acoes .idioma').isVisible(), `${lang} ${largura}: a troca de idioma está à vista`);
+    await ctx.close();
+  }
+  for (const [largura, altura] of [[1440, 900], [1366, 680], [1100, 600]]) for (const id of A.ordem.filter(i => i !== A.dossie)) {
+    const { ctx, p } = await abrir(passo(id, 2), { largura, altura });
+    await ir(p, `#/missao/${id}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
+    const [nota] = await caixas(p, '.caso-preso'), resto = await caixas(p, '.lado-estante, .lado-base .balao');
+    ok(nota && !resto.some(c => cruza(nota, c)), `${id} em ${largura}x${altura}: a nota do caso fica livre`);
+    ok(await p.locator('.piso-botoes .btn').last().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), `${id} em ${largura}x${altura}: nada cobre o botão de verificar`);
+    await ctx.close();
+  }
+  const k = A.missoes['av-matriz'].etapas.findIndex(x => x.tipo === 'controles');
+  const { ctx, p } = await abrir(passo('av-matriz', k + 2), { largura: 390 });
+  await ir(p, '#/missao/av-matriz');
+  const [riscos] = await caixas(p, '.riscos'), [regra] = await caixas(p, '.bancada .regra');
+  ok(riscos.b <= regra.t, 'balança: os riscos, com nome e nota, vêm antes dos controles');
+  ok(/prob\. \d × imp\. \d = \d+/.test(await p.locator('.riscos li').first().textContent()) && /probabilidade −\d/.test(await p.locator('.bancada .regra').first().textContent()), 'balança: conta e efeitos por extenso');
+  await ctx.close();
+}
+
 async function conta() {
   const SB = 'https://mssudkzjvzbbdnlwnxso.supabase.co', agora = Math.floor(Date.now() / 1000), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
   const user = { id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'teste@example.com', user_metadata: { full_name: 'Pessoa Teste' }, app_metadata: { provider: 'github' } };
@@ -211,7 +242,7 @@ async function conta() {
   await ctx.close();
 }
 
-const TODAS = { lugar, missoes, dossie, conta };
+const TODAS = { lugar, missoes, dossie, tela, conta };
 for (const n of partes.length ? partes : Object.keys(TODAS)) { const t = Date.now(); await TODAS[n](); console.log(`  ${n}: ${Math.round((Date.now() - t) / 1000)} s`); }
 ok(!erros.length, 'sem erros de JavaScript: ' + erros.slice(0, 5).join(' | '));
 await b.close();

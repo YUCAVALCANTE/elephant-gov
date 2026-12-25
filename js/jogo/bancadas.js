@@ -168,8 +168,9 @@ export const BANCADAS = {
       ex.linhas.forEach((l, i) => {
         const g = de(i), tr = caixas[i].tr;
         ex.campos.forEach((c, k) => { tr.children[k + 1].textContent = fora.has(i) ? '—' : g.valores[k]; });
-        tr.lastChild.textContent = fora.has(i) ? L('fora', 'out') : String(g.k);
-        tr.classList.toggle('barrado', !fora.has(i) && g.k < ex.meta.k);
+        const curto = !fora.has(i) && g.k < ex.meta.k;
+        limpar(tr.lastChild).append(fora.has(i) ? L('fora', 'out') : curto ? h('span', { class: 'pouco' }, String(g.k), h('small', {}, g.k === 1 ? L(' sozinho', ' alone') : L(' é pouco', ' too few'))) : String(g.k));
+        tr.classList.toggle('fora', fora.has(i));
       });
     }
     const corpo = ex.linhas.map((l, i) => {
@@ -185,7 +186,7 @@ export const BANCADAS = {
       el: h('div', { class: 'bancada' }, area), focar: () => sels[0].s,
       conferir() {
         const m = medir(), itens = [];
-        if (m.k < ex.meta.k) itens.push(L(`Ainda há grupo com ${m.k} ${plural(m.k, 'pessoa', 'pessoas')}; a meta é ${ex.meta.k}. As linhas marcadas mostram onde.`, `There is still a group with ${m.k} ${plural(m.k, 'person', 'people')}; the target is ${ex.meta.k}. The marked rows show where.`));
+        if (m.k < ex.meta.k) itens.push(L(`Ainda há grupo com ${m.k} ${plural(m.k, 'pessoa', 'pessoas')}; a meta é ${ex.meta.k}. A coluna Grupo mostra onde.`, `There is still a group with ${m.k} ${plural(m.k, 'person', 'people')}; the target is ${ex.meta.k}. The Group column shows where.`));
         if (ex.meta.l && m.l < ex.meta.l) { const g = m.grupos.find(x => x.l < ex.meta.l); itens.push(L(`No grupo “${g.valores.join(' · ')}” todos têm “${tx(ex.linhas[g.linhas[0]][ex.campos.length])}”: quem sabe que alguém está ali já sabe a resposta, mesmo com k = ${g.k}.`, `In the group “${g.valores.join(' · ')}” everyone has “${tx(ex.linhas[g.linhas[0]][ex.campos.length])}”: whoever knows a person is there already knows the answer, even with k = ${g.k}.`)); }
         if (fora.size > ex.meta.fora) itens.push(L(`Você retirou ${fora.size} registros; o estudo aceita perder até ${ex.meta.fora}.`, `You removed ${fora.size} records; the study accepts losing up to ${ex.meta.fora}.`));
         if (m.perda > ex.meta.perda) itens.push(L(`Perda ${m.perda}: a pesquisa só serve até ${ex.meta.perda}. Generalize menos algum campo.`, `Loss ${m.perda}: the study is only useful up to ${ex.meta.perda}. Generalise some field less.`));
@@ -202,24 +203,25 @@ export const BANCADAS = {
     const caixas = ex.controles.map(c => {
       const id = novoId('ctl');
       const i = h('input', { type: 'checkbox', id, class: 'visualmente-oculto', onchange: () => { i.checked ? ligados.add(c.id) : ligados.delete(c.id); pintar(); } });
-      const ef = Object.entries(c.efeito).map(([r, e]) => `${r}: ${[e.p ? `P ${e.p}` : '', e.i ? `I ${e.i}` : ''].filter(Boolean).join(', ')}`.replace(/-/g, '−')).join(' · ');
-      return { i, c, lab: h('label', { class: 'regra', for: id }, i, h('span', { class: 'chave', 'aria-hidden': 'true' }), h('span', { class: 'ft' }, h('b', {}, tx(c.nome)), h('small', {}, ` ${L('custa', 'costs')} ${c.custo}${ef.replace(/R\d+: (?= ·|$)/g, '') ? ` · ${ef}` : L(' · não muda nenhuma nota', ' · changes no score')}`))) };
+      const ef = Object.entries(c.efeito).filter(([, e]) => e.p || e.i).map(([r, e]) => h('span', { class: 'ef' }, h('b', {}, r), ` ${[e.p ? `${L('probabilidade', 'likelihood')} ${e.p}` : '', e.i ? `${L('impacto', 'impact')} ${e.i}` : ''].filter(Boolean).join(', ')}`.replace(/-/g, '−')));
+      return { i, c, lab: h('label', { class: 'regra', for: id }, i, h('span', { class: 'chave', 'aria-hidden': 'true' }), h('span', { class: 'ft' }, h('b', {}, tx(c.nome)), h('small', {}, h('span', { class: 'ef' }, `${L('custa', 'costs')} ${c.custo}`), ef.length ? ef : h('span', { class: 'ef' }, L('não muda nenhuma nota', 'changes no score'))))) };
     });
     const matriz = h('table', { class: 'matriz' }), lista = h('ul', { class: 'riscos' });
     function pintar() {
       const r = residual(ex, [...ligados]);
       limpar(matriz).append(h('caption', {}, L('Risco residual: probabilidade (linhas) × impacto (colunas)', 'Residual risk: likelihood (rows) × impact (columns)')),
-        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'P \\ I'), [1, 2, 3, 4, 5].map(i => h('th', { scope: 'col' }, String(i))))),
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', {}, L('Prob. ↓', 'Likel. ↓')), h('span', {}, 'Imp. →')), [1, 2, 3, 4, 5].map(i => h('th', { scope: 'col' }, String(i))))),
         h('tbody', {}, [5, 4, 3, 2, 1].map(p => h('tr', {}, h('th', { scope: 'row' }, String(p)), [1, 2, 3, 4, 5].map(i => {
           const aqui = r.riscos.filter(x => x.p === p && x.i === i);
           return h('td', { class: p * i > ex.apetite ? 'acima' : 'dentro' }, aqui.length ? aqui.map(x => h('b', { class: 'pino' }, x.id)) : h('span', { class: 'mz' }, String(p * i)));
         })))));
-      limpar(lista).append(r.riscos.map(x => h('li', {}, h('b', {}, `${x.id}. `), tx(ex.riscos.find(y => y.id === x.id).nome), ': ', h('span', {}, `${x.inerente} → ${x.nota}${x.nota > ex.apetite ? L(' (acima do apetite)', ' (above appetite)') : L(' (dentro)', ' (within)')}`))));
+      limpar(lista).append(r.riscos.map(x => h('li', { class: x.nota > ex.apetite ? 'acima' : 'dentro' }, h('b', { class: 'pino' }, x.id), h('span', { class: 'rs-nome' }, tx(ex.riscos.find(y => y.id === x.id).nome)),
+        h('span', { class: 'rs-conta' }, `${L('prob.', 'likel.')} ${x.p} × ${L('imp.', 'imp.')} ${x.i} = ${x.nota}`), h('span', { class: 'rs-sit' }, `${x.nota !== x.inerente ? L(`era ${x.inerente}, `, `was ${x.inerente}, `) : ''}${x.nota > ex.apetite ? L('acima do apetite', 'above appetite') : L('dentro', 'within')}`))));
       resumo.textContent = L(`Custo ${r.custo} de ${ex.orcamento} · apetite de risco: nota até ${ex.apetite}`, `Cost ${r.custo} of ${ex.orcamento} · risk appetite: score up to ${ex.apetite}`);
     }
     pintar();
     return {
-      el: h('div', { class: 'bancada' }, h('div', { class: 'regras', role: 'group', 'aria-label': L('Controles', 'Controls') }, caixas.map(c => c.lab)), resumo, h('div', { class: 'matriz-g' }, matriz, lista)),
+      el: h('div', { class: 'bancada' }, h('section', { class: 'folha riscos-g' }, h('h2', { class: 'folha-tit' }, L('Os riscos agora', 'The risks now')), h('p', { class: 'folha-nota' }, L(`Nota = probabilidade × impacto, cada um de 1 a 5. O apetite vai até ${ex.apetite}. A lista muda a cada controle que você liga.`, `Score = likelihood × impact, each from 1 to 5. The appetite goes up to ${ex.apetite}. The list changes with every control you switch on.`)), lista), h('div', { class: 'regras', role: 'group', 'aria-label': L('Controles', 'Controls') }, caixas.map(c => c.lab)), resumo, h('div', { class: 'matriz-g' }, matriz)),
       focar: () => caixas[0].i,
       conferir() {
         if (!ligados.size) return { vazio: L('Ligue pelo menos um controle.', 'Switch on at least one control.') };

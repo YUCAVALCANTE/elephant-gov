@@ -3,7 +3,7 @@
 import { t, tx, L } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
-import { abrirFoco } from './foco.js';
+import { abrirFoco, assentarLado } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { elefanteVivo } from './mascote.js';
 import { som } from './sons.js';
@@ -37,6 +37,7 @@ export function telaMissao(C, raiz, id) {
     h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', {}, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))) ) : notaCaso();
   notaCaso();
   F.lado.append(pinoCaso, h('div', { class: 'lado-base' }, h('img', { class: 'lado-estante', src: 'img/estante-lado.webp', alt: '', width: 380, height: 520 }), balao, vivo.el));
+  const olho = new ResizeObserver(() => assentarLado(F.lado)); olho.observe(pinoCaso); olho.observe(balao);
   ev('licao_inicio', { licao: id });
 
   const kicker = extra => av ? h('p', { class: 'kicker' }, `${L('Casa-Forte', 'Strongroom')} · ${tx(C.avancado.estacoes.find(e => e.id === mi.estacao).nome)}${extra ? ` · ${extra}` : ''}`) : h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${posNoMundo}/3${extra ? ` · ${extra}` : ''}`);

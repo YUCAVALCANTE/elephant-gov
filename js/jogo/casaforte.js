@@ -26,8 +26,8 @@ export function entradaCasaForte(C) {
       h('p', { class: 'kicker' }, L('Embaixo do Arquivo · nível avançado', 'Beneath the Archive · advanced level')),
       h('h2', { id: 'cf-ent' }, L('A Casa-Forte', 'The Strongroom')),
       h('p', {}, L('Catorze trabalhos de verdade: escrever regras e contratos, medir risco e viés, responder a um vazamento e montar um dossiê com dados sorteados para você. É um extra: o curso e o certificado não dependem dele.', 'Fourteen real pieces of work: writing rules and contracts, measuring risk and bias, answering a leak and building a dossier from data drawn just for you. It\'s an extra: the course and the certificate don\'t depend on it.')),
-      h('p', { class: 'alcapao-sit' }, f ? L(`${f} de ${total} feitas · ${n} abertas`, `${f} of ${total} done · ${n} open`) : n ? L(`${n} de ${total} já estão abertas para você`, `${n} of ${total} are already open for you`) : L(`Ainda fechada. ${falta(C, primeira)}.`, `Still closed. ${falta(C, primeira)}.`)),
-      h('a', { class: 'btn ouro', href: '#/casa-forte' }, n ? L('Descer à Casa-Forte', 'Go down to the Strongroom') : L('Olhar lá dentro', 'Take a look inside'))));
+      h('div', { class: 'alcapao-pe' }, h('p', { class: 'alcapao-sit' }, f ? L(`${f} de ${total} feitas · ${n} abertas`, `${f} of ${total} done · ${n} open`) : n ? L(`${n} de ${total} já estão abertas para você`, `${n} of ${total} are already open for you`) : L(`Ainda fechada. ${falta(C, primeira)}.`, `Still closed. ${falta(C, primeira)}.`)),
+      h('a', { class: 'btn ouro', href: '#/casa-forte' }, n ? L('Descer à Casa-Forte', 'Go down to the Strongroom') : L('Olhar lá dentro', 'Take a look inside')))));
 }
 // lembrete curto na ficha de entrada, só quando há missão avançada aberta e ainda não feita
 export function recadoCasaForte(C) {
@@ -69,7 +69,7 @@ export function telaCasaForte(C, raiz, rodape) {
   const irPara = id => ev => { ev.preventDefault(); const alvo = document.getElementById(`ala-${id}`); alvo.scrollIntoView({ behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth', block: 'start' }); alvo.querySelector('h2').focus({ preventScroll: true }); };
   const placas = h('nav', { class: 'cf-placas', 'aria-label': L('Estações da Casa-Forte', 'Strongroom stations') }, A.estacoes.map(e => {
     const ids = daEstacao(C, e), q = ids.filter(feita).length;
-    return h('a', { class: `cf-placa em-${e.id}`, href: '#/casa-forte', onclick: irPara(e.id) }, h('b', {}, tx(e.nome)), h('small', {}, `${q}/${ids.length}`), h('span', { class: 'visualmente-oculto' }, L(' feitas', ' done')));
+    return h('a', { class: `cf-placa em-${e.id}`, href: '#/casa-forte', onclick: irPara(e.id) }, h('b', {}, tx(e.nome)), h('small', {}, L(`${q} de ${ids.length}`, `${q} of ${ids.length}`)), h('span', { class: 'visualmente-oculto' }, L(' feitas', ' done')));
   }));
   limpar(raiz).append(h('div', { class: 'casa-forte' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', L('Subir ao Arquivo', 'Back up to the Archive')),

@@ -6,25 +6,27 @@
 .alcapao-vao { height: 460px; overflow: hidden; position: relative; border-top: 18px solid #5a3818; outline: 2px solid #c9a04c; outline-offset: -2px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
 .alcapao-vao img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; }
 .alcapao-vao::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 46px 40px -20px rgba(0, 0, 0, .75); }
-.alcapao-placa { position: relative; width: min(620px, calc(100% - 60px)); margin: -70px 0 0 30px; padding: 22px 28px 24px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.3deg); }
+.alcapao-placa { position: relative; width: calc(100% - 60px); margin: -70px 0 0 30px; padding: 22px 28px 24px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.3deg); }
 .alcapao-placa .kicker { color: #6b4a14; }
 .alcapao-placa h2 { color: var(--tinta); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 6px; }
 .alcapao-placa p { margin: 0 0 12px; font: 400 1.02rem/1.55 var(--serifa); }
 .alcapao-placa .kicker { font: 700 .82rem/1.3 var(--mono); }
-.alcapao-placa .alcapao-sit { font: 700 .95rem/1.4 var(--sans); }
+.alcapao-placa > p { max-width: 78ch; }
+.alcapao-placa .alcapao-sit { font: 700 1rem/1.4 var(--sans); margin: 0; }
+.alcapao-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 
 /* ---------- o lugar ---------- */
 .casa-forte { max-width: var(--largura); margin: 0 auto; padding: 8px 32px 0; }
 .cf-lugar { position: relative; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
 .cf-cena { display: block; width: 100%; height: auto; }
-.cf-placa { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; text-decoration: none; color: var(--tinta); background: var(--papel); box-shadow: 1px 3px 4px rgba(0, 0, 0, .6); white-space: nowrap; }
-.cf-placa b { font: 700 .98rem var(--serifa); }
-.cf-placa small { font: 700 .82rem var(--mono); color: #6b4a14; }
+.cf-placa { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; text-decoration: none; color: var(--tinta); background: var(--papel); box-shadow: 1px 3px 4px rgba(0, 0, 0, .6); white-space: nowrap; }
+.cf-placa b { font: 700 1.16rem var(--serifa); }
+.cf-placa small { font: 700 1rem var(--mono); color: #6b4a14; }
 .cf-placa::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6e0a0, #b8862e 70%); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
 .cf-placa:hover { background: #fbf0cd; color: var(--tinta); }
 .em-bancada { left: 23.5%; top: 46.6%; } .em-automato { left: 78%; top: 46.6%; } .em-sino { left: 50.2%; top: 26%; }
-.em-cofre { left: 18.2%; top: 88.6%; } .em-balanca { left: 62.6%; top: 89.6%; } .em-mesa { left: 84%; top: 50.6%; }
-.em-mesa { top: 57.5%; }
+/* as três de baixo ficam pregadas na mesma viga do chão, cada uma sob a sua estação */
+.em-cofre { left: 20%; top: 88.6%; } .em-balanca { left: 57%; top: 88.6%; } .em-mesa { left: 83%; top: 88.6%; }
 .cf-cartaz { position: relative; width: min(760px, calc(100% - 60px)); margin: -26px auto 0; padding: 24px 32px 20px; background: var(--papel); color: var(--tinta); box-shadow: 2px 4px 6px rgba(0, 0, 0, .55); transform: rotate(-.4deg); }
 .cf-cartaz .kicker { color: #6b4a14; } .cf-cartaz h1 { color: var(--tinta); font-size: clamp(1.9rem, 4.4vw, 2.7rem); margin-bottom: 6px; }
 .cf-cartaz .lead { font: 400 1.08rem/1.55 var(--serifa); margin: 0 0 10px; }
@@ -72,6 +74,14 @@
 .codigo-papel pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 500 .9rem/1.55 var(--mono); }
 .codigo-papel pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
 
+/* a estante atrás da Elephant se recolhe, prateleira por prateleira, quando a nota do lado é alta */
+@media (min-width: 1001px) {
+  .est-2 .lado-estante { height: 371px; object-fit: cover; object-position: 50% 100%; } .est-3 .lado-estante { height: 218px; object-fit: cover; object-position: 50% 100%; }
+  .lado-base.est-3 { z-index: 23; } .est-3 .elefante-vivo.no-palco { width: 240px; align-self: flex-end; } .est-3 .balao { margin-top: 0; }
+  /* tela baixa com nota comprida: a Elephant desce para depois da nota e rola com a página */
+  .lado-base.est-solta { position: relative; z-index: 1; right: auto; bottom: auto; margin-top: 26px; }
+}
+
 /* ---------- bancadas ---------- */
 .bancada { margin: 0 0 18px; }
 .campos-da-regra { margin: 0 0 10px; line-height: 1.9; }
@@ -102,18 +112,27 @@ fieldset.folha legend + * { clear: both; }
 .cel-aviso { margin: 0; font-size: .9rem; line-height: 1.4; color: #7a231b; font-weight: 600; }
 .folha :focus-visible, .escrita:focus-visible { outline-color: #b0641c; outline-offset: 2px; }
 .pergunta-mapa { margin: 0 0 12px; } .pergunta-mapa select { width: auto; flex: 1; max-width: 22em; }
+.pouco { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1.5px solid #8a5a12; border-radius: 10px; font-weight: 700; white-space: nowrap; } .pouco small { font: 600 .8rem var(--sans); color: #5a4326; }
+.tab-papel tr.fora td { color: #6b5c42; background: #ddd0a8; }
 .cx-linha { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; } .cx-linha input { width: 24px; height: 24px; accent-color: #5a3818; }
 .bancada > div > .folha-campos.folha { margin-bottom: 12px; }
 .bancada .regras { display: grid; gap: 10px; margin: 0 0 12px; }
 .bancada .regra .ft { font: 400 .97rem/1.4 var(--sans); } .bancada .regra small { display: block; font: 500 .84rem/1.4 var(--mono); color: #e6d8b4; margin-top: 2px; }
-.matriz-g { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; background: var(--papel); color: var(--tinta); padding: 14px 16px; box-shadow: var(--sombra); }
-.matriz { border-collapse: separate; border-spacing: 3px; width: 100%; table-layout: fixed; }
+.matriz-g { background: var(--papel); color: var(--tinta); padding: 14px 16px; box-shadow: var(--sombra); }
+.matriz { border-collapse: separate; border-spacing: 3px; width: 100%; max-width: 460px; table-layout: fixed; }
 .matriz caption { text-align: left; font-size: .85rem; line-height: 1.35; margin-bottom: 6px; color: var(--tinta-s); }
 .matriz th { font: 700 .82rem var(--mono); } .matriz td { height: 42px; text-align: center; font: 700 .85rem var(--mono); }
 .matriz td.dentro { background: #c9d6b4; } .matriz td.acima { background: #e6b3a0; }
+.matriz th span { display: block; white-space: nowrap; }
 .matriz .mz { color: #54462f; font-weight: 500; }
 .matriz .pino { display: inline-block; padding: 2px 5px; margin: 1px; background: var(--verde-e); color: #fbf1d6; border-radius: 9px; font-size: .78rem; }
-.riscos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; } .riscos span { font-weight: 700; }
+/* os riscos vêm antes dos controles: o que é cada R, a nota de agora e se ainda passa do apetite */
+.riscos-g { margin: 0 0 14px; } .riscos-g .folha-tit { color: var(--tinta); font: 600 1.05rem/1.4 var(--sans); }
+.riscos { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.35; }
+.riscos li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1px 10px; align-items: baseline; padding: 7px 0 7px 10px; border-top: 1px solid #c9b98c; border-left: 5px solid var(--verde-c); } .riscos li.acima { border-left-color: var(--sangue); }
+.riscos .pino { font: 700 .82rem var(--mono); } .rs-nome { font-weight: 600; } .rs-conta { font: 700 .88rem var(--mono); white-space: nowrap; text-align: right; }
+.rs-sit { grid-column: 2 / -1; text-align: right; font-size: .86rem; color: var(--tinta-s); } .riscos .acima .rs-sit { color: #7a231b; font-weight: 700; }
+.bancada .regra .ef { display: inline-block; margin-right: 14px; } .bancada .regra .ef b { color: var(--ouro-t); }
 .lote { margin: 0 0 8px; background: var(--papel); color: var(--tinta); box-shadow: var(--sombra); } .lote summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 4px 16px; font-weight: 600; } .lote summary::before { content: "▸"; margin-right: 10px; color: #7a5520; } .lote[open] summary::before { content: "▾"; }
 .lote .tab-rolagem { margin: 0; box-shadow: none; } .lote:last-of-type { margin-bottom: 14px; }
 .entregas { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; } .entregas li { background: var(--papel); color: var(--tinta); padding: 8px 14px; border-left: 8px solid var(--verde-c); } .entregas li.recusada { border-left-color: var(--sangue); }
@@ -144,29 +163,32 @@ fieldset.folha legend + * { clear: both; }
   .ala-parede h2 { grid-row: 2; margin: 0 26px 6px; } .ala-parede .ala-sobre { grid-row: 3; margin: 0 26px; } .ala-dir h2, .ala-dir .ala-sobre { grid-column: 1; }
   .ala-parede .etiquetas { grid-area: 5 / 1 / 6 / 3; margin: 22px 26px 28px; }
 }
+/* abaixo disso, a contagem vai para baixo do nome: as três placas do chão cabem lado a lado */
+@media (max-width: 1150px) { .cf-placa { padding: 4px 12px; gap: 0; flex-direction: column; justify-content: center; line-height: 1.25; } }
 @media (max-width: 900px) {
-  .cf-placa b { font-size: .86rem; } .cf-placa { padding: 0 9px; }
+  .cf-placa b { font-size: .95rem; } .cf-placa small { font-size: .86rem; }
 }
 @media (max-width: 760px) {
   .casa-forte { padding: 6px 20px 0; }
   .cf-lugar { margin: 0 -8px; }
   /* no celular as etiquetas saem de cima do desenho e viram o índice das estações, em duas colunas */
   .cf-placas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 10px 38px; background: var(--marrom) url(../img/grao.jpg); background-blend-mode: multiply; }
-  .cf-placa { position: relative; left: auto; top: auto; transform: none; white-space: normal; justify-content: space-between; min-height: 48px; padding: 6px 10px; } .cf-placa::before { display: none; }
+  .cf-placa { position: relative; left: auto; top: auto; transform: none; white-space: normal; justify-content: space-between; min-height: 48px; padding: 6px 10px; flex-direction: row; gap: 6px; } .cf-placa::before { display: none; }
   .cf-cartaz { width: 100%; padding: 20px 18px 16px; }
   .ala { grid-template-columns: 1fr; margin-top: 34px; } .ala-dir .ala-nicho { order: 0; } .ala-nicho { height: auto; min-height: 0; }
   .ala-parede { padding: 18px 14px 24px; }
   .etiqueta { grid-template-columns: 1fr; padding-left: 44px; } .etiqueta .btn { justify-self: start; }
   .alcapao { margin: 40px -8px 0; } .alcapao-vao { height: 250px; } .alcapao-placa { width: auto; margin: -34px 8px 0; padding: 18px 18px 20px; }
-  .alcapao-placa .btn { width: 100%; }
+  .alcapao-placa .btn { width: 100%; } .cf-placa b { font-size: 1.02rem; line-height: 1.25; } .cf-placa small { font-size: .92rem; white-space: nowrap; }
   .selo-avancado { padding: 16px; gap: 14px; }
   .folha { padding: 12px 14px 14px; } .escrita { padding-left: 22px; font-size: .95rem; }
-  .matriz-g { grid-template-columns: 1fr; padding: 12px; }
+  .matriz-g { padding: 12px; }
   .abas ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border-bottom-width: 4px; padding-bottom: 4px; } .aba { border-radius: 3px; min-height: 48px; font-size: .78rem; }
   .pergunta-mapa .cel-cx { flex-wrap: wrap; }
   .exemplo { padding: 14px 16px; } .dossie-papel article { padding: 18px 16px; }
   .na-mesa .piso-botoes { flex-wrap: wrap; } .na-mesa .piso-botoes .btn { min-width: 44%; font-size: .95rem; }
 }
+@media (max-width: 560px) { .matriz thead th:first-child { font-size: .72rem; letter-spacing: -.04em; padding: 0; } .riscos li { grid-template-columns: auto minmax(0, 1fr); } .rs-conta, .rs-sit { grid-column: 2; text-align: left; } }
 @media (max-width: 380px) { .cf-placas { grid-template-columns: 1fr; } }
 @media print {
   .na-mesa .foco-topo, .na-mesa .foco-lado, .na-mesa .piso, .na-mesa .foco-corpo > :not(.dossie-papel), .na-mesa .dossie-papel summary { display: none !important; }

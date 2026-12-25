@@ -22,7 +22,7 @@ addEventListener('beforeprint', () => { const d = document.querySelector('.dossi
 export function conferirDossie(caso, respostas) {
   return caso.pecas.map(p => {
     const v = respostas[p.id];
-    if (v == null) return { id: p.id, ok: false, branco: true, itens: [] };
+    if (v == null) return { id: p.id, ok: false, branco: true, itens: [L('A peça está em branco.', 'The piece is blank.')] };
     const x = montarExercicio(p.ex);
     x.por(v);
     const r = x.conferir();
@@ -34,8 +34,8 @@ export function telaDossie(C, raiz) {
   const mi = C.avancado?.missoes[ID];
   if (!mi || !liberada(C, ID)) { location.hash = '#/casa-forte'; return; }
   const reg = E.missao(ID), temAlgo = v => v != null && (Array.isArray(v) ? v.length > 0 && v.every(z => String(z).trim()) : String(v).trim() !== '');
-  if (!reg.dossie?.semente) { reg.dossie = { semente: novaSemente(), respostas: {}, entregas: 0, texto: '', em: Date.now() }; E.salvar(); } // o caso é o mesmo se a página recarregar
-  let D = reg.dossie, caso = gerarCaso(D.semente), pareceres = null, x = null, atual = -1;
+  if (!reg.dossie?.semente) { reg.dossie = { semente: novaSemente(), respostas: {}, entregas: 0, texto: '', em: 0 }; E.salvar(); } // o caso é o mesmo se a página recarregar; em 0, uma pasta ainda sem uso nunca toma o lugar do rascunho que vem da conta
+  let D = reg.dossie, caso = gerarCaso(D.semente), pareceres = null, x = null, atual = -1, inicial = '';
   const F = abrirFoco(raiz, { fechar: '#/casa-forte', rotuloFechar: L('Fechar e voltar à Casa-Forte', 'Close and go back to the Strongroom') });
   raiz.firstElementChild.classList.add('na-mesa');
   const vivo = elefanteVivo({ classe: 'no-palco' }), balao = h('div', { class: 'balao', role: 'status' });
@@ -48,7 +48,12 @@ export function telaDossie(C, raiz) {
   const kicker = extra => h('p', { class: 'kicker' }, `${L('Mesa do Dossiê', 'Dossier Table')} · ${caso.empresa}${extra ? ` · ${extra}` : ''}`);
   const pasta = aberta => h('details', { class: 'pasta', ...(aberta ? { open: true } : {}) }, h('summary', {}, L('Pasta do caso: empresa, prazos, regras da casa e quem decide', 'Case folder: company, periods, house rules and who decides')), h('div', { class: 'pasta-in' }, caso.pasta.map(contexto)));
 
-  function largar() { if (x && atual >= 0) { D.respostas[caso.pecas[atual].id] = x.valor(); guardar(); } }
+  function largar() { // só guarda o que mudou: folhear a pasta não conta como edição
+    if (!x || atual < 0) return;
+    const id = caso.pecas[atual].id, v = x.valor();
+    if (JSON.stringify(v) === (id in D.respostas ? JSON.stringify(D.respostas[id]) : inicial)) return;
+    D.respostas[id] = v; guardar();
+  }
 
   function abertura() {
     x = null; atual = -1; F.progresso(0);
@@ -74,6 +79,7 @@ export function telaDossie(C, raiz) {
     atual = k;
     const p = caso.pecas[k], par = pareceres?.[k];
     x = montarExercicio(p.ex);
+    inicial = JSON.stringify(x.valor());
     if (D.respostas[p.id] != null) x.por(D.respostas[p.id]);
     F.progresso(cheias() / caso.pecas.length);
     const texto = p.id === 'parecer' ? justificativa() : null;

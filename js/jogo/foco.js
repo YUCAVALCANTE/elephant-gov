@@ -27,4 +27,18 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
     },
   };
 }
+// No computador, a estante atrás da Elephant encolhe quando a nota presa ao lado precisa do espaço: nada fica por cima de nada.
+export function assentarLado(lado) {
+  const nota = lado.querySelector('.caso-preso'), base = lado.querySelector('.lado-base'), est = lado.querySelector('.lado-estante');
+  if (!nota || !base || !est?.complete) { est?.addEventListener('load', () => assentarLado(lado), { once: true }); return; }
+  base.classList.remove('est-2', 'est-3', 'est-solta');
+  if (!nota.offsetHeight || getComputedStyle(base).position !== 'fixed') return;
+  const fim = nota.getBoundingClientRect().bottom + scrollY + 10;
+  if (est.getBoundingClientRect().top >= fim) return;
+  base.classList.add('est-2');
+  const topo = () => Math.min(est.getBoundingClientRect().top, base.getBoundingClientRect().top);
+  if (topo() < fim) base.classList.replace('est-2', 'est-3');
+  if (topo() < fim) base.classList.add('est-solta');
+}
+addEventListener('resize', () => { const l = document.querySelector('.foco-lado'); if (l) assentarLado(l); });
 export function fecharFoco() { document.body.classList.remove('em-foco'); }
