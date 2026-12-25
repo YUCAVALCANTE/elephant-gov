@@ -31,7 +31,7 @@ for (const rot of quais.length ? quais : Object.keys(telas)) for (const lang of 
   await p.addInitScript(([k, s, l]) => { if (!localStorage.getItem(k)) { localStorage.setItem(k, s); localStorage.setItem('code-fauna-idioma', l); } }, [CHAVE, JSON.stringify(estado(C.ordem.slice(0, 24))), lang]);
   const n = t => `${rot} ${lang} · ${t}`;
   let vez = 0;
-  const ir = async hash => { await p.goto(`${BASE}?a=${++vez}${hash}`); await p.locator('main h1').first().waitFor(); };
+  const ir = async hash => { await p.goto(`${BASE}?a=${++vez}${hash}`); await p.waitForFunction(() => { const h = document.querySelector('main h1'); return h && !/^Elephant\.gov: /.test(h.textContent); }); };
   const guardar = f => p.evaluate(([k, s]) => { const e = JSON.parse(localStorage.getItem(k)); Object.assign(e, new Function('e', s)(e)); localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, f]);
   await ir('#/'); await auditar(p, n('início com a entrada'));
   await ir('#/casa-forte'); await auditar(p, n('Casa-Forte no meio do curso'));

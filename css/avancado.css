@@ -113,6 +113,7 @@ fieldset.folha legend + * { clear: both; }
 .folha :focus-visible, .escrita:focus-visible { outline-color: #b0641c; outline-offset: 2px; }
 .pergunta-mapa { margin: 0 0 12px; } .pergunta-mapa select { width: auto; flex: 1; max-width: 22em; }
 .pouco { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1.5px solid #8a5a12; border-radius: 10px; font-weight: 700; white-space: nowrap; } .pouco small { font: 600 .8rem var(--sans); color: #5a4326; }
+.tab-grupos th:last-child { text-align: right; }
 .tab-papel tr.fora td { color: #6b5c42; background: #ddd0a8; }
 .cx-linha { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; } .cx-linha input { width: 24px; height: 24px; accent-color: #5a3818; }
 .bancada > div > .folha-campos.folha { margin-bottom: 12px; }
@@ -188,8 +189,11 @@ fieldset.folha legend + * { clear: both; }
   .exemplo { padding: 14px 16px; } .dossie-papel article { padding: 18px 16px; }
   .na-mesa .piso-botoes { flex-wrap: wrap; } .na-mesa .piso-botoes .btn { min-width: 44%; font-size: .95rem; }
 }
-@media (max-width: 560px) { .matriz thead th:first-child { font-size: .72rem; letter-spacing: -.04em; padding: 0; } .riscos li { grid-template-columns: auto minmax(0, 1fr); } .rs-conta, .rs-sit { grid-column: 2; text-align: left; } }
-@media (max-width: 380px) { .cf-placas { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  /* a coluna Grupo é a resposta do exercício: no celular ela cabe na tela, sem rolar para o lado */
+  .bancada .tab-grupos { font-size: .86rem; } .tab-grupos th, .tab-grupos td { padding: 6px 5px; } .tab-grupos thead th { font-size: .76rem; } .tab-grupos .cx-linha { gap: 4px; } .tab-grupos .pouco { flex-direction: column; align-items: center; gap: 0; padding: 1px 5px; line-height: 1.15; } .tab-grupos .pouco small { font-size: .72rem; }
+  .matriz thead th:first-child { font-size: .72rem; letter-spacing: -.04em; padding: 0; } .riscos li { grid-template-columns: auto minmax(0, 1fr); } .rs-conta, .rs-sit { grid-column: 2; text-align: left; } }
+@media (max-width: 380px) { .cf-placas { grid-template-columns: 1fr; } .bancada .tab-grupos { font-size: .8rem; } .tab-grupos th, .tab-grupos td { padding: 6px 3px; } .tab-grupos thead th { font-size: .7rem; } .tab-grupos .cx-linha { gap: 2px; } .tab-grupos .pouco { padding: 1px 3px; } }
 @media print {
   .na-mesa .foco-topo, .na-mesa .foco-lado, .na-mesa .piso, .na-mesa .foco-corpo > :not(.dossie-papel), .na-mesa .dossie-papel summary { display: none !important; }
   .na-mesa .palco { display: block; padding: 0; } .na-mesa .foco-corpo { background: #fff; box-shadow: none; padding: 0; } .na-mesa .foco-corpo::before, .na-mesa .foco-corpo::after { display: none; }
@@ -205,6 +209,8 @@ fieldset.folha legend + * { clear: both; }
 /* tablet em pé: a folha usa a largura toda, com a ficha do caso e a Elephant embaixo dela (antes sobravam 200 px para a pergunta) */
 @media (min-width: 761px) and (max-width: 1000px) {
   .palco { grid-template-columns: minmax(0, 1fr); }
+  /* a ficha e a estante rolam com a página, por trás da barra de botões */
+  .caso-preso { z-index: 1; }
   .foco-lado { min-height: 0; }
-  .lado-base { position: relative; bottom: auto; right: auto; width: 380px; margin: 36px 20px 0 auto; }
+  .lado-base { position: relative; z-index: 1; bottom: auto; right: auto; width: 380px; margin: 36px 20px 0 auto; }
 }

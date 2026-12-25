@@ -43,7 +43,7 @@ node testes/jogo.mjs http://localhost:8765/          # joga as 36 missões, proj
 node testes/conta.mjs http://localhost:8765/         # conta opcional com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/ # axe WCAG 2.2 AA em todas as telas, 3 larguras
 node testes/avancado.test.mjs                        # nível avançado sem navegador: regras, motores, textos, sorteio e estado antigo
-node testes/avancado-jogo.mjs http://localhost:8765/  # joga as 14 missões avançadas (partes: lugar, missoes, dossie, conta)
+node testes/avancado-jogo.mjs http://localhost:8765/  # joga as 14 missões avançadas (partes: lugar, missoes, dossie, tela, conta)
 node testes/avancado-acessibilidade.mjs http://localhost:8765/ # axe na Casa-Forte, nas bancadas e no dossiê
 ```
 

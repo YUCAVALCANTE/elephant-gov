@@ -181,6 +181,7 @@ export const BANCADAS = {
     });
     area.append(h('div', { class: 'folha folha-campos' }, sels.map(s => s.el)), resumo,
       tabela(tx(ex.legenda), [L('Retirar', 'Remove'), ...ex.campos.map(c => c.nome), ex.sensivel, L('Grupo', 'Group')], corpo));
+    area.querySelector('table').classList.add('tab-grupos');
     pintar();
     return {
       el: h('div', { class: 'bancada' }, area), focar: () => sels[0].s,

@@ -32,7 +32,8 @@ async function abrir(estado, { largura = 1280, altura = 900, lang = 'pt' } = {})
   await p.addInitScript(([k, s, l]) => { if (s && !localStorage.getItem(k)) localStorage.setItem(k, s); localStorage.setItem('code-fauna-idioma', l); }, [CHAVE, estado && JSON.stringify(estado), lang]);
   return { ctx, p, ler: () => p.evaluate(k => JSON.parse(localStorage.getItem(k)), CHAVE) };
 }
-const ir = async (p, hash) => { await p.goto(`${BASE}?r=${Math.random()}${hash}`); await p.locator('main h1').first().waitFor(); };
+// index.html já traz um h1 parado: só vale quando o jogo desenhou a tela no lugar dele
+const ir = async (p, hash) => { await p.goto(`${BASE}?r=${Math.random()}${hash}`); await p.waitForFunction(() => { const h = document.querySelector('main h1'); return h && !/^Elephant\.gov: /.test(h.textContent); }); };
 
 async function lugar() {
   // quem nunca jogou vê a entrada, com o que falta, e nada está aberto
@@ -204,6 +205,24 @@ async function tela() {
     const [nota] = await caixas(p, '.caso-preso'), resto = await caixas(p, '.lado-estante, .lado-base .balao');
     ok(nota && !resto.some(c => cruza(nota, c)), `${id} em ${largura}x${altura}: a nota do caso fica livre`);
     ok(await p.locator('.piso-botoes .btn').last().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), `${id} em ${largura}x${altura}: nada cobre o botão de verificar`);
+    await ctx.close();
+  }
+  // tablet: a ficha do caso passa por trás da barra; celular: a coluna Grupo do k-anonimato cabe sem rolar de lado
+  for (const id of A.ordem.filter(i => i !== A.dossie)) for (const largura of [768, 1000]) {
+    const { ctx, p } = await abrir(passo(id, 3), { largura, altura: 1024 });
+    await ir(p, `#/missao/${id}`); await p.evaluate(() => document.fonts.ready);
+    let livre = true;
+    for (const y of [0, 200, 400, 600]) { await p.evaluate(y => scrollTo(0, y), y); livre &&= await p.locator('.piso-botoes .btn').evaluateAll(l => l.every(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); })); }
+    ok(livre, `${id} em ${largura}: a ficha do caso não cobre os botões`);
+    await ctx.close();
+  }
+  for (const lang of ['pt', 'en']) for (const largura of [390, 360]) for (const n of A.missoes['av-unico'].etapas.flatMap((x, i) => x.tipo === 'grupos' ? [i + 2] : [])) {
+    const { ctx, p } = await abrir(passo('av-unico', n), { largura, lang });
+    await ir(p, '#/missao/av-unico'); await p.evaluate(() => document.fonts.ready);
+    for (const nivel of ['0', '2']) {
+      for (const s of await p.locator('.bancada select').all()) await s.selectOption(nivel);
+      ok(await p.locator('.tab-grupos').evaluate(e => e.parentElement.scrollWidth <= e.parentElement.clientWidth + 1), `${lang} ${largura} passo ${n} nível ${nivel}: a tabela do k-anonimato cabe na tela`);
+    }
     await ctx.close();
   }
   const k = A.missoes['av-matriz'].etapas.findIndex(x => x.tipo === 'controles');
