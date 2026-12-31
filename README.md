@@ -11,7 +11,7 @@ O Arquivo Atlas guarda números que se contradizem: cada área tem o seu “fatu
 
 ## O jogo
 
-Governança de dados e de IA do zero, em português e inglês, sem instalar nada e sem conta.
+Governança de dados e de IA do zero, em português e inglês, sem instalar nada e com a primeira missão sem conta.
 
 - **12 mundos em 4 atos** (Descobrir, Fundamentar, Investigar, Entregar), cada um um volume na estante do Arquivo: confiança nos dados, inventário e catálogo, metadados e glossário, dono e guardião (RACI), qualidade, dados mestres, linhagem, privacidade e LGPD, classificação e acesso, modelos de IA e risco, controles e auditoria, comitê e plano de governança.
 - **36 missões**, cada uma um caso com abertura, etapas, um caso novo para transferir a ideia e a regra que vai para o diário. Os 4 desafios de ato fecham cada estante.
@@ -19,7 +19,7 @@ Governança de dados e de IA do zero, em português e inglês, sem instalar nada
 - **Ajuda em degraus**: duas dicas e depois “Ver o raciocínio” (a etapa conta como demonstração e rende metade do XP).
 - **Certeza antes de responder** na primeira etapa de cada missão, revisão espaçada (Leitner), “Já sei um pouco” por ato, sequência de dias, meta semanal, 7 níveis e 10 selos.
 - **Projeto final**: plano de governança para as Clínicas Saúde Clara, com 7 decisões e nota mínima 70.
-- **Certificado com código** (sigla EGV), conferido pelo banco no servidor; conta opcional com Google, GitHub ou Microsoft.
+- **Certificado com código** (sigla EGV), conferido pelo banco no servidor; conta com Google, GitHub ou Microsoft.
 - **Nível avançado, a Casa-Forte**: mais 14 missões, contadas à parte das 36. Ficam embaixo do Arquivo, em seis estações, e cada uma abre quando o mundo ligado a ela termina. A pessoa escreve regras e contratos de dados, monta o registro de tratamento e o relatório de impacto, calcula prazos de incidente, k-anonimato e viés por grupo, enquadra sistemas no AI Act, escolhe controles com orçamento e planeja um ano. O **dossiê** final sorteia uma empresa por pessoa: nove peças, conferidas por comportamento, que precisam concordar entre si. Tem selo próprio e não entra no certificado (mínimo de 37), nos selos do curso nem na ordem das missões.
 - **Leis e normas com data**: cada missão que usa lei lista as fontes conferidas em 24/12/2026 (LGPD, resoluções da ANPD, AI Act com os adiamentos do Regulamento 2026/1744, ISO/IEC 42001). É material de estudo, não aconselhamento jurídico.
 - Arte em **encadernação em couro**: marchetaria sobre marroquim verde, douração a ouro só nas molduras. Elefanta-da-savana (Elephant), calau-gigante-do-sul (Rafa, aprendiz) e hipopótamo-comum (Dra. Celeste, auditora).
@@ -40,7 +40,7 @@ npm install --no-save playwright@1.66.0 axe-core@4
 mkdir -p code-fauna/js && printf '// vazio\n' > code-fauna/js/medicao.js
 python3 -m http.server 8765 &
 node testes/jogo.mjs http://localhost:8765/          # joga as 36 missões, projeto, certificado, revisão, inglês e celular
-node testes/conta.mjs http://localhost:8765/         # conta opcional com o Supabase simulado
+node testes/conta.mjs http://localhost:8765/         # conta com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/ # axe WCAG 2.2 AA em todas as telas, 3 larguras
 node testes/avancado.test.mjs                        # nível avançado sem navegador: regras, motores, textos, sorteio e estado antigo
 node testes/avancado-jogo.mjs http://localhost:8765/  # joga as 14 missões avançadas (partes: lugar, missoes, dossie, tela, conta)
