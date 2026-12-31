@@ -7,7 +7,7 @@ C = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 URL = "https://yucavalcante.com/elephant-gov/"
 DESC = ("Jogue o Elephant.gov: aprenda governança de dados e de IA do zero, de graça, resolvendo casos no Arquivo Atlas: "
-        "glossário, catálogo, dono e guardião, qualidade, linhagem, LGPD, controle de acesso e governança de modelos de IA. Sem instalar nada e sem conta.")
+        "glossário, catálogo, dono e guardião, qualidade, linhagem, LGPD, controle de acesso e governança de modelos de IA. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Elephant.gov · Curso de governança de dados e IA grátis",
       "description": "Governança de dados e de IA do zero, jogando: confiança nos dados, inventário e catálogo, metadados e glossário, dono e guardião (RACI), qualidade, dados mestres, linhagem, privacidade e LGPD, controle de acesso, modelos de IA, controles e comitê. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",
