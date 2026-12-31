@@ -45,7 +45,7 @@ const T = {
     quemElephant: 'Elephant, arquivista-chefe', quemRafa: 'Rafa, analista aprendiz', quemCeleste: 'Dra. Celeste, auditora',
     rodape: 'Elephant.gov faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
-    nivelNome1: 'Estagiário do arquivo', nivelNome2: 'Catalogador', nivelNome3: 'Guardião de dados', nivelNome4: 'Curador', nivelNome5: 'Auditor', nivelNome6: 'Conselheiro', nivelNome7: 'Arquivista-chefe',
+    nivelNome1: 'Estagiário do arquivo', nivelNome2: 'Catalogador', nivelNome3: 'Guardião de dados', nivelNome4: 'Curador', nivelNome5: 'Auditor', nivelNome6: 'Conselheiro', nivelNome7: 'Arquivista-chefe', nivelNome8: 'Presidente do comitê', nivelNome9: 'Memória do Atlas', nivelNome10: 'Lenda do arquivo',
   },
   en: {
     titulo: 'Free data and AI governance course, as a game · Elephant.gov',
@@ -74,7 +74,7 @@ const T = {
     quemElephant: 'Elephant, chief archivist', quemRafa: 'Rafa, apprentice analyst', quemCeleste: 'Dr Celeste, auditor',
     rodape: 'Elephant.gov is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    nivelNome1: 'Archive intern', nivelNome2: 'Cataloguer', nivelNome3: 'Data steward', nivelNome4: 'Curator', nivelNome5: 'Auditor', nivelNome6: 'Councillor', nivelNome7: 'Chief archivist',
+    nivelNome1: 'Archive intern', nivelNome2: 'Cataloguer', nivelNome3: 'Data steward', nivelNome4: 'Curator', nivelNome5: 'Auditor', nivelNome6: 'Councillor', nivelNome7: 'Chief archivist', nivelNome8: 'Council chair', nivelNome9: 'Memory of the Atlas', nivelNome10: 'Archive legend',
   },
 };
 

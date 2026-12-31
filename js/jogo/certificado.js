@@ -1,6 +1,7 @@
 // Elephant.gov: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla EGV, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -108,7 +109,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Elephant.gov · Governança de dados e IA, da confiança nos dados ao inventário, aos metadados, aos papéis de dono e guardião, à qualidade, aos dados mestres, à linhagem, à privacidade e à LGPD, ao controle de acesso, à governança de modelos de IA, aos controles auditáveis e ao comitê, resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Elephant.gov · Data and AI Governance, from trust in data to inventory, metadata, owner and steward roles, quality, master data, lineage, privacy and data-protection law, access control, AI model governance, auditable controls and the council, solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),

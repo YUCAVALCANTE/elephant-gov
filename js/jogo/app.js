@@ -1,6 +1,7 @@
 // Elephant.gov: abertura do jogo, rotas e telas da estante (início, volume, diário, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
 // Nível avançado: #/casa-forte  #/dossie
+import { nomeCurto, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
@@ -137,7 +138,7 @@ function lombada(m) {
   const conteudo = [
     h('span', { class: 'lb-num' }, String(m.numero).padStart(2, '0')),
     h('span', { class: 'lb-ico' }, icone(m.icone)),
-    h('span', { class: 'lb-nome', lang: 'en' }, m.nome),
+    h('span', { class: 'lb-nome' }, nomeCurto(m.nome)),
     h('span', { class: 'lb-tema' }, tx(m.tema)),
     h('span', { class: 'lb-faixas', 'aria-hidden': 'true' }, m.missoes.map(id => h('i', { class: situacao(C, id) === 'concluida' ? 'cheia' : '' }))),
     h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: 3 }) : t('travado', { n: m.numero - 1 })}`)];
@@ -155,7 +156,7 @@ function telaMundo(n) {
     h('div', { class: `livro-aberto cor-${(m.numero - 1) % 6}` },
       h('section', { class: 'pagina esq' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: m.numero })}`),
-        h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome), h('small', {}, tx(m.tema))),
+        h('h1', { tabindex: '-1' }, nomeDoMundo(m.nome), h('small', {}, tx(m.tema))),
         rico(m.missao, 'p', { class: 'lead' }),
         h('h2', {}, t('vaiSaber')), rico(m.sabe),
         h('p', { class: 'ex-libris' }, h('img', { src: 'img/retrato-elephant.webp', alt: '', width: 56, height: 56 }),
@@ -185,7 +186,7 @@ function telaDiario() {
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'razao' }, h('h1', { tabindex: '-1' }, t('diario')),
       feitas.length ? C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', {},
-        h('h2', {}, `${String(m.numero).padStart(2, '0')} · `, h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`),
+        h('h2', {}, `${String(m.numero).padStart(2, '0')} · `, nomeDoMundo(m.nome), ` · ${tx(m.tema)}`),
         h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra, 'span'))))))
         : avancado ? null : h('p', {}, L('O diário está em branco. Cada missão concluída deixa aqui a sua regra.', 'The journal is blank. Each mission you complete leaves its rule here.')), avancado),
     rodape()));

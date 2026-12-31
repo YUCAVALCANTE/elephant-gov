@@ -1,5 +1,6 @@
 // Elephant.gov: a Casa-Forte, embaixo do Arquivo Atlas. É a casa do nível avançado: seis estações e catorze missões,
 // fora do percurso, do certificado e dos selos do curso. Aqui ficam a entrada no início, a tela do lugar e o selo próprio.
+import { nomeCurto } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, rico, limpar } from './ui.js';
 import { icone } from './icones.js';
@@ -12,7 +13,7 @@ const abertas = C => C.avancado.ordem.filter(id => avancadaAberta(C, C.avancado.
 // O que falta para abrir: quantas missões do mundo ligado ainda não foram feitas
 function falta(C, mi) {
   const m = C.mundos[mi.mundo - 1], n = m.missoes.filter(id => !feita(id)).length;
-  return L(`Abre com o mundo ${m.numero}, ${m.nome}: ${n === 1 ? 'falta 1 missão' : `faltam ${n} missões`}`, `Opens with world ${m.numero}, ${m.nome}: ${n === 1 ? '1 mission left' : `${n} missions left`}`);
+  return L(`Abre com o mundo ${m.numero}, ${nomeCurto(m.nome)}: ${n === 1 ? 'falta 1 missão' : `faltam ${n} missões`}`, `Opens with world ${m.numero}, ${m.nome}: ${n === 1 ? '1 mission left' : `${n} missions left`}`);
 }
 
 // ---------- entrada, no pé da estante do início ----------
