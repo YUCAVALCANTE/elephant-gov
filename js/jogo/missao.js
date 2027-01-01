@@ -7,7 +7,7 @@ import * as E from './estado.js';
 import { abrirFoco, assentarLado } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { elefanteVivo } from './mascote.js';
-import { som } from './sons.js';
+import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada, fonte, feita } from './progresso.js';
 import { ponteAvancada } from './casaforte.js';
@@ -189,6 +189,7 @@ export function telaMissao(C, raiz, id) {
     ev('licao_fim', { licao: id });
     F.progresso(1);
     som.fim();
+    setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim')) vozDoBicho(); }, 2100); // depois da música, o bicho comemora
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const lista = av ? C.avancado.ordem : C.ordem;
