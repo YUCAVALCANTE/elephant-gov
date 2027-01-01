@@ -632,3 +632,9 @@ html.contraste .kicker { color: #ffe2a0; }
   .casa-faixa > .entrada { grid-column: 2; grid-row: 1; padding: 30px 28px 26px; }
   .casa-faixa > .placar { grid-column: 1 / -1; margin-top: 20px; align-self: stretch; }
 }
+
+/* o Elephant vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.elefante-vivo { cursor: pointer; }
+.livro { position: relative; } .livro:has(> .marco-anda) { z-index: 4; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; right: -22px; bottom: -3px; width: 74px; filter: drop-shadow(0 2px 2px #0008); } .marco-anda img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .marco-anda { right: -12px; width: 60px; } }
