@@ -1,6 +1,7 @@
 // Elephant.gov: abertura do jogo, rotas e telas da estante (início, volume, diário, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
 // Nível avançado: #/casa-forte  #/dossie
+import { aindaFechada } from './cuidados.js';
 import { nomeCurto, nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato, cliqueSeparado } from './ui.js';
@@ -165,7 +166,7 @@ function lombada(m) {
 // ---------- volume aberto: sumário do mundo ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const ato = C.atos[m.ato - 1];
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
