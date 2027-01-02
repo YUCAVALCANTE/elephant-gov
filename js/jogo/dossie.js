@@ -1,6 +1,7 @@
 // Elephant.gov: a Mesa do Dossiê, trabalho final do nível avançado. O caso é sorteado (dossie-caso.js); as nove peças usam
 // as bancadas do jogo, ficam guardadas a cada mudança e só são conferidas na entrega. O comitê lê tudo junto e devolve
 // com o motivo. Nada daqui entra no certificado.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -32,7 +33,7 @@ export function conferirDossie(caso, respostas) {
 
 export function telaDossie(C, raiz) {
   const mi = C.avancado?.missoes[ID];
-  if (!mi || !liberada(C, ID)) { location.hash = '#/casa-forte'; return; }
+  if (!mi || !liberada(C, ID)) { if (mi) aindaFechada(); location.replace('#/casa-forte'); return; }
   const reg = E.missao(ID), temAlgo = v => v != null && (Array.isArray(v) ? v.length > 0 && v.every(z => String(z).trim()) : String(v).trim() !== '');
   if (!reg.dossie?.semente) { reg.dossie = { semente: novaSemente(), respostas: {}, entregas: 0, texto: '', em: 0 }; E.salvar(); } // o caso é o mesmo se a página recarregar; em 0, uma pasta ainda sem uso nunca toma o lugar do rascunho que vem da conta
   let D = reg.dossie, caso = gerarCaso(D.semente), pareceres = null, x = null, atual = -1, inicial = '';
